@@ -1,29 +1,28 @@
-# NNDL XAI project (COMS 4776, Fall 2026)
+# Do Different LLMs Make the Same Mistakes for the Same Internal Reasons?
 
-Course project for Neural Networks and Deep Learning, **exploratory research** track, on explainable AI / mechanistic interpretability.
-Proposal (max 2 pages) due **Nov 12, 2pm**; final report (4–6 pages + code) due **Dec 14, 2pm**. Team: TBD (2–3 recommended).
+Final project for COMS 4776 Neural Networks and Deep Learning (Columbia, Fall 2026), exploratory research track.
+Team: Uddhav Narayan Gilda, Lucy Liu, Robin Lee. Final report (4–6 pages, NeurIPS format, with code) due **December 14, 2026, 2pm**.
 
-## Candidate problem (draft; full statement in [PROBLEM.md](PROBLEM.md))
+## The question
 
-**Conditional steering: steer only when a probe fires.**
-Steering vectors (adding a concept direction to a model's activations) change behaviour but also damage unrelated outputs, because they are applied on every token.
-Method: train a linear probe for the concept and add the steering vector only where the probe's score passes a threshold.
-Baselines: always-on activation steering, and refusal-direction ablation ("abliteration").
-Measure: the trade-off between the change in the target behaviour and the side effects (perplexity or accuracy on unrelated prompts), plus the probe's false-positive rate.
-Model: a small open LLM (e.g. Qwen2.5-0.5B or Gemma-2-2B); fits a single GPU.
+When two LLMs are both wrong on a multiple-choice question, they pick the same wrong answer far more often than chance would predict.
+Kim et al. (ICML 2025) measured this from the models' answers alone.
+We look inside: do two models that share a wrong answer also represent the question in a similar way?
 
-Alternative from the same doc: **probes over long contexts.** Build a probe that pools evidence across tokens and compare it with standard last-token and mean-pooled probes.
-Source: [doc](https://docs.google.com/document/d/1p-ggQV3vVWIQuCccXEl1fD0thJOgXimlbBpGk6FI32I/edit).
+We run a Qwen model and a Gemma model on MMLU and sort the questions into three groups: both pick the same wrong answer, both are wrong with different answers, and both are right.
+For each group we compare the two models' hidden states layer by layer with centered kernel alignment (CKA; Kornblith et al., 2019), which compares how each model arranges the same set of inputs and needs no neuron-to-neuron match.
+The test is whether the same-wrong group shows higher similarity than the other two.
 
-## What runs now
+## Status
 
-`xai.py`: pretrained ResNet18 (ImageNet), two existing attribution methods (Grad-CAM, Integrated Gradients via Captum), scored with a deletion test (zero the most-attributed pixels first; lower mean probability = more faithful) against a random-attribution baseline. Saves a figure to `results/`.
-This is the comparison harness for a vision-side project; swap or extend `METHODS` with the new method.
+
+## Layout
+
+| Path | Contents |
+|---|---|
+
+## Build the proposal
 
 ```bash
-python3 -m venv .venv && .venv/bin/pip install -r requirements.txt
-.venv/bin/python test_xai.py      # self-check, prints "ok"
-.venv/bin/python xai.py           # or: xai.py img1.jpg img2.jpg
+cd proposal && tectonic -X compile proposal.tex
 ```
-
-Sample run (CPU, PyTorch hub `dog.jpg`, predicted Samoyed): deletion random 0.158, Grad-CAM 0.210, IG 0.137 (one image only, not a result).
