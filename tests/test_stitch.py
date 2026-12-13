@@ -102,6 +102,12 @@ def test_stratified_difference_ignores_strata_missing_a_group():
     assert sl.stratified_difference(n1, k1, n0, k0) == pytest.approx(0.2)
 
 
+def test_stratified_difference_ignores_empty_strata():
+    n1, k1 = np.array([10.0, 0.0]), np.array([8.0, 0.0])
+    n0, k0 = np.array([10.0, 0.0]), np.array([6.0, 0.0])
+    assert sl.stratified_difference(n1, k1, n0, k0) == pytest.approx(0.2)
+
+
 def test_stratification_removes_a_difference_that_is_only_due_to_the_stratum():
     rng = np.random.default_rng(3)
     q = np.repeat(np.arange(400), 4)

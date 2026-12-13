@@ -200,7 +200,7 @@ def stratified_difference(n1, k1, n0, k0):
     """
     with np.errstate(invalid="ignore", divide="ignore"):
         d = k1 / n1 - k0 / n0
-        w = n1 * n0 / (n1 + n0)
+        w = np.where(n1 + n0 > 0, n1 * n0 / (n1 + n0), 0.0)  # an empty stratum would give 0/0
         d = np.where(w > 0, d, 0.0)
         return (w * d).sum(-1) / w.sum(-1)
 

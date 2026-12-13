@@ -715,7 +715,8 @@ def run_analyze(data, out):
         print({k: r[k] for k in ("test", "band", "direction", "estimate", "ci95", "p_permutation", "p_holm")}, flush=True)
 
     print("robustness", flush=True)
-    full_plurality = np.array([sl.question_groups(meta, "plurality")[q] for q in qid])
+    plurality_q = sl.question_groups(meta, "plurality")
+    full_plurality = np.array([plurality_q[q] for q in qid])
     rb = {}
     rb["labels_from_all_four_rotations"] = main_tests(data, per_prompt, oof, full_plurality, n_boot=1000, n_perm=1000)
     rb["with_moral_scenarios"] = main_tests(data, per_prompt, oof, loo, exclude_moral=False, n_boot=1000, n_perm=1000)
