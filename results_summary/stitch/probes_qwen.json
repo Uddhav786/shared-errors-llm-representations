@@ -1,0 +1,457 @@
+{
+  "model": "Qwen/Qwen2.5-1.5B",
+  "blocks": 28,
+  "bands": {
+    "early": 5,
+    "middle": 14,
+    "late": 23
+  },
+  "layers": [
+    {
+      "layer": 0,
+      "relative_depth": 0.0,
+      "lambda_per_fold": [
+        0.0001,
+        0.0001,
+        0.0001,
+        0.0001,
+        0.0001
+      ],
+      "probe_acc": 0.2680173764421023,
+      "probe_acc_wrong_prompts": 0.2838155154844712,
+      "probe_says_correct_letter_on_wrong_prompts": 0.23897922112445172,
+      "logit_lens_acc": 0.2321606608745193
+    },
+    {
+      "layer": 1,
+      "relative_depth": 0.03571428571428571,
+      "lambda_per_fold": [
+        0.001,
+        0.01,
+        0.1,
+        0.01,
+        0.0001
+      ],
+      "probe_acc": 0.3181348810710725,
+      "probe_acc_wrong_prompts": 0.3645385671879846,
+      "probe_says_correct_letter_on_wrong_prompts": 0.21563067653183288,
+      "logit_lens_acc": 0.2321606608745193
+    },
+    {
+      "layer": 2,
+      "relative_depth": 0.07142857142857142,
+      "lambda_per_fold": [
+        0.001,
+        0.01,
+        0.001,
+        0.001,
+        0.0001
+      ],
+      "probe_acc": 0.332538099985757,
+      "probe_acc_wrong_prompts": 0.37685525674538123,
+      "probe_says_correct_letter_on_wrong_prompts": 0.21261796110052722,
+      "logit_lens_acc": 0.23223187580116791
+    },
+    {
+      "layer": 3,
+      "relative_depth": 0.10714285714285714,
+      "lambda_per_fold": [
+        0.01,
+        0.001,
+        0.0001,
+        0.001,
+        0.001
+      ],
+      "probe_acc": 0.3373985187295257,
+      "probe_acc_wrong_prompts": 0.3774755216871206,
+      "probe_says_correct_letter_on_wrong_prompts": 0.2112888219396571,
+      "logit_lens_acc": 0.2321606608745193
+    },
+    {
+      "layer": 4,
+      "relative_depth": 0.14285714285714285,
+      "lambda_per_fold": [
+        0.001,
+        0.001,
+        0.01,
+        0.01,
+        0.01
+      ],
+      "probe_acc": 0.34081683520865974,
+      "probe_acc_wrong_prompts": 0.383766780381906,
+      "probe_says_correct_letter_on_wrong_prompts": 0.2112888219396571,
+      "logit_lens_acc": 0.24446303945306935
+    },
+    {
+      "layer": 5,
+      "relative_depth": 0.17857142857142858,
+      "lambda_per_fold": [
+        0.001,
+        0.001,
+        0.01,
+        0.01,
+        0.001
+      ],
+      "probe_acc": 0.34266842330152397,
+      "probe_acc_wrong_prompts": 0.3855832705684285,
+      "probe_says_correct_letter_on_wrong_prompts": 0.2087634575340038,
+      "logit_lens_acc": 0.2540414470873095,
+      "shuffled_label_probe_acc": 0.26153681811707735
+    },
+    {
+      "layer": 6,
+      "relative_depth": 0.21428571428571427,
+      "lambda_per_fold": [
+        0.001,
+        0.0001,
+        0.01,
+        0.001,
+        0.0001
+      ],
+      "probe_acc": 0.34597991739068507,
+      "probe_acc_wrong_prompts": 0.38700101900669,
+      "probe_says_correct_letter_on_wrong_prompts": 0.21026981524965663,
+      "logit_lens_acc": 0.2532580828941746
+    },
+    {
+      "layer": 7,
+      "relative_depth": 0.25,
+      "lambda_per_fold": [
+        0.01,
+        0.001,
+        0.0001,
+        0.001,
+        0.001
+      ],
+      "probe_acc": 0.34332716137302377,
+      "probe_acc_wrong_prompts": 0.38713393292277704,
+      "probe_says_correct_letter_on_wrong_prompts": 0.20747862301182934,
+      "logit_lens_acc": 0.2534361202107962
+    },
+    {
+      "layer": 8,
+      "relative_depth": 0.2857142857142857,
+      "lambda_per_fold": [
+        0.001,
+        0.01,
+        0.01,
+        0.01,
+        0.001
+      ],
+      "probe_acc": 0.3439680957128614,
+      "probe_acc_wrong_prompts": 0.3871782375614727,
+      "probe_says_correct_letter_on_wrong_prompts": 0.2069026627087856,
+      "logit_lens_acc": 0.25519868964534964
+    },
+    {
+      "layer": 9,
+      "relative_depth": 0.32142857142857145,
+      "lambda_per_fold": [
+        0.0001,
+        0.001,
+        0.001,
+        0.001,
+        0.0001
+      ],
+      "probe_acc": 0.3486682808716707,
+      "probe_acc_wrong_prompts": 0.3916087014310398,
+      "probe_says_correct_letter_on_wrong_prompts": 0.20991537814009126,
+      "logit_lens_acc": 0.25418387694060673
+    },
+    {
+      "layer": 10,
+      "relative_depth": 0.35714285714285715,
+      "lambda_per_fold": [
+        0.001,
+        0.001,
+        0.001,
+        0.001,
+        0.001
+      ],
+      "probe_acc": 0.3569470160945734,
+      "probe_acc_wrong_prompts": 0.39621638385538965,
+      "probe_says_correct_letter_on_wrong_prompts": 0.20734570909574232,
+      "logit_lens_acc": 0.2412227602905569
+    },
+    {
+      "layer": 11,
+      "relative_depth": 0.39285714285714285,
+      "lambda_per_fold": [
+        0.001,
+        0.0001,
+        0.001,
+        0.0001,
+        0.0001
+      ],
+      "probe_acc": 0.3625551915681527,
+      "probe_acc_wrong_prompts": 0.3998493642284347,
+      "probe_says_correct_letter_on_wrong_prompts": 0.20929511319835187,
+      "logit_lens_acc": 0.24797037459051416
+    },
+    {
+      "layer": 12,
+      "relative_depth": 0.42857142857142855,
+      "lambda_per_fold": [
+        0.001,
+        0.001,
+        0.0001,
+        0.001,
+        0.0001
+      ],
+      "probe_acc": 0.36848383421165076,
+      "probe_acc_wrong_prompts": 0.4034380399627841,
+      "probe_says_correct_letter_on_wrong_prompts": 0.20561782818661115,
+      "logit_lens_acc": 0.2530088306509044
+    },
+    {
+      "layer": 13,
+      "relative_depth": 0.4642857142857143,
+      "lambda_per_fold": [
+        0.001,
+        0.001,
+        0.0001,
+        0.001,
+        0.01
+      ],
+      "probe_acc": 0.36835920809001566,
+      "probe_acc_wrong_prompts": 0.40383678171104515,
+      "probe_says_correct_letter_on_wrong_prompts": 0.20561782818661115,
+      "logit_lens_acc": 0.25206523287281013
+    },
+    {
+      "layer": 14,
+      "relative_depth": 0.5,
+      "lambda_per_fold": [
+        0.001,
+        0.001,
+        0.0001,
+        0.001,
+        0.0001
+      ],
+      "probe_acc": 0.4211294687366472,
+      "probe_acc_wrong_prompts": 0.4297106907093173,
+      "probe_says_correct_letter_on_wrong_prompts": 0.20619378848965486,
+      "logit_lens_acc": 0.24464107676969093,
+      "shuffled_label_probe_acc": 0.25703247400655177
+    },
+    {
+      "layer": 15,
+      "relative_depth": 0.5357142857142857,
+      "lambda_per_fold": [
+        0.001,
+        0.0001,
+        0.001,
+        0.0001,
+        0.001
+      ],
+      "probe_acc": 0.46054693063666147,
+      "probe_acc_wrong_prompts": 0.4469008905232378,
+      "probe_says_correct_letter_on_wrong_prompts": 0.20517478179965443,
+      "logit_lens_acc": 0.24316336704173194
+    },
+    {
+      "layer": 16,
+      "relative_depth": 0.5714285714285714,
+      "lambda_per_fold": [
+        0.001,
+        0.0001,
+        0.0001,
+        0.001,
+        0.001
+      ],
+      "probe_acc": 0.4962790200826093,
+      "probe_acc_wrong_prompts": 0.46776837534889903,
+      "probe_says_correct_letter_on_wrong_prompts": 0.20495325860617605,
+      "logit_lens_acc": 0.2454244409628258
+    },
+    {
+      "layer": 17,
+      "relative_depth": 0.6071428571428571,
+      "lambda_per_fold": [
+        0.001,
+        0.001,
+        0.0001,
+        0.001,
+        0.001
+      ],
+      "probe_acc": 0.6516877937615724,
+      "probe_acc_wrong_prompts": 0.5656373222276372,
+      "probe_says_correct_letter_on_wrong_prompts": 0.18368703203225378,
+      "logit_lens_acc": 0.2568544366899302
+    },
+    {
+      "layer": 18,
+      "relative_depth": 0.6428571428571429,
+      "lambda_per_fold": [
+        0.001,
+        0.001,
+        0.001,
+        0.001,
+        0.001
+      ],
+      "probe_acc": 0.6682452642073778,
+      "probe_acc_wrong_prompts": 0.578618581365469,
+      "probe_says_correct_letter_on_wrong_prompts": 0.17673120375703336,
+      "logit_lens_acc": 0.25576840905853865
+    },
+    {
+      "layer": 19,
+      "relative_depth": 0.6785714285714286,
+      "lambda_per_fold": [
+        0.001,
+        0.001,
+        0.001,
+        0.001,
+        0.001
+      ],
+      "probe_acc": 0.8344609030052699,
+      "probe_acc_wrong_prompts": 0.7557042222320677,
+      "probe_says_correct_letter_on_wrong_prompts": 0.11319835186744052,
+      "logit_lens_acc": 0.2341190713573565
+    },
+    {
+      "layer": 20,
+      "relative_depth": 0.7142857142857143,
+      "lambda_per_fold": [
+        0.001,
+        0.001,
+        0.001,
+        0.001,
+        0.001
+      ],
+      "probe_acc": 0.8281227745335422,
+      "probe_acc_wrong_prompts": 0.7480838243764122,
+      "probe_says_correct_letter_on_wrong_prompts": 0.11678702760178991,
+      "logit_lens_acc": 0.27757798034468023
+    },
+    {
+      "layer": 21,
+      "relative_depth": 0.75,
+      "lambda_per_fold": [
+        0.001,
+        0.001,
+        0.001,
+        0.001,
+        0.001
+      ],
+      "probe_acc": 0.8939965816835209,
+      "probe_acc_wrong_prompts": 0.83899694297993,
+      "probe_says_correct_letter_on_wrong_prompts": 0.07846351513003412,
+      "logit_lens_acc": 0.26096709870388834
+    },
+    {
+      "layer": 22,
+      "relative_depth": 0.7857142857142857,
+      "lambda_per_fold": [
+        0.0001,
+        0.001,
+        0.001,
+        0.001,
+        0.001
+      ],
+      "probe_acc": 0.9770153824241561,
+      "probe_acc_wrong_prompts": 0.962385361747375,
+      "probe_says_correct_letter_on_wrong_prompts": 0.019804173496965134,
+      "logit_lens_acc": 0.43416180031334567
+    },
+    {
+      "layer": 23,
+      "relative_depth": 0.8214285714285714,
+      "lambda_per_fold": [
+        0.001,
+        0.001,
+        0.001,
+        0.001,
+        0.0001
+      ],
+      "probe_acc": 0.9820004272895599,
+      "probe_acc_wrong_prompts": 0.9696956271321607,
+      "probe_says_correct_letter_on_wrong_prompts": 0.01634841167870276,
+      "logit_lens_acc": 0.7539702321606608,
+      "shuffled_label_probe_acc": 0.25528770830366043
+    },
+    {
+      "layer": 24,
+      "relative_depth": 0.8571428571428571,
+      "lambda_per_fold": [
+        0.001,
+        0.001,
+        0.001,
+        0.001,
+        0.001
+      ],
+      "probe_acc": 0.9842793049423159,
+      "probe_acc_wrong_prompts": 0.9736830446147712,
+      "probe_says_correct_letter_on_wrong_prompts": 0.014088875105223516,
+      "logit_lens_acc": 0.8605611736219911
+    },
+    {
+      "layer": 25,
+      "relative_depth": 0.8928571428571429,
+      "lambda_per_fold": [
+        0.001,
+        0.0001,
+        0.001,
+        0.001,
+        0.0001
+      ],
+      "probe_acc": 0.9844751459905996,
+      "probe_acc_wrong_prompts": 0.9734615214212928,
+      "probe_says_correct_letter_on_wrong_prompts": 0.014487616853484559,
+      "logit_lens_acc": 0.8367219769263637
+    },
+    {
+      "layer": 26,
+      "relative_depth": 0.9285714285714286,
+      "lambda_per_fold": [
+        0.001,
+        0.0001,
+        0.001,
+        0.001,
+        0.0001
+      ],
+      "probe_acc": 0.9849914542088022,
+      "probe_acc_wrong_prompts": 0.974657746666076,
+      "probe_says_correct_letter_on_wrong_prompts": 0.014088875105223516,
+      "logit_lens_acc": 0.855754166073209
+    },
+    {
+      "layer": 27,
+      "relative_depth": 0.9642857142857143,
+      "lambda_per_fold": [
+        0.001,
+        0.001,
+        0.001,
+        0.001,
+        0.0001
+      ],
+      "probe_acc": 0.9850448654037887,
+      "probe_acc_wrong_prompts": 0.9747020513047716,
+      "probe_says_correct_letter_on_wrong_prompts": 0.01355721944087546,
+      "logit_lens_acc": 0.8594573422589374
+    },
+    {
+      "layer": 28,
+      "relative_depth": 1.0,
+      "lambda_per_fold": [
+        0.001,
+        0.001,
+        0.001,
+        0.0001,
+        0.0001
+      ],
+      "probe_acc": 0.9814129041447087,
+      "probe_acc_wrong_prompts": 0.968455097248682,
+      "probe_says_correct_letter_on_wrong_prompts": 0.01630410704000709,
+      "logit_lens_acc": 1.0
+    }
+  ],
+  "majority_letter_acc": 0.2680173764421023,
+  "subject_majority_letter_acc": 0.2965389545648768,
+  "letter_share": [
+    0.2321606608745193,
+    0.2532580828941746,
+    0.2680173764421023,
+    0.24656387978920383
+  ]
+}

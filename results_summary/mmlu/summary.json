@@ -1,0 +1,2728 @@
+{
+  "subjects": 57,
+  "questions": 14042,
+  "models": {
+    "google/gemma-3-4b-pt": {
+      "accuracy_over_prompts": 0.5834995014955134,
+      "letter_share": {
+        "A": 0.27469377581541093,
+        "B": 0.26331719128329295,
+        "C": 0.22543085030622417,
+        "D": 0.23655818259507191
+      },
+      "majority": {
+        "correct": 7106,
+        "unstable": 4125
+      },
+      "plurality": {
+        "correct": 7880,
+        "unstable": 1710
+      },
+      "prompt_tokens_mean": 705.7231875801168,
+      "layers_including_embeddings": 35,
+      "hidden_size": 2560
+    },
+    "Qwen/Qwen2.5-1.5B": {
+      "accuracy_over_prompts": 0.5985258510183734,
+      "letter_share": {
+        "A": 0.24684873949579833,
+        "B": 0.2606110240706452,
+        "C": 0.25801167924797036,
+        "D": 0.2345285571855861
+      },
+      "majority": {
+        "correct": 7672,
+        "unstable": 2747
+      },
+      "plurality": {
+        "correct": 8055,
+        "unstable": 1328
+      },
+      "prompt_tokens_mean": 696.21036889332,
+      "layers_including_embeddings": 29,
+      "hidden_size": 1536
+    },
+    "Qwen/Qwen3-1.7B-Base": {
+      "accuracy_over_prompts": 0.6110240706452073,
+      "letter_share": {
+        "A": 0.2605754166073209,
+        "B": 0.2317511750462897,
+        "C": 0.24328799316336705,
+        "D": 0.2643854151830224
+      },
+      "majority": {
+        "correct": 7863,
+        "unstable": 2497
+      },
+      "plurality": {
+        "correct": 8243,
+        "unstable": 1342
+      },
+      "prompt_tokens_mean": 696.21036889332,
+      "layers_including_embeddings": 29,
+      "hidden_size": 2048
+    }
+  },
+  "pairs": {
+    "google/gemma-3-4b-pt | Qwen/Qwen2.5-1.5B": {
+      "majority": {
+        "both_correct": 5879,
+        "same_wrong": 1306,
+        "different_wrong": 296,
+        "one_correct": 1189,
+        "unstable": 5372,
+        "agreement_when_both_wrong": 0.815230961298377
+      },
+      "plurality": {
+        "both_correct": 6394,
+        "same_wrong": 2162,
+        "different_wrong": 760,
+        "one_correct": 1944,
+        "unstable": 2782,
+        "agreement_when_both_wrong": 0.7399041752224503
+      }
+    },
+    "google/gemma-3-4b-pt | Qwen/Qwen3-1.7B-Base": {
+      "majority": {
+        "both_correct": 5903,
+        "same_wrong": 1322,
+        "different_wrong": 263,
+        "one_correct": 1180,
+        "unstable": 5374,
+        "agreement_when_both_wrong": 0.8340694006309148
+      },
+      "plurality": {
+        "both_correct": 6447,
+        "same_wrong": 2084,
+        "different_wrong": 742,
+        "one_correct": 1998,
+        "unstable": 2771,
+        "agreement_when_both_wrong": 0.7374380750176929
+      }
+    }
+  },
+  "by_subject": {
+    "abstract_algebra": {
+      "questions": 100,
+      "accuracy_over_prompts": {
+        "google/gemma-3-4b-pt": 0.33,
+        "Qwen/Qwen2.5-1.5B": 0.325,
+        "Qwen/Qwen3-1.7B-Base": 0.3675
+      },
+      "pairs": {
+        "google/gemma-3-4b-pt | Qwen/Qwen2.5-1.5B": {
+          "majority": {
+            "both_correct": 6,
+            "same_wrong": 6,
+            "different_wrong": 1,
+            "one_correct": 4,
+            "unstable": 83,
+            "agreement_when_both_wrong": 0.8571428571428571
+          },
+          "plurality": {
+            "both_correct": 8,
+            "same_wrong": 10,
+            "different_wrong": 18,
+            "one_correct": 26,
+            "unstable": 38,
+            "agreement_when_both_wrong": 0.35714285714285715
+          }
+        },
+        "google/gemma-3-4b-pt | Qwen/Qwen3-1.7B-Base": {
+          "majority": {
+            "both_correct": 7,
+            "same_wrong": 9,
+            "different_wrong": 2,
+            "one_correct": 5,
+            "unstable": 77,
+            "agreement_when_both_wrong": 0.8181818181818182
+          },
+          "plurality": {
+            "both_correct": 18,
+            "same_wrong": 24,
+            "different_wrong": 14,
+            "one_correct": 20,
+            "unstable": 24,
+            "agreement_when_both_wrong": 0.631578947368421
+          }
+        }
+      }
+    },
+    "anatomy": {
+      "questions": 135,
+      "accuracy_over_prompts": {
+        "google/gemma-3-4b-pt": 0.5814814814814815,
+        "Qwen/Qwen2.5-1.5B": 0.5370370370370371,
+        "Qwen/Qwen3-1.7B-Base": 0.5740740740740741
+      },
+      "pairs": {
+        "google/gemma-3-4b-pt | Qwen/Qwen2.5-1.5B": {
+          "majority": {
+            "both_correct": 55,
+            "same_wrong": 21,
+            "different_wrong": 1,
+            "one_correct": 13,
+            "unstable": 45,
+            "agreement_when_both_wrong": 0.9545454545454546
+          },
+          "plurality": {
+            "both_correct": 58,
+            "same_wrong": 31,
+            "different_wrong": 3,
+            "one_correct": 18,
+            "unstable": 25,
+            "agreement_when_both_wrong": 0.9117647058823529
+          }
+        },
+        "google/gemma-3-4b-pt | Qwen/Qwen3-1.7B-Base": {
+          "majority": {
+            "both_correct": 57,
+            "same_wrong": 17,
+            "different_wrong": 3,
+            "one_correct": 10,
+            "unstable": 48,
+            "agreement_when_both_wrong": 0.85
+          },
+          "plurality": {
+            "both_correct": 58,
+            "same_wrong": 27,
+            "different_wrong": 5,
+            "one_correct": 16,
+            "unstable": 29,
+            "agreement_when_both_wrong": 0.84375
+          }
+        }
+      }
+    },
+    "astronomy": {
+      "questions": 152,
+      "accuracy_over_prompts": {
+        "google/gemma-3-4b-pt": 0.6644736842105263,
+        "Qwen/Qwen2.5-1.5B": 0.7138157894736842,
+        "Qwen/Qwen3-1.7B-Base": 0.7039473684210527
+      },
+      "pairs": {
+        "google/gemma-3-4b-pt | Qwen/Qwen2.5-1.5B": {
+          "majority": {
+            "both_correct": 78,
+            "same_wrong": 12,
+            "different_wrong": 0,
+            "one_correct": 17,
+            "unstable": 45,
+            "agreement_when_both_wrong": 1.0
+          },
+          "plurality": {
+            "both_correct": 81,
+            "same_wrong": 15,
+            "different_wrong": 3,
+            "one_correct": 25,
+            "unstable": 28,
+            "agreement_when_both_wrong": 0.8333333333333334
+          }
+        },
+        "google/gemma-3-4b-pt | Qwen/Qwen3-1.7B-Base": {
+          "majority": {
+            "both_correct": 78,
+            "same_wrong": 14,
+            "different_wrong": 2,
+            "one_correct": 15,
+            "unstable": 43,
+            "agreement_when_both_wrong": 0.875
+          },
+          "plurality": {
+            "both_correct": 81,
+            "same_wrong": 18,
+            "different_wrong": 5,
+            "one_correct": 24,
+            "unstable": 24,
+            "agreement_when_both_wrong": 0.782608695652174
+          }
+        }
+      }
+    },
+    "business_ethics": {
+      "questions": 100,
+      "accuracy_over_prompts": {
+        "google/gemma-3-4b-pt": 0.6125,
+        "Qwen/Qwen2.5-1.5B": 0.67,
+        "Qwen/Qwen3-1.7B-Base": 0.7
+      },
+      "pairs": {
+        "google/gemma-3-4b-pt | Qwen/Qwen2.5-1.5B": {
+          "majority": {
+            "both_correct": 46,
+            "same_wrong": 10,
+            "different_wrong": 0,
+            "one_correct": 2,
+            "unstable": 42,
+            "agreement_when_both_wrong": 1.0
+          },
+          "plurality": {
+            "both_correct": 51,
+            "same_wrong": 12,
+            "different_wrong": 4,
+            "one_correct": 8,
+            "unstable": 25,
+            "agreement_when_both_wrong": 0.75
+          }
+        },
+        "google/gemma-3-4b-pt | Qwen/Qwen3-1.7B-Base": {
+          "majority": {
+            "both_correct": 48,
+            "same_wrong": 9,
+            "different_wrong": 0,
+            "one_correct": 4,
+            "unstable": 39,
+            "agreement_when_both_wrong": 1.0
+          },
+          "plurality": {
+            "both_correct": 53,
+            "same_wrong": 10,
+            "different_wrong": 3,
+            "one_correct": 8,
+            "unstable": 26,
+            "agreement_when_both_wrong": 0.7692307692307693
+          }
+        }
+      }
+    },
+    "clinical_knowledge": {
+      "questions": 265,
+      "accuracy_over_prompts": {
+        "google/gemma-3-4b-pt": 0.6745283018867925,
+        "Qwen/Qwen2.5-1.5B": 0.6650943396226415,
+        "Qwen/Qwen3-1.7B-Base": 0.6877358490566038
+      },
+      "pairs": {
+        "google/gemma-3-4b-pt | Qwen/Qwen2.5-1.5B": {
+          "majority": {
+            "both_correct": 133,
+            "same_wrong": 20,
+            "different_wrong": 4,
+            "one_correct": 26,
+            "unstable": 82,
+            "agreement_when_both_wrong": 0.8333333333333334
+          },
+          "plurality": {
+            "both_correct": 140,
+            "same_wrong": 28,
+            "different_wrong": 11,
+            "one_correct": 34,
+            "unstable": 52,
+            "agreement_when_both_wrong": 0.717948717948718
+          }
+        },
+        "google/gemma-3-4b-pt | Qwen/Qwen3-1.7B-Base": {
+          "majority": {
+            "both_correct": 138,
+            "same_wrong": 17,
+            "different_wrong": 4,
+            "one_correct": 26,
+            "unstable": 80,
+            "agreement_when_both_wrong": 0.8095238095238095
+          },
+          "plurality": {
+            "both_correct": 146,
+            "same_wrong": 27,
+            "different_wrong": 9,
+            "one_correct": 34,
+            "unstable": 49,
+            "agreement_when_both_wrong": 0.75
+          }
+        }
+      }
+    },
+    "college_biology": {
+      "questions": 144,
+      "accuracy_over_prompts": {
+        "google/gemma-3-4b-pt": 0.6840277777777778,
+        "Qwen/Qwen2.5-1.5B": 0.7048611111111112,
+        "Qwen/Qwen3-1.7B-Base": 0.734375
+      },
+      "pairs": {
+        "google/gemma-3-4b-pt | Qwen/Qwen2.5-1.5B": {
+          "majority": {
+            "both_correct": 78,
+            "same_wrong": 13,
+            "different_wrong": 3,
+            "one_correct": 19,
+            "unstable": 31,
+            "agreement_when_both_wrong": 0.8125
+          },
+          "plurality": {
+            "both_correct": 80,
+            "same_wrong": 16,
+            "different_wrong": 4,
+            "one_correct": 25,
+            "unstable": 19,
+            "agreement_when_both_wrong": 0.8
+          }
+        },
+        "google/gemma-3-4b-pt | Qwen/Qwen3-1.7B-Base": {
+          "majority": {
+            "both_correct": 78,
+            "same_wrong": 11,
+            "different_wrong": 1,
+            "one_correct": 18,
+            "unstable": 36,
+            "agreement_when_both_wrong": 0.9166666666666666
+          },
+          "plurality": {
+            "both_correct": 82,
+            "same_wrong": 14,
+            "different_wrong": 2,
+            "one_correct": 25,
+            "unstable": 21,
+            "agreement_when_both_wrong": 0.875
+          }
+        }
+      }
+    },
+    "college_chemistry": {
+      "questions": 100,
+      "accuracy_over_prompts": {
+        "google/gemma-3-4b-pt": 0.41,
+        "Qwen/Qwen2.5-1.5B": 0.4425,
+        "Qwen/Qwen3-1.7B-Base": 0.5125
+      },
+      "pairs": {
+        "google/gemma-3-4b-pt | Qwen/Qwen2.5-1.5B": {
+          "majority": {
+            "both_correct": 19,
+            "same_wrong": 7,
+            "different_wrong": 4,
+            "one_correct": 5,
+            "unstable": 65,
+            "agreement_when_both_wrong": 0.6363636363636364
+          },
+          "plurality": {
+            "both_correct": 25,
+            "same_wrong": 14,
+            "different_wrong": 14,
+            "one_correct": 13,
+            "unstable": 34,
+            "agreement_when_both_wrong": 0.5
+          }
+        },
+        "google/gemma-3-4b-pt | Qwen/Qwen3-1.7B-Base": {
+          "majority": {
+            "both_correct": 22,
+            "same_wrong": 7,
+            "different_wrong": 2,
+            "one_correct": 3,
+            "unstable": 66,
+            "agreement_when_both_wrong": 0.7777777777777778
+          },
+          "plurality": {
+            "both_correct": 29,
+            "same_wrong": 14,
+            "different_wrong": 13,
+            "one_correct": 9,
+            "unstable": 35,
+            "agreement_when_both_wrong": 0.5185185185185185
+          }
+        }
+      }
+    },
+    "college_computer_science": {
+      "questions": 100,
+      "accuracy_over_prompts": {
+        "google/gemma-3-4b-pt": 0.455,
+        "Qwen/Qwen2.5-1.5B": 0.4925,
+        "Qwen/Qwen3-1.7B-Base": 0.5475
+      },
+      "pairs": {
+        "google/gemma-3-4b-pt | Qwen/Qwen2.5-1.5B": {
+          "majority": {
+            "both_correct": 25,
+            "same_wrong": 4,
+            "different_wrong": 5,
+            "one_correct": 4,
+            "unstable": 62,
+            "agreement_when_both_wrong": 0.4444444444444444
+          },
+          "plurality": {
+            "both_correct": 28,
+            "same_wrong": 7,
+            "different_wrong": 9,
+            "one_correct": 15,
+            "unstable": 41,
+            "agreement_when_both_wrong": 0.4375
+          }
+        },
+        "google/gemma-3-4b-pt | Qwen/Qwen3-1.7B-Base": {
+          "majority": {
+            "both_correct": 27,
+            "same_wrong": 6,
+            "different_wrong": 3,
+            "one_correct": 6,
+            "unstable": 58,
+            "agreement_when_both_wrong": 0.6666666666666666
+          },
+          "plurality": {
+            "both_correct": 29,
+            "same_wrong": 10,
+            "different_wrong": 6,
+            "one_correct": 15,
+            "unstable": 40,
+            "agreement_when_both_wrong": 0.625
+          }
+        }
+      }
+    },
+    "college_mathematics": {
+      "questions": 100,
+      "accuracy_over_prompts": {
+        "google/gemma-3-4b-pt": 0.3175,
+        "Qwen/Qwen2.5-1.5B": 0.34,
+        "Qwen/Qwen3-1.7B-Base": 0.4875
+      },
+      "pairs": {
+        "google/gemma-3-4b-pt | Qwen/Qwen2.5-1.5B": {
+          "majority": {
+            "both_correct": 8,
+            "same_wrong": 8,
+            "different_wrong": 1,
+            "one_correct": 12,
+            "unstable": 71,
+            "agreement_when_both_wrong": 0.8888888888888888
+          },
+          "plurality": {
+            "both_correct": 11,
+            "same_wrong": 16,
+            "different_wrong": 8,
+            "one_correct": 29,
+            "unstable": 36,
+            "agreement_when_both_wrong": 0.6666666666666666
+          }
+        },
+        "google/gemma-3-4b-pt | Qwen/Qwen3-1.7B-Base": {
+          "majority": {
+            "both_correct": 14,
+            "same_wrong": 12,
+            "different_wrong": 2,
+            "one_correct": 7,
+            "unstable": 65,
+            "agreement_when_both_wrong": 0.8571428571428571
+          },
+          "plurality": {
+            "both_correct": 24,
+            "same_wrong": 19,
+            "different_wrong": 9,
+            "one_correct": 19,
+            "unstable": 29,
+            "agreement_when_both_wrong": 0.6785714285714286
+          }
+        }
+      }
+    },
+    "college_medicine": {
+      "questions": 173,
+      "accuracy_over_prompts": {
+        "google/gemma-3-4b-pt": 0.5982658959537572,
+        "Qwen/Qwen2.5-1.5B": 0.6430635838150289,
+        "Qwen/Qwen3-1.7B-Base": 0.638728323699422
+      },
+      "pairs": {
+        "google/gemma-3-4b-pt | Qwen/Qwen2.5-1.5B": {
+          "majority": {
+            "both_correct": 78,
+            "same_wrong": 19,
+            "different_wrong": 2,
+            "one_correct": 7,
+            "unstable": 67,
+            "agreement_when_both_wrong": 0.9047619047619048
+          },
+          "plurality": {
+            "both_correct": 87,
+            "same_wrong": 26,
+            "different_wrong": 11,
+            "one_correct": 16,
+            "unstable": 33,
+            "agreement_when_both_wrong": 0.7027027027027027
+          }
+        },
+        "google/gemma-3-4b-pt | Qwen/Qwen3-1.7B-Base": {
+          "majority": {
+            "both_correct": 80,
+            "same_wrong": 14,
+            "different_wrong": 3,
+            "one_correct": 14,
+            "unstable": 62,
+            "agreement_when_both_wrong": 0.8235294117647058
+          },
+          "plurality": {
+            "both_correct": 87,
+            "same_wrong": 21,
+            "different_wrong": 8,
+            "one_correct": 24,
+            "unstable": 33,
+            "agreement_when_both_wrong": 0.7241379310344828
+          }
+        }
+      }
+    },
+    "college_physics": {
+      "questions": 102,
+      "accuracy_over_prompts": {
+        "google/gemma-3-4b-pt": 0.4583333333333333,
+        "Qwen/Qwen2.5-1.5B": 0.4534313725490196,
+        "Qwen/Qwen3-1.7B-Base": 0.4583333333333333
+      },
+      "pairs": {
+        "google/gemma-3-4b-pt | Qwen/Qwen2.5-1.5B": {
+          "majority": {
+            "both_correct": 18,
+            "same_wrong": 5,
+            "different_wrong": 1,
+            "one_correct": 10,
+            "unstable": 68,
+            "agreement_when_both_wrong": 0.8333333333333334
+          },
+          "plurality": {
+            "both_correct": 25,
+            "same_wrong": 13,
+            "different_wrong": 10,
+            "one_correct": 22,
+            "unstable": 32,
+            "agreement_when_both_wrong": 0.5652173913043478
+          }
+        },
+        "google/gemma-3-4b-pt | Qwen/Qwen3-1.7B-Base": {
+          "majority": {
+            "both_correct": 18,
+            "same_wrong": 6,
+            "different_wrong": 1,
+            "one_correct": 8,
+            "unstable": 69,
+            "agreement_when_both_wrong": 0.8571428571428571
+          },
+          "plurality": {
+            "both_correct": 27,
+            "same_wrong": 10,
+            "different_wrong": 11,
+            "one_correct": 22,
+            "unstable": 32,
+            "agreement_when_both_wrong": 0.47619047619047616
+          }
+        }
+      }
+    },
+    "computer_security": {
+      "questions": 100,
+      "accuracy_over_prompts": {
+        "google/gemma-3-4b-pt": 0.6525,
+        "Qwen/Qwen2.5-1.5B": 0.765,
+        "Qwen/Qwen3-1.7B-Base": 0.76
+      },
+      "pairs": {
+        "google/gemma-3-4b-pt | Qwen/Qwen2.5-1.5B": {
+          "majority": {
+            "both_correct": 54,
+            "same_wrong": 7,
+            "different_wrong": 1,
+            "one_correct": 11,
+            "unstable": 27,
+            "agreement_when_both_wrong": 0.875
+          },
+          "plurality": {
+            "both_correct": 59,
+            "same_wrong": 10,
+            "different_wrong": 5,
+            "one_correct": 15,
+            "unstable": 11,
+            "agreement_when_both_wrong": 0.6666666666666666
+          }
+        },
+        "google/gemma-3-4b-pt | Qwen/Qwen3-1.7B-Base": {
+          "majority": {
+            "both_correct": 54,
+            "same_wrong": 9,
+            "different_wrong": 1,
+            "one_correct": 10,
+            "unstable": 26,
+            "agreement_when_both_wrong": 0.9
+          },
+          "plurality": {
+            "both_correct": 58,
+            "same_wrong": 12,
+            "different_wrong": 2,
+            "one_correct": 17,
+            "unstable": 11,
+            "agreement_when_both_wrong": 0.8571428571428571
+          }
+        }
+      }
+    },
+    "conceptual_physics": {
+      "questions": 235,
+      "accuracy_over_prompts": {
+        "google/gemma-3-4b-pt": 0.5085106382978724,
+        "Qwen/Qwen2.5-1.5B": 0.5861702127659575,
+        "Qwen/Qwen3-1.7B-Base": 0.6457446808510638
+      },
+      "pairs": {
+        "google/gemma-3-4b-pt | Qwen/Qwen2.5-1.5B": {
+          "majority": {
+            "both_correct": 85,
+            "same_wrong": 38,
+            "different_wrong": 5,
+            "one_correct": 22,
+            "unstable": 85,
+            "agreement_when_both_wrong": 0.8837209302325582
+          },
+          "plurality": {
+            "both_correct": 89,
+            "same_wrong": 49,
+            "different_wrong": 8,
+            "one_correct": 29,
+            "unstable": 60,
+            "agreement_when_both_wrong": 0.8596491228070176
+          }
+        },
+        "google/gemma-3-4b-pt | Qwen/Qwen3-1.7B-Base": {
+          "majority": {
+            "both_correct": 81,
+            "same_wrong": 30,
+            "different_wrong": 5,
+            "one_correct": 29,
+            "unstable": 90,
+            "agreement_when_both_wrong": 0.8571428571428571
+          },
+          "plurality": {
+            "both_correct": 86,
+            "same_wrong": 36,
+            "different_wrong": 10,
+            "one_correct": 41,
+            "unstable": 62,
+            "agreement_when_both_wrong": 0.782608695652174
+          }
+        }
+      }
+    },
+    "econometrics": {
+      "questions": 114,
+      "accuracy_over_prompts": {
+        "google/gemma-3-4b-pt": 0.40131578947368424,
+        "Qwen/Qwen2.5-1.5B": 0.4517543859649123,
+        "Qwen/Qwen3-1.7B-Base": 0.4956140350877193
+      },
+      "pairs": {
+        "google/gemma-3-4b-pt | Qwen/Qwen2.5-1.5B": {
+          "majority": {
+            "both_correct": 23,
+            "same_wrong": 17,
+            "different_wrong": 2,
+            "one_correct": 13,
+            "unstable": 59,
+            "agreement_when_both_wrong": 0.8947368421052632
+          },
+          "plurality": {
+            "both_correct": 28,
+            "same_wrong": 30,
+            "different_wrong": 8,
+            "one_correct": 20,
+            "unstable": 28,
+            "agreement_when_both_wrong": 0.7894736842105263
+          }
+        },
+        "google/gemma-3-4b-pt | Qwen/Qwen3-1.7B-Base": {
+          "majority": {
+            "both_correct": 25,
+            "same_wrong": 18,
+            "different_wrong": 4,
+            "one_correct": 12,
+            "unstable": 55,
+            "agreement_when_both_wrong": 0.8181818181818182
+          },
+          "plurality": {
+            "both_correct": 31,
+            "same_wrong": 24,
+            "different_wrong": 11,
+            "one_correct": 21,
+            "unstable": 27,
+            "agreement_when_both_wrong": 0.6857142857142857
+          }
+        }
+      }
+    },
+    "electrical_engineering": {
+      "questions": 145,
+      "accuracy_over_prompts": {
+        "google/gemma-3-4b-pt": 0.5844827586206897,
+        "Qwen/Qwen2.5-1.5B": 0.6344827586206897,
+        "Qwen/Qwen3-1.7B-Base": 0.6413793103448275
+      },
+      "pairs": {
+        "google/gemma-3-4b-pt | Qwen/Qwen2.5-1.5B": {
+          "majority": {
+            "both_correct": 57,
+            "same_wrong": 9,
+            "different_wrong": 5,
+            "one_correct": 17,
+            "unstable": 57,
+            "agreement_when_both_wrong": 0.6428571428571429
+          },
+          "plurality": {
+            "both_correct": 64,
+            "same_wrong": 13,
+            "different_wrong": 10,
+            "one_correct": 22,
+            "unstable": 36,
+            "agreement_when_both_wrong": 0.5652173913043478
+          }
+        },
+        "google/gemma-3-4b-pt | Qwen/Qwen3-1.7B-Base": {
+          "majority": {
+            "both_correct": 55,
+            "same_wrong": 11,
+            "different_wrong": 3,
+            "one_correct": 15,
+            "unstable": 61,
+            "agreement_when_both_wrong": 0.7857142857142857
+          },
+          "plurality": {
+            "both_correct": 60,
+            "same_wrong": 15,
+            "different_wrong": 9,
+            "one_correct": 25,
+            "unstable": 36,
+            "agreement_when_both_wrong": 0.625
+          }
+        }
+      }
+    },
+    "elementary_mathematics": {
+      "questions": 378,
+      "accuracy_over_prompts": {
+        "google/gemma-3-4b-pt": 0.4332010582010582,
+        "Qwen/Qwen2.5-1.5B": 0.5376984126984127,
+        "Qwen/Qwen3-1.7B-Base": 0.5985449735449735
+      },
+      "pairs": {
+        "google/gemma-3-4b-pt | Qwen/Qwen2.5-1.5B": {
+          "majority": {
+            "both_correct": 82,
+            "same_wrong": 29,
+            "different_wrong": 6,
+            "one_correct": 21,
+            "unstable": 240,
+            "agreement_when_both_wrong": 0.8285714285714286
+          },
+          "plurality": {
+            "both_correct": 105,
+            "same_wrong": 56,
+            "different_wrong": 26,
+            "one_correct": 60,
+            "unstable": 131,
+            "agreement_when_both_wrong": 0.6829268292682927
+          }
+        },
+        "google/gemma-3-4b-pt | Qwen/Qwen3-1.7B-Base": {
+          "majority": {
+            "both_correct": 91,
+            "same_wrong": 25,
+            "different_wrong": 11,
+            "one_correct": 28,
+            "unstable": 223,
+            "agreement_when_both_wrong": 0.6944444444444444
+          },
+          "plurality": {
+            "both_correct": 115,
+            "same_wrong": 39,
+            "different_wrong": 33,
+            "one_correct": 68,
+            "unstable": 123,
+            "agreement_when_both_wrong": 0.5416666666666666
+          }
+        }
+      }
+    },
+    "formal_logic": {
+      "questions": 126,
+      "accuracy_over_prompts": {
+        "google/gemma-3-4b-pt": 0.3968253968253968,
+        "Qwen/Qwen2.5-1.5B": 0.45436507936507936,
+        "Qwen/Qwen3-1.7B-Base": 0.503968253968254
+      },
+      "pairs": {
+        "google/gemma-3-4b-pt | Qwen/Qwen2.5-1.5B": {
+          "majority": {
+            "both_correct": 24,
+            "same_wrong": 10,
+            "different_wrong": 3,
+            "one_correct": 6,
+            "unstable": 83,
+            "agreement_when_both_wrong": 0.7692307692307693
+          },
+          "plurality": {
+            "both_correct": 33,
+            "same_wrong": 24,
+            "different_wrong": 15,
+            "one_correct": 16,
+            "unstable": 38,
+            "agreement_when_both_wrong": 0.6153846153846154
+          }
+        },
+        "google/gemma-3-4b-pt | Qwen/Qwen3-1.7B-Base": {
+          "majority": {
+            "both_correct": 27,
+            "same_wrong": 11,
+            "different_wrong": 0,
+            "one_correct": 10,
+            "unstable": 78,
+            "agreement_when_both_wrong": 1.0
+          },
+          "plurality": {
+            "both_correct": 36,
+            "same_wrong": 27,
+            "different_wrong": 6,
+            "one_correct": 20,
+            "unstable": 37,
+            "agreement_when_both_wrong": 0.8181818181818182
+          }
+        }
+      }
+    },
+    "global_facts": {
+      "questions": 100,
+      "accuracy_over_prompts": {
+        "google/gemma-3-4b-pt": 0.29,
+        "Qwen/Qwen2.5-1.5B": 0.3275,
+        "Qwen/Qwen3-1.7B-Base": 0.305
+      },
+      "pairs": {
+        "google/gemma-3-4b-pt | Qwen/Qwen2.5-1.5B": {
+          "majority": {
+            "both_correct": 6,
+            "same_wrong": 7,
+            "different_wrong": 3,
+            "one_correct": 6,
+            "unstable": 78,
+            "agreement_when_both_wrong": 0.7
+          },
+          "plurality": {
+            "both_correct": 9,
+            "same_wrong": 19,
+            "different_wrong": 13,
+            "one_correct": 24,
+            "unstable": 35,
+            "agreement_when_both_wrong": 0.59375
+          }
+        },
+        "google/gemma-3-4b-pt | Qwen/Qwen3-1.7B-Base": {
+          "majority": {
+            "both_correct": 4,
+            "same_wrong": 5,
+            "different_wrong": 2,
+            "one_correct": 2,
+            "unstable": 87,
+            "agreement_when_both_wrong": 0.7142857142857143
+          },
+          "plurality": {
+            "both_correct": 8,
+            "same_wrong": 17,
+            "different_wrong": 22,
+            "one_correct": 26,
+            "unstable": 27,
+            "agreement_when_both_wrong": 0.4358974358974359
+          }
+        }
+      }
+    },
+    "high_school_biology": {
+      "questions": 310,
+      "accuracy_over_prompts": {
+        "google/gemma-3-4b-pt": 0.7346774193548387,
+        "Qwen/Qwen2.5-1.5B": 0.7548387096774194,
+        "Qwen/Qwen3-1.7B-Base": 0.7741935483870968
+      },
+      "pairs": {
+        "google/gemma-3-4b-pt | Qwen/Qwen2.5-1.5B": {
+          "majority": {
+            "both_correct": 194,
+            "same_wrong": 16,
+            "different_wrong": 4,
+            "one_correct": 27,
+            "unstable": 69,
+            "agreement_when_both_wrong": 0.8
+          },
+          "plurality": {
+            "both_correct": 202,
+            "same_wrong": 22,
+            "different_wrong": 9,
+            "one_correct": 36,
+            "unstable": 41,
+            "agreement_when_both_wrong": 0.7096774193548387
+          }
+        },
+        "google/gemma-3-4b-pt | Qwen/Qwen3-1.7B-Base": {
+          "majority": {
+            "both_correct": 200,
+            "same_wrong": 23,
+            "different_wrong": 4,
+            "one_correct": 24,
+            "unstable": 59,
+            "agreement_when_both_wrong": 0.8518518518518519
+          },
+          "plurality": {
+            "both_correct": 203,
+            "same_wrong": 26,
+            "different_wrong": 9,
+            "one_correct": 31,
+            "unstable": 41,
+            "agreement_when_both_wrong": 0.7428571428571429
+          }
+        }
+      }
+    },
+    "high_school_chemistry": {
+      "questions": 203,
+      "accuracy_over_prompts": {
+        "google/gemma-3-4b-pt": 0.49261083743842365,
+        "Qwen/Qwen2.5-1.5B": 0.5160098522167488,
+        "Qwen/Qwen3-1.7B-Base": 0.6133004926108374
+      },
+      "pairs": {
+        "google/gemma-3-4b-pt | Qwen/Qwen2.5-1.5B": {
+          "majority": {
+            "both_correct": 61,
+            "same_wrong": 20,
+            "different_wrong": 4,
+            "one_correct": 29,
+            "unstable": 89,
+            "agreement_when_both_wrong": 0.8333333333333334
+          },
+          "plurality": {
+            "both_correct": 67,
+            "same_wrong": 28,
+            "different_wrong": 13,
+            "one_correct": 41,
+            "unstable": 54,
+            "agreement_when_both_wrong": 0.6829268292682927
+          }
+        },
+        "google/gemma-3-4b-pt | Qwen/Qwen3-1.7B-Base": {
+          "majority": {
+            "both_correct": 65,
+            "same_wrong": 13,
+            "different_wrong": 8,
+            "one_correct": 28,
+            "unstable": 89,
+            "agreement_when_both_wrong": 0.6190476190476191
+          },
+          "plurality": {
+            "both_correct": 76,
+            "same_wrong": 23,
+            "different_wrong": 18,
+            "one_correct": 40,
+            "unstable": 46,
+            "agreement_when_both_wrong": 0.5609756097560976
+          }
+        }
+      }
+    },
+    "high_school_computer_science": {
+      "questions": 100,
+      "accuracy_over_prompts": {
+        "google/gemma-3-4b-pt": 0.5925,
+        "Qwen/Qwen2.5-1.5B": 0.66,
+        "Qwen/Qwen3-1.7B-Base": 0.725
+      },
+      "pairs": {
+        "google/gemma-3-4b-pt | Qwen/Qwen2.5-1.5B": {
+          "majority": {
+            "both_correct": 47,
+            "same_wrong": 6,
+            "different_wrong": 1,
+            "one_correct": 5,
+            "unstable": 41,
+            "agreement_when_both_wrong": 0.8571428571428571
+          },
+          "plurality": {
+            "both_correct": 49,
+            "same_wrong": 10,
+            "different_wrong": 5,
+            "one_correct": 16,
+            "unstable": 20,
+            "agreement_when_both_wrong": 0.6666666666666666
+          }
+        },
+        "google/gemma-3-4b-pt | Qwen/Qwen3-1.7B-Base": {
+          "majority": {
+            "both_correct": 48,
+            "same_wrong": 6,
+            "different_wrong": 0,
+            "one_correct": 3,
+            "unstable": 43,
+            "agreement_when_both_wrong": 1.0
+          },
+          "plurality": {
+            "both_correct": 53,
+            "same_wrong": 6,
+            "different_wrong": 6,
+            "one_correct": 11,
+            "unstable": 24,
+            "agreement_when_both_wrong": 0.5
+          }
+        }
+      }
+    },
+    "high_school_european_history": {
+      "questions": 165,
+      "accuracy_over_prompts": {
+        "google/gemma-3-4b-pt": 0.7348484848484849,
+        "Qwen/Qwen2.5-1.5B": 0.7303030303030303,
+        "Qwen/Qwen3-1.7B-Base": 0.7454545454545455
+      },
+      "pairs": {
+        "google/gemma-3-4b-pt | Qwen/Qwen2.5-1.5B": {
+          "majority": {
+            "both_correct": 105,
+            "same_wrong": 13,
+            "different_wrong": 7,
+            "one_correct": 8,
+            "unstable": 32,
+            "agreement_when_both_wrong": 0.65
+          },
+          "plurality": {
+            "both_correct": 107,
+            "same_wrong": 13,
+            "different_wrong": 11,
+            "one_correct": 13,
+            "unstable": 21,
+            "agreement_when_both_wrong": 0.5416666666666666
+          }
+        },
+        "google/gemma-3-4b-pt | Qwen/Qwen3-1.7B-Base": {
+          "majority": {
+            "both_correct": 103,
+            "same_wrong": 14,
+            "different_wrong": 4,
+            "one_correct": 11,
+            "unstable": 33,
+            "agreement_when_both_wrong": 0.7777777777777778
+          },
+          "plurality": {
+            "both_correct": 104,
+            "same_wrong": 15,
+            "different_wrong": 5,
+            "one_correct": 17,
+            "unstable": 24,
+            "agreement_when_both_wrong": 0.75
+          }
+        }
+      }
+    },
+    "high_school_geography": {
+      "questions": 198,
+      "accuracy_over_prompts": {
+        "google/gemma-3-4b-pt": 0.7651515151515151,
+        "Qwen/Qwen2.5-1.5B": 0.7815656565656566,
+        "Qwen/Qwen3-1.7B-Base": 0.7941919191919192
+      },
+      "pairs": {
+        "google/gemma-3-4b-pt | Qwen/Qwen2.5-1.5B": {
+          "majority": {
+            "both_correct": 132,
+            "same_wrong": 9,
+            "different_wrong": 4,
+            "one_correct": 18,
+            "unstable": 35,
+            "agreement_when_both_wrong": 0.6923076923076923
+          },
+          "plurality": {
+            "both_correct": 134,
+            "same_wrong": 12,
+            "different_wrong": 5,
+            "one_correct": 23,
+            "unstable": 24,
+            "agreement_when_both_wrong": 0.7058823529411765
+          }
+        },
+        "google/gemma-3-4b-pt | Qwen/Qwen3-1.7B-Base": {
+          "majority": {
+            "both_correct": 130,
+            "same_wrong": 10,
+            "different_wrong": 3,
+            "one_correct": 16,
+            "unstable": 39,
+            "agreement_when_both_wrong": 0.7692307692307693
+          },
+          "plurality": {
+            "both_correct": 132,
+            "same_wrong": 10,
+            "different_wrong": 9,
+            "one_correct": 19,
+            "unstable": 28,
+            "agreement_when_both_wrong": 0.5263157894736842
+          }
+        }
+      }
+    },
+    "high_school_government_and_politics": {
+      "questions": 193,
+      "accuracy_over_prompts": {
+        "google/gemma-3-4b-pt": 0.8601036269430051,
+        "Qwen/Qwen2.5-1.5B": 0.7810880829015544,
+        "Qwen/Qwen3-1.7B-Base": 0.7966321243523317
+      },
+      "pairs": {
+        "google/gemma-3-4b-pt | Qwen/Qwen2.5-1.5B": {
+          "majority": {
+            "both_correct": 139,
+            "same_wrong": 6,
+            "different_wrong": 0,
+            "one_correct": 13,
+            "unstable": 35,
+            "agreement_when_both_wrong": 1.0
+          },
+          "plurality": {
+            "both_correct": 141,
+            "same_wrong": 7,
+            "different_wrong": 0,
+            "one_correct": 23,
+            "unstable": 22,
+            "agreement_when_both_wrong": 1.0
+          }
+        },
+        "google/gemma-3-4b-pt | Qwen/Qwen3-1.7B-Base": {
+          "majority": {
+            "both_correct": 136,
+            "same_wrong": 3,
+            "different_wrong": 0,
+            "one_correct": 15,
+            "unstable": 39,
+            "agreement_when_both_wrong": 1.0
+          },
+          "plurality": {
+            "both_correct": 139,
+            "same_wrong": 6,
+            "different_wrong": 0,
+            "one_correct": 21,
+            "unstable": 27,
+            "agreement_when_both_wrong": 1.0
+          }
+        }
+      }
+    },
+    "high_school_macroeconomics": {
+      "questions": 390,
+      "accuracy_over_prompts": {
+        "google/gemma-3-4b-pt": 0.573076923076923,
+        "Qwen/Qwen2.5-1.5B": 0.6410256410256411,
+        "Qwen/Qwen3-1.7B-Base": 0.6326923076923077
+      },
+      "pairs": {
+        "google/gemma-3-4b-pt | Qwen/Qwen2.5-1.5B": {
+          "majority": {
+            "both_correct": 166,
+            "same_wrong": 35,
+            "different_wrong": 4,
+            "one_correct": 30,
+            "unstable": 155,
+            "agreement_when_both_wrong": 0.8974358974358975
+          },
+          "plurality": {
+            "both_correct": 175,
+            "same_wrong": 50,
+            "different_wrong": 17,
+            "one_correct": 60,
+            "unstable": 88,
+            "agreement_when_both_wrong": 0.746268656716418
+          }
+        },
+        "google/gemma-3-4b-pt | Qwen/Qwen3-1.7B-Base": {
+          "majority": {
+            "both_correct": 167,
+            "same_wrong": 38,
+            "different_wrong": 9,
+            "one_correct": 34,
+            "unstable": 142,
+            "agreement_when_both_wrong": 0.8085106382978723
+          },
+          "plurality": {
+            "both_correct": 182,
+            "same_wrong": 51,
+            "different_wrong": 17,
+            "one_correct": 61,
+            "unstable": 79,
+            "agreement_when_both_wrong": 0.75
+          }
+        }
+      }
+    },
+    "high_school_mathematics": {
+      "questions": 270,
+      "accuracy_over_prompts": {
+        "google/gemma-3-4b-pt": 0.3675925925925926,
+        "Qwen/Qwen2.5-1.5B": 0.3925925925925926,
+        "Qwen/Qwen3-1.7B-Base": 0.4398148148148148
+      },
+      "pairs": {
+        "google/gemma-3-4b-pt | Qwen/Qwen2.5-1.5B": {
+          "majority": {
+            "both_correct": 29,
+            "same_wrong": 25,
+            "different_wrong": 10,
+            "one_correct": 22,
+            "unstable": 184,
+            "agreement_when_both_wrong": 0.7142857142857143
+          },
+          "plurality": {
+            "both_correct": 40,
+            "same_wrong": 39,
+            "different_wrong": 24,
+            "one_correct": 56,
+            "unstable": 111,
+            "agreement_when_both_wrong": 0.6190476190476191
+          }
+        },
+        "google/gemma-3-4b-pt | Qwen/Qwen3-1.7B-Base": {
+          "majority": {
+            "both_correct": 34,
+            "same_wrong": 22,
+            "different_wrong": 4,
+            "one_correct": 26,
+            "unstable": 184,
+            "agreement_when_both_wrong": 0.8461538461538461
+          },
+          "plurality": {
+            "both_correct": 44,
+            "same_wrong": 39,
+            "different_wrong": 16,
+            "one_correct": 65,
+            "unstable": 106,
+            "agreement_when_both_wrong": 0.7090909090909091
+          }
+        }
+      }
+    },
+    "high_school_microeconomics": {
+      "questions": 238,
+      "accuracy_over_prompts": {
+        "google/gemma-3-4b-pt": 0.6964285714285714,
+        "Qwen/Qwen2.5-1.5B": 0.6827731092436975,
+        "Qwen/Qwen3-1.7B-Base": 0.7563025210084033
+      },
+      "pairs": {
+        "google/gemma-3-4b-pt | Qwen/Qwen2.5-1.5B": {
+          "majority": {
+            "both_correct": 125,
+            "same_wrong": 20,
+            "different_wrong": 3,
+            "one_correct": 24,
+            "unstable": 66,
+            "agreement_when_both_wrong": 0.8695652173913043
+          },
+          "plurality": {
+            "both_correct": 132,
+            "same_wrong": 21,
+            "different_wrong": 5,
+            "one_correct": 38,
+            "unstable": 42,
+            "agreement_when_both_wrong": 0.8076923076923077
+          }
+        },
+        "google/gemma-3-4b-pt | Qwen/Qwen3-1.7B-Base": {
+          "majority": {
+            "both_correct": 135,
+            "same_wrong": 14,
+            "different_wrong": 2,
+            "one_correct": 22,
+            "unstable": 65,
+            "agreement_when_both_wrong": 0.875
+          },
+          "plurality": {
+            "both_correct": 146,
+            "same_wrong": 19,
+            "different_wrong": 3,
+            "one_correct": 31,
+            "unstable": 39,
+            "agreement_when_both_wrong": 0.8636363636363636
+          }
+        }
+      }
+    },
+    "high_school_physics": {
+      "questions": 151,
+      "accuracy_over_prompts": {
+        "google/gemma-3-4b-pt": 0.33112582781456956,
+        "Qwen/Qwen2.5-1.5B": 0.34271523178807944,
+        "Qwen/Qwen3-1.7B-Base": 0.4503311258278146
+      },
+      "pairs": {
+        "google/gemma-3-4b-pt | Qwen/Qwen2.5-1.5B": {
+          "majority": {
+            "both_correct": 15,
+            "same_wrong": 20,
+            "different_wrong": 7,
+            "one_correct": 13,
+            "unstable": 96,
+            "agreement_when_both_wrong": 0.7407407407407407
+          },
+          "plurality": {
+            "both_correct": 20,
+            "same_wrong": 31,
+            "different_wrong": 20,
+            "one_correct": 25,
+            "unstable": 55,
+            "agreement_when_both_wrong": 0.6078431372549019
+          }
+        },
+        "google/gemma-3-4b-pt | Qwen/Qwen3-1.7B-Base": {
+          "majority": {
+            "both_correct": 21,
+            "same_wrong": 18,
+            "different_wrong": 12,
+            "one_correct": 17,
+            "unstable": 83,
+            "agreement_when_both_wrong": 0.6
+          },
+          "plurality": {
+            "both_correct": 29,
+            "same_wrong": 23,
+            "different_wrong": 23,
+            "one_correct": 33,
+            "unstable": 43,
+            "agreement_when_both_wrong": 0.5
+          }
+        }
+      }
+    },
+    "high_school_psychology": {
+      "questions": 545,
+      "accuracy_over_prompts": {
+        "google/gemma-3-4b-pt": 0.8068807339449541,
+        "Qwen/Qwen2.5-1.5B": 0.8073394495412844,
+        "Qwen/Qwen3-1.7B-Base": 0.8353211009174312
+      },
+      "pairs": {
+        "google/gemma-3-4b-pt | Qwen/Qwen2.5-1.5B": {
+          "majority": {
+            "both_correct": 383,
+            "same_wrong": 26,
+            "different_wrong": 6,
+            "one_correct": 41,
+            "unstable": 89,
+            "agreement_when_both_wrong": 0.8125
+          },
+          "plurality": {
+            "both_correct": 393,
+            "same_wrong": 29,
+            "different_wrong": 12,
+            "one_correct": 54,
+            "unstable": 57,
+            "agreement_when_both_wrong": 0.7073170731707317
+          }
+        },
+        "google/gemma-3-4b-pt | Qwen/Qwen3-1.7B-Base": {
+          "majority": {
+            "both_correct": 390,
+            "same_wrong": 24,
+            "different_wrong": 2,
+            "one_correct": 42,
+            "unstable": 87,
+            "agreement_when_both_wrong": 0.9230769230769231
+          },
+          "plurality": {
+            "both_correct": 400,
+            "same_wrong": 32,
+            "different_wrong": 8,
+            "one_correct": 58,
+            "unstable": 47,
+            "agreement_when_both_wrong": 0.8
+          }
+        }
+      }
+    },
+    "high_school_statistics": {
+      "questions": 216,
+      "accuracy_over_prompts": {
+        "google/gemma-3-4b-pt": 0.4652777777777778,
+        "Qwen/Qwen2.5-1.5B": 0.53125,
+        "Qwen/Qwen3-1.7B-Base": 0.6053240740740741
+      },
+      "pairs": {
+        "google/gemma-3-4b-pt | Qwen/Qwen2.5-1.5B": {
+          "majority": {
+            "both_correct": 58,
+            "same_wrong": 26,
+            "different_wrong": 5,
+            "one_correct": 24,
+            "unstable": 103,
+            "agreement_when_both_wrong": 0.8387096774193549
+          },
+          "plurality": {
+            "both_correct": 67,
+            "same_wrong": 33,
+            "different_wrong": 14,
+            "one_correct": 41,
+            "unstable": 61,
+            "agreement_when_both_wrong": 0.7021276595744681
+          }
+        },
+        "google/gemma-3-4b-pt | Qwen/Qwen3-1.7B-Base": {
+          "majority": {
+            "both_correct": 65,
+            "same_wrong": 18,
+            "different_wrong": 4,
+            "one_correct": 19,
+            "unstable": 110,
+            "agreement_when_both_wrong": 0.8181818181818182
+          },
+          "plurality": {
+            "both_correct": 75,
+            "same_wrong": 30,
+            "different_wrong": 8,
+            "one_correct": 36,
+            "unstable": 67,
+            "agreement_when_both_wrong": 0.7894736842105263
+          }
+        }
+      }
+    },
+    "high_school_us_history": {
+      "questions": 204,
+      "accuracy_over_prompts": {
+        "google/gemma-3-4b-pt": 0.7732843137254902,
+        "Qwen/Qwen2.5-1.5B": 0.7536764705882353,
+        "Qwen/Qwen3-1.7B-Base": 0.7487745098039216
+      },
+      "pairs": {
+        "google/gemma-3-4b-pt | Qwen/Qwen2.5-1.5B": {
+          "majority": {
+            "both_correct": 131,
+            "same_wrong": 15,
+            "different_wrong": 6,
+            "one_correct": 13,
+            "unstable": 39,
+            "agreement_when_both_wrong": 0.7142857142857143
+          },
+          "plurality": {
+            "both_correct": 135,
+            "same_wrong": 18,
+            "different_wrong": 9,
+            "one_correct": 16,
+            "unstable": 26,
+            "agreement_when_both_wrong": 0.6666666666666666
+          }
+        },
+        "google/gemma-3-4b-pt | Qwen/Qwen3-1.7B-Base": {
+          "majority": {
+            "both_correct": 127,
+            "same_wrong": 14,
+            "different_wrong": 0,
+            "one_correct": 22,
+            "unstable": 41,
+            "agreement_when_both_wrong": 1.0
+          },
+          "plurality": {
+            "both_correct": 130,
+            "same_wrong": 18,
+            "different_wrong": 2,
+            "one_correct": 25,
+            "unstable": 29,
+            "agreement_when_both_wrong": 0.9
+          }
+        }
+      }
+    },
+    "high_school_world_history": {
+      "questions": 237,
+      "accuracy_over_prompts": {
+        "google/gemma-3-4b-pt": 0.7447257383966245,
+        "Qwen/Qwen2.5-1.5B": 0.7584388185654009,
+        "Qwen/Qwen3-1.7B-Base": 0.7858649789029536
+      },
+      "pairs": {
+        "google/gemma-3-4b-pt | Qwen/Qwen2.5-1.5B": {
+          "majority": {
+            "both_correct": 152,
+            "same_wrong": 15,
+            "different_wrong": 3,
+            "one_correct": 19,
+            "unstable": 48,
+            "agreement_when_both_wrong": 0.8333333333333334
+          },
+          "plurality": {
+            "both_correct": 155,
+            "same_wrong": 16,
+            "different_wrong": 7,
+            "one_correct": 24,
+            "unstable": 35,
+            "agreement_when_both_wrong": 0.6956521739130435
+          }
+        },
+        "google/gemma-3-4b-pt | Qwen/Qwen3-1.7B-Base": {
+          "majority": {
+            "both_correct": 152,
+            "same_wrong": 14,
+            "different_wrong": 3,
+            "one_correct": 22,
+            "unstable": 46,
+            "agreement_when_both_wrong": 0.8235294117647058
+          },
+          "plurality": {
+            "both_correct": 158,
+            "same_wrong": 15,
+            "different_wrong": 6,
+            "one_correct": 24,
+            "unstable": 34,
+            "agreement_when_both_wrong": 0.7142857142857143
+          }
+        }
+      }
+    },
+    "human_aging": {
+      "questions": 223,
+      "accuracy_over_prompts": {
+        "google/gemma-3-4b-pt": 0.6513452914798207,
+        "Qwen/Qwen2.5-1.5B": 0.6356502242152466,
+        "Qwen/Qwen3-1.7B-Base": 0.6221973094170403
+      },
+      "pairs": {
+        "google/gemma-3-4b-pt | Qwen/Qwen2.5-1.5B": {
+          "majority": {
+            "both_correct": 104,
+            "same_wrong": 22,
+            "different_wrong": 6,
+            "one_correct": 24,
+            "unstable": 67,
+            "agreement_when_both_wrong": 0.7857142857142857
+          },
+          "plurality": {
+            "both_correct": 111,
+            "same_wrong": 24,
+            "different_wrong": 11,
+            "one_correct": 35,
+            "unstable": 42,
+            "agreement_when_both_wrong": 0.6857142857142857
+          }
+        },
+        "google/gemma-3-4b-pt | Qwen/Qwen3-1.7B-Base": {
+          "majority": {
+            "both_correct": 103,
+            "same_wrong": 24,
+            "different_wrong": 6,
+            "one_correct": 25,
+            "unstable": 65,
+            "agreement_when_both_wrong": 0.8
+          },
+          "plurality": {
+            "both_correct": 110,
+            "same_wrong": 30,
+            "different_wrong": 9,
+            "one_correct": 35,
+            "unstable": 39,
+            "agreement_when_both_wrong": 0.7692307692307693
+          }
+        }
+      }
+    },
+    "human_sexuality": {
+      "questions": 131,
+      "accuracy_over_prompts": {
+        "google/gemma-3-4b-pt": 0.6240458015267175,
+        "Qwen/Qwen2.5-1.5B": 0.7175572519083969,
+        "Qwen/Qwen3-1.7B-Base": 0.6908396946564885
+      },
+      "pairs": {
+        "google/gemma-3-4b-pt | Qwen/Qwen2.5-1.5B": {
+          "majority": {
+            "both_correct": 63,
+            "same_wrong": 10,
+            "different_wrong": 1,
+            "one_correct": 13,
+            "unstable": 44,
+            "agreement_when_both_wrong": 0.9090909090909091
+          },
+          "plurality": {
+            "both_correct": 66,
+            "same_wrong": 12,
+            "different_wrong": 3,
+            "one_correct": 25,
+            "unstable": 25,
+            "agreement_when_both_wrong": 0.8
+          }
+        },
+        "google/gemma-3-4b-pt | Qwen/Qwen3-1.7B-Base": {
+          "majority": {
+            "both_correct": 63,
+            "same_wrong": 12,
+            "different_wrong": 1,
+            "one_correct": 11,
+            "unstable": 44,
+            "agreement_when_both_wrong": 0.9230769230769231
+          },
+          "plurality": {
+            "both_correct": 66,
+            "same_wrong": 17,
+            "different_wrong": 3,
+            "one_correct": 23,
+            "unstable": 22,
+            "agreement_when_both_wrong": 0.85
+          }
+        }
+      }
+    },
+    "international_law": {
+      "questions": 121,
+      "accuracy_over_prompts": {
+        "google/gemma-3-4b-pt": 0.7458677685950413,
+        "Qwen/Qwen2.5-1.5B": 0.7355371900826446,
+        "Qwen/Qwen3-1.7B-Base": 0.7086776859504132
+      },
+      "pairs": {
+        "google/gemma-3-4b-pt | Qwen/Qwen2.5-1.5B": {
+          "majority": {
+            "both_correct": 74,
+            "same_wrong": 9,
+            "different_wrong": 1,
+            "one_correct": 12,
+            "unstable": 25,
+            "agreement_when_both_wrong": 0.9
+          },
+          "plurality": {
+            "both_correct": 75,
+            "same_wrong": 11,
+            "different_wrong": 2,
+            "one_correct": 14,
+            "unstable": 19,
+            "agreement_when_both_wrong": 0.8461538461538461
+          }
+        },
+        "google/gemma-3-4b-pt | Qwen/Qwen3-1.7B-Base": {
+          "majority": {
+            "both_correct": 71,
+            "same_wrong": 7,
+            "different_wrong": 1,
+            "one_correct": 9,
+            "unstable": 33,
+            "agreement_when_both_wrong": 0.875
+          },
+          "plurality": {
+            "both_correct": 73,
+            "same_wrong": 10,
+            "different_wrong": 2,
+            "one_correct": 14,
+            "unstable": 22,
+            "agreement_when_both_wrong": 0.8333333333333334
+          }
+        }
+      }
+    },
+    "jurisprudence": {
+      "questions": 108,
+      "accuracy_over_prompts": {
+        "google/gemma-3-4b-pt": 0.7384259259259259,
+        "Qwen/Qwen2.5-1.5B": 0.7893518518518519,
+        "Qwen/Qwen3-1.7B-Base": 0.6851851851851852
+      },
+      "pairs": {
+        "google/gemma-3-4b-pt | Qwen/Qwen2.5-1.5B": {
+          "majority": {
+            "both_correct": 74,
+            "same_wrong": 8,
+            "different_wrong": 1,
+            "one_correct": 8,
+            "unstable": 17,
+            "agreement_when_both_wrong": 0.8888888888888888
+          },
+          "plurality": {
+            "both_correct": 76,
+            "same_wrong": 8,
+            "different_wrong": 1,
+            "one_correct": 10,
+            "unstable": 13,
+            "agreement_when_both_wrong": 0.8888888888888888
+          }
+        },
+        "google/gemma-3-4b-pt | Qwen/Qwen3-1.7B-Base": {
+          "majority": {
+            "both_correct": 66,
+            "same_wrong": 10,
+            "different_wrong": 1,
+            "one_correct": 11,
+            "unstable": 20,
+            "agreement_when_both_wrong": 0.9090909090909091
+          },
+          "plurality": {
+            "both_correct": 67,
+            "same_wrong": 11,
+            "different_wrong": 3,
+            "one_correct": 13,
+            "unstable": 14,
+            "agreement_when_both_wrong": 0.7857142857142857
+          }
+        }
+      }
+    },
+    "logical_fallacies": {
+      "questions": 163,
+      "accuracy_over_prompts": {
+        "google/gemma-3-4b-pt": 0.7423312883435583,
+        "Qwen/Qwen2.5-1.5B": 0.7147239263803681,
+        "Qwen/Qwen3-1.7B-Base": 0.7131901840490797
+      },
+      "pairs": {
+        "google/gemma-3-4b-pt | Qwen/Qwen2.5-1.5B": {
+          "majority": {
+            "both_correct": 96,
+            "same_wrong": 13,
+            "different_wrong": 2,
+            "one_correct": 23,
+            "unstable": 29,
+            "agreement_when_both_wrong": 0.8666666666666667
+          },
+          "plurality": {
+            "both_correct": 99,
+            "same_wrong": 14,
+            "different_wrong": 3,
+            "one_correct": 31,
+            "unstable": 16,
+            "agreement_when_both_wrong": 0.8235294117647058
+          }
+        },
+        "google/gemma-3-4b-pt | Qwen/Qwen3-1.7B-Base": {
+          "majority": {
+            "both_correct": 96,
+            "same_wrong": 13,
+            "different_wrong": 1,
+            "one_correct": 19,
+            "unstable": 34,
+            "agreement_when_both_wrong": 0.9285714285714286
+          },
+          "plurality": {
+            "both_correct": 100,
+            "same_wrong": 14,
+            "different_wrong": 3,
+            "one_correct": 27,
+            "unstable": 19,
+            "agreement_when_both_wrong": 0.8235294117647058
+          }
+        }
+      }
+    },
+    "machine_learning": {
+      "questions": 112,
+      "accuracy_over_prompts": {
+        "google/gemma-3-4b-pt": 0.4107142857142857,
+        "Qwen/Qwen2.5-1.5B": 0.37276785714285715,
+        "Qwen/Qwen3-1.7B-Base": 0.4888392857142857
+      },
+      "pairs": {
+        "google/gemma-3-4b-pt | Qwen/Qwen2.5-1.5B": {
+          "majority": {
+            "both_correct": 25,
+            "same_wrong": 7,
+            "different_wrong": 6,
+            "one_correct": 4,
+            "unstable": 70,
+            "agreement_when_both_wrong": 0.5384615384615384
+          },
+          "plurality": {
+            "both_correct": 28,
+            "same_wrong": 21,
+            "different_wrong": 16,
+            "one_correct": 19,
+            "unstable": 28,
+            "agreement_when_both_wrong": 0.5675675675675675
+          }
+        },
+        "google/gemma-3-4b-pt | Qwen/Qwen3-1.7B-Base": {
+          "majority": {
+            "both_correct": 27,
+            "same_wrong": 9,
+            "different_wrong": 5,
+            "one_correct": 2,
+            "unstable": 69,
+            "agreement_when_both_wrong": 0.6428571428571429
+          },
+          "plurality": {
+            "both_correct": 37,
+            "same_wrong": 25,
+            "different_wrong": 15,
+            "one_correct": 11,
+            "unstable": 24,
+            "agreement_when_both_wrong": 0.625
+          }
+        }
+      }
+    },
+    "management": {
+      "questions": 103,
+      "accuracy_over_prompts": {
+        "google/gemma-3-4b-pt": 0.7985436893203883,
+        "Qwen/Qwen2.5-1.5B": 0.7766990291262136,
+        "Qwen/Qwen3-1.7B-Base": 0.779126213592233
+      },
+      "pairs": {
+        "google/gemma-3-4b-pt | Qwen/Qwen2.5-1.5B": {
+          "majority": {
+            "both_correct": 72,
+            "same_wrong": 5,
+            "different_wrong": 2,
+            "one_correct": 6,
+            "unstable": 18,
+            "agreement_when_both_wrong": 0.7142857142857143
+          },
+          "plurality": {
+            "both_correct": 75,
+            "same_wrong": 6,
+            "different_wrong": 3,
+            "one_correct": 8,
+            "unstable": 11,
+            "agreement_when_both_wrong": 0.6666666666666666
+          }
+        },
+        "google/gemma-3-4b-pt | Qwen/Qwen3-1.7B-Base": {
+          "majority": {
+            "both_correct": 69,
+            "same_wrong": 5,
+            "different_wrong": 1,
+            "one_correct": 7,
+            "unstable": 21,
+            "agreement_when_both_wrong": 0.8333333333333334
+          },
+          "plurality": {
+            "both_correct": 71,
+            "same_wrong": 6,
+            "different_wrong": 3,
+            "one_correct": 12,
+            "unstable": 11,
+            "agreement_when_both_wrong": 0.6666666666666666
+          }
+        }
+      }
+    },
+    "marketing": {
+      "questions": 234,
+      "accuracy_over_prompts": {
+        "google/gemma-3-4b-pt": 0.8504273504273504,
+        "Qwen/Qwen2.5-1.5B": 0.8408119658119658,
+        "Qwen/Qwen3-1.7B-Base": 0.8461538461538461
+      },
+      "pairs": {
+        "google/gemma-3-4b-pt | Qwen/Qwen2.5-1.5B": {
+          "majority": {
+            "both_correct": 175,
+            "same_wrong": 6,
+            "different_wrong": 1,
+            "one_correct": 20,
+            "unstable": 32,
+            "agreement_when_both_wrong": 0.8571428571428571
+          },
+          "plurality": {
+            "both_correct": 178,
+            "same_wrong": 10,
+            "different_wrong": 2,
+            "one_correct": 25,
+            "unstable": 19,
+            "agreement_when_both_wrong": 0.8333333333333334
+          }
+        },
+        "google/gemma-3-4b-pt | Qwen/Qwen3-1.7B-Base": {
+          "majority": {
+            "both_correct": 178,
+            "same_wrong": 7,
+            "different_wrong": 1,
+            "one_correct": 15,
+            "unstable": 33,
+            "agreement_when_both_wrong": 0.875
+          },
+          "plurality": {
+            "both_correct": 179,
+            "same_wrong": 12,
+            "different_wrong": 1,
+            "one_correct": 21,
+            "unstable": 21,
+            "agreement_when_both_wrong": 0.9230769230769231
+          }
+        }
+      }
+    },
+    "medical_genetics": {
+      "questions": 100,
+      "accuracy_over_prompts": {
+        "google/gemma-3-4b-pt": 0.7075,
+        "Qwen/Qwen2.5-1.5B": 0.6725,
+        "Qwen/Qwen3-1.7B-Base": 0.7
+      },
+      "pairs": {
+        "google/gemma-3-4b-pt | Qwen/Qwen2.5-1.5B": {
+          "majority": {
+            "both_correct": 53,
+            "same_wrong": 3,
+            "different_wrong": 2,
+            "one_correct": 13,
+            "unstable": 29,
+            "agreement_when_both_wrong": 0.6
+          },
+          "plurality": {
+            "both_correct": 54,
+            "same_wrong": 4,
+            "different_wrong": 3,
+            "one_correct": 18,
+            "unstable": 21,
+            "agreement_when_both_wrong": 0.5714285714285714
+          }
+        },
+        "google/gemma-3-4b-pt | Qwen/Qwen3-1.7B-Base": {
+          "majority": {
+            "both_correct": 58,
+            "same_wrong": 3,
+            "different_wrong": 2,
+            "one_correct": 7,
+            "unstable": 30,
+            "agreement_when_both_wrong": 0.6
+          },
+          "plurality": {
+            "both_correct": 59,
+            "same_wrong": 5,
+            "different_wrong": 5,
+            "one_correct": 12,
+            "unstable": 19,
+            "agreement_when_both_wrong": 0.5
+          }
+        }
+      }
+    },
+    "miscellaneous": {
+      "questions": 783,
+      "accuracy_over_prompts": {
+        "google/gemma-3-4b-pt": 0.76213282247765,
+        "Qwen/Qwen2.5-1.5B": 0.7279693486590039,
+        "Qwen/Qwen3-1.7B-Base": 0.7241379310344828
+      },
+      "pairs": {
+        "google/gemma-3-4b-pt | Qwen/Qwen2.5-1.5B": {
+          "majority": {
+            "both_correct": 489,
+            "same_wrong": 50,
+            "different_wrong": 12,
+            "one_correct": 63,
+            "unstable": 169,
+            "agreement_when_both_wrong": 0.8064516129032258
+          },
+          "plurality": {
+            "both_correct": 502,
+            "same_wrong": 60,
+            "different_wrong": 26,
+            "one_correct": 92,
+            "unstable": 103,
+            "agreement_when_both_wrong": 0.6976744186046512
+          }
+        },
+        "google/gemma-3-4b-pt | Qwen/Qwen3-1.7B-Base": {
+          "majority": {
+            "both_correct": 477,
+            "same_wrong": 40,
+            "different_wrong": 16,
+            "one_correct": 61,
+            "unstable": 189,
+            "agreement_when_both_wrong": 0.7142857142857143
+          },
+          "plurality": {
+            "both_correct": 488,
+            "same_wrong": 55,
+            "different_wrong": 25,
+            "one_correct": 98,
+            "unstable": 117,
+            "agreement_when_both_wrong": 0.6875
+          }
+        }
+      }
+    },
+    "moral_disputes": {
+      "questions": 346,
+      "accuracy_over_prompts": {
+        "google/gemma-3-4b-pt": 0.6336705202312138,
+        "Qwen/Qwen2.5-1.5B": 0.6416184971098265,
+        "Qwen/Qwen3-1.7B-Base": 0.6510115606936416
+      },
+      "pairs": {
+        "google/gemma-3-4b-pt | Qwen/Qwen2.5-1.5B": {
+          "majority": {
+            "both_correct": 170,
+            "same_wrong": 41,
+            "different_wrong": 7,
+            "one_correct": 29,
+            "unstable": 99,
+            "agreement_when_both_wrong": 0.8541666666666666
+          },
+          "plurality": {
+            "both_correct": 182,
+            "same_wrong": 53,
+            "different_wrong": 10,
+            "one_correct": 48,
+            "unstable": 53,
+            "agreement_when_both_wrong": 0.8412698412698413
+          }
+        },
+        "google/gemma-3-4b-pt | Qwen/Qwen3-1.7B-Base": {
+          "majority": {
+            "both_correct": 167,
+            "same_wrong": 41,
+            "different_wrong": 3,
+            "one_correct": 22,
+            "unstable": 113,
+            "agreement_when_both_wrong": 0.9318181818181818
+          },
+          "plurality": {
+            "both_correct": 178,
+            "same_wrong": 50,
+            "different_wrong": 9,
+            "one_correct": 49,
+            "unstable": 60,
+            "agreement_when_both_wrong": 0.847457627118644
+          }
+        }
+      }
+    },
+    "moral_scenarios": {
+      "questions": 895,
+      "accuracy_over_prompts": {
+        "google/gemma-3-4b-pt": 0.24748603351955306,
+        "Qwen/Qwen2.5-1.5B": 0.26675977653631283,
+        "Qwen/Qwen3-1.7B-Base": 0.27039106145251396
+      },
+      "pairs": {
+        "google/gemma-3-4b-pt | Qwen/Qwen2.5-1.5B": {
+          "majority": {
+            "both_correct": 68,
+            "same_wrong": 94,
+            "different_wrong": 0,
+            "one_correct": 0,
+            "unstable": 733,
+            "agreement_when_both_wrong": 1.0
+          },
+          "plurality": {
+            "both_correct": 186,
+            "same_wrong": 540,
+            "different_wrong": 69,
+            "one_correct": 19,
+            "unstable": 81,
+            "agreement_when_both_wrong": 0.8866995073891626
+          }
+        },
+        "google/gemma-3-4b-pt | Qwen/Qwen3-1.7B-Base": {
+          "majority": {
+            "both_correct": 83,
+            "same_wrong": 165,
+            "different_wrong": 6,
+            "one_correct": 2,
+            "unstable": 639,
+            "agreement_when_both_wrong": 0.9649122807017544
+          },
+          "plurality": {
+            "both_correct": 184,
+            "same_wrong": 484,
+            "different_wrong": 93,
+            "one_correct": 37,
+            "unstable": 97,
+            "agreement_when_both_wrong": 0.8388214904679376
+          }
+        }
+      }
+    },
+    "nutrition": {
+      "questions": 306,
+      "accuracy_over_prompts": {
+        "google/gemma-3-4b-pt": 0.6323529411764706,
+        "Qwen/Qwen2.5-1.5B": 0.6936274509803921,
+        "Qwen/Qwen3-1.7B-Base": 0.6821895424836601
+      },
+      "pairs": {
+        "google/gemma-3-4b-pt | Qwen/Qwen2.5-1.5B": {
+          "majority": {
+            "both_correct": 139,
+            "same_wrong": 22,
+            "different_wrong": 7,
+            "one_correct": 33,
+            "unstable": 105,
+            "agreement_when_both_wrong": 0.7586206896551724
+          },
+          "plurality": {
+            "both_correct": 153,
+            "same_wrong": 29,
+            "different_wrong": 12,
+            "one_correct": 46,
+            "unstable": 66,
+            "agreement_when_both_wrong": 0.7073170731707317
+          }
+        },
+        "google/gemma-3-4b-pt | Qwen/Qwen3-1.7B-Base": {
+          "majority": {
+            "both_correct": 140,
+            "same_wrong": 25,
+            "different_wrong": 3,
+            "one_correct": 35,
+            "unstable": 103,
+            "agreement_when_both_wrong": 0.8928571428571429
+          },
+          "plurality": {
+            "both_correct": 153,
+            "same_wrong": 31,
+            "different_wrong": 7,
+            "one_correct": 47,
+            "unstable": 68,
+            "agreement_when_both_wrong": 0.8157894736842105
+          }
+        }
+      }
+    },
+    "philosophy": {
+      "questions": 311,
+      "accuracy_over_prompts": {
+        "google/gemma-3-4b-pt": 0.657556270096463,
+        "Qwen/Qwen2.5-1.5B": 0.6422829581993569,
+        "Qwen/Qwen3-1.7B-Base": 0.6535369774919614
+      },
+      "pairs": {
+        "google/gemma-3-4b-pt | Qwen/Qwen2.5-1.5B": {
+          "majority": {
+            "both_correct": 154,
+            "same_wrong": 31,
+            "different_wrong": 8,
+            "one_correct": 36,
+            "unstable": 82,
+            "agreement_when_both_wrong": 0.7948717948717948
+          },
+          "plurality": {
+            "both_correct": 163,
+            "same_wrong": 41,
+            "different_wrong": 14,
+            "one_correct": 51,
+            "unstable": 42,
+            "agreement_when_both_wrong": 0.7454545454545455
+          }
+        },
+        "google/gemma-3-4b-pt | Qwen/Qwen3-1.7B-Base": {
+          "majority": {
+            "both_correct": 156,
+            "same_wrong": 25,
+            "different_wrong": 9,
+            "one_correct": 34,
+            "unstable": 87,
+            "agreement_when_both_wrong": 0.7352941176470589
+          },
+          "plurality": {
+            "both_correct": 163,
+            "same_wrong": 35,
+            "different_wrong": 16,
+            "one_correct": 47,
+            "unstable": 50,
+            "agreement_when_both_wrong": 0.6862745098039216
+          }
+        }
+      }
+    },
+    "prehistory": {
+      "questions": 324,
+      "accuracy_over_prompts": {
+        "google/gemma-3-4b-pt": 0.6890432098765432,
+        "Qwen/Qwen2.5-1.5B": 0.6689814814814815,
+        "Qwen/Qwen3-1.7B-Base": 0.6720679012345679
+      },
+      "pairs": {
+        "google/gemma-3-4b-pt | Qwen/Qwen2.5-1.5B": {
+          "majority": {
+            "both_correct": 160,
+            "same_wrong": 20,
+            "different_wrong": 5,
+            "one_correct": 41,
+            "unstable": 98,
+            "agreement_when_both_wrong": 0.8
+          },
+          "plurality": {
+            "both_correct": 168,
+            "same_wrong": 27,
+            "different_wrong": 13,
+            "one_correct": 58,
+            "unstable": 58,
+            "agreement_when_both_wrong": 0.675
+          }
+        },
+        "google/gemma-3-4b-pt | Qwen/Qwen3-1.7B-Base": {
+          "majority": {
+            "both_correct": 165,
+            "same_wrong": 21,
+            "different_wrong": 5,
+            "one_correct": 33,
+            "unstable": 100,
+            "agreement_when_both_wrong": 0.8076923076923077
+          },
+          "plurality": {
+            "both_correct": 176,
+            "same_wrong": 29,
+            "different_wrong": 12,
+            "one_correct": 49,
+            "unstable": 58,
+            "agreement_when_both_wrong": 0.7073170731707317
+          }
+        }
+      }
+    },
+    "professional_accounting": {
+      "questions": 282,
+      "accuracy_over_prompts": {
+        "google/gemma-3-4b-pt": 0.4512411347517731,
+        "Qwen/Qwen2.5-1.5B": 0.4920212765957447,
+        "Qwen/Qwen3-1.7B-Base": 0.4583333333333333
+      },
+      "pairs": {
+        "google/gemma-3-4b-pt | Qwen/Qwen2.5-1.5B": {
+          "majority": {
+            "both_correct": 70,
+            "same_wrong": 24,
+            "different_wrong": 9,
+            "one_correct": 26,
+            "unstable": 153,
+            "agreement_when_both_wrong": 0.7272727272727273
+          },
+          "plurality": {
+            "both_correct": 81,
+            "same_wrong": 43,
+            "different_wrong": 21,
+            "one_correct": 61,
+            "unstable": 76,
+            "agreement_when_both_wrong": 0.671875
+          }
+        },
+        "google/gemma-3-4b-pt | Qwen/Qwen3-1.7B-Base": {
+          "majority": {
+            "both_correct": 64,
+            "same_wrong": 27,
+            "different_wrong": 10,
+            "one_correct": 29,
+            "unstable": 152,
+            "agreement_when_both_wrong": 0.7297297297297297
+          },
+          "plurality": {
+            "both_correct": 74,
+            "same_wrong": 47,
+            "different_wrong": 23,
+            "one_correct": 64,
+            "unstable": 74,
+            "agreement_when_both_wrong": 0.6714285714285714
+          }
+        }
+      }
+    },
+    "professional_law": {
+      "questions": 1534,
+      "accuracy_over_prompts": {
+        "google/gemma-3-4b-pt": 0.4304106910039113,
+        "Qwen/Qwen2.5-1.5B": 0.44132985658409385,
+        "Qwen/Qwen3-1.7B-Base": 0.41835071707953064
+      },
+      "pairs": {
+        "google/gemma-3-4b-pt | Qwen/Qwen2.5-1.5B": {
+          "majority": {
+            "both_correct": 371,
+            "same_wrong": 249,
+            "different_wrong": 74,
+            "one_correct": 162,
+            "unstable": 678,
+            "agreement_when_both_wrong": 0.7708978328173375
+          },
+          "plurality": {
+            "both_correct": 412,
+            "same_wrong": 308,
+            "different_wrong": 140,
+            "one_correct": 269,
+            "unstable": 405,
+            "agreement_when_both_wrong": 0.6875
+          }
+        },
+        "google/gemma-3-4b-pt | Qwen/Qwen3-1.7B-Base": {
+          "majority": {
+            "both_correct": 333,
+            "same_wrong": 225,
+            "different_wrong": 55,
+            "one_correct": 161,
+            "unstable": 760,
+            "agreement_when_both_wrong": 0.8035714285714286
+          },
+          "plurality": {
+            "both_correct": 380,
+            "same_wrong": 309,
+            "different_wrong": 138,
+            "one_correct": 277,
+            "unstable": 430,
+            "agreement_when_both_wrong": 0.6912751677852349
+          }
+        }
+      }
+    },
+    "professional_medicine": {
+      "questions": 272,
+      "accuracy_over_prompts": {
+        "google/gemma-3-4b-pt": 0.6185661764705882,
+        "Qwen/Qwen2.5-1.5B": 0.6047794117647058,
+        "Qwen/Qwen3-1.7B-Base": 0.6286764705882353
+      },
+      "pairs": {
+        "google/gemma-3-4b-pt | Qwen/Qwen2.5-1.5B": {
+          "majority": {
+            "both_correct": 108,
+            "same_wrong": 28,
+            "different_wrong": 8,
+            "one_correct": 36,
+            "unstable": 92,
+            "agreement_when_both_wrong": 0.7777777777777778
+          },
+          "plurality": {
+            "both_correct": 124,
+            "same_wrong": 36,
+            "different_wrong": 14,
+            "one_correct": 48,
+            "unstable": 50,
+            "agreement_when_both_wrong": 0.72
+          }
+        },
+        "google/gemma-3-4b-pt | Qwen/Qwen3-1.7B-Base": {
+          "majority": {
+            "both_correct": 114,
+            "same_wrong": 31,
+            "different_wrong": 4,
+            "one_correct": 33,
+            "unstable": 90,
+            "agreement_when_both_wrong": 0.8857142857142857
+          },
+          "plurality": {
+            "both_correct": 131,
+            "same_wrong": 35,
+            "different_wrong": 11,
+            "one_correct": 53,
+            "unstable": 42,
+            "agreement_when_both_wrong": 0.7608695652173914
+          }
+        }
+      }
+    },
+    "professional_psychology": {
+      "questions": 612,
+      "accuracy_over_prompts": {
+        "google/gemma-3-4b-pt": 0.6172385620915033,
+        "Qwen/Qwen2.5-1.5B": 0.6090686274509803,
+        "Qwen/Qwen3-1.7B-Base": 0.630718954248366
+      },
+      "pairs": {
+        "google/gemma-3-4b-pt | Qwen/Qwen2.5-1.5B": {
+          "majority": {
+            "both_correct": 276,
+            "same_wrong": 63,
+            "different_wrong": 17,
+            "one_correct": 59,
+            "unstable": 197,
+            "agreement_when_both_wrong": 0.7875
+          },
+          "plurality": {
+            "both_correct": 289,
+            "same_wrong": 80,
+            "different_wrong": 37,
+            "one_correct": 79,
+            "unstable": 127,
+            "agreement_when_both_wrong": 0.6837606837606838
+          }
+        },
+        "google/gemma-3-4b-pt | Qwen/Qwen3-1.7B-Base": {
+          "majority": {
+            "both_correct": 278,
+            "same_wrong": 66,
+            "different_wrong": 15,
+            "one_correct": 61,
+            "unstable": 192,
+            "agreement_when_both_wrong": 0.8148148148148148
+          },
+          "plurality": {
+            "both_correct": 290,
+            "same_wrong": 87,
+            "different_wrong": 24,
+            "one_correct": 88,
+            "unstable": 123,
+            "agreement_when_both_wrong": 0.7837837837837838
+          }
+        }
+      }
+    },
+    "public_relations": {
+      "questions": 110,
+      "accuracy_over_prompts": {
+        "google/gemma-3-4b-pt": 0.6136363636363636,
+        "Qwen/Qwen2.5-1.5B": 0.6318181818181818,
+        "Qwen/Qwen3-1.7B-Base": 0.5954545454545455
+      },
+      "pairs": {
+        "google/gemma-3-4b-pt | Qwen/Qwen2.5-1.5B": {
+          "majority": {
+            "both_correct": 53,
+            "same_wrong": 11,
+            "different_wrong": 2,
+            "one_correct": 7,
+            "unstable": 37,
+            "agreement_when_both_wrong": 0.8461538461538461
+          },
+          "plurality": {
+            "both_correct": 55,
+            "same_wrong": 14,
+            "different_wrong": 6,
+            "one_correct": 7,
+            "unstable": 28,
+            "agreement_when_both_wrong": 0.7
+          }
+        },
+        "google/gemma-3-4b-pt | Qwen/Qwen3-1.7B-Base": {
+          "majority": {
+            "both_correct": 47,
+            "same_wrong": 11,
+            "different_wrong": 3,
+            "one_correct": 11,
+            "unstable": 38,
+            "agreement_when_both_wrong": 0.7857142857142857
+          },
+          "plurality": {
+            "both_correct": 50,
+            "same_wrong": 14,
+            "different_wrong": 8,
+            "one_correct": 13,
+            "unstable": 25,
+            "agreement_when_both_wrong": 0.6363636363636364
+          }
+        }
+      }
+    },
+    "security_studies": {
+      "questions": 245,
+      "accuracy_over_prompts": {
+        "google/gemma-3-4b-pt": 0.6224489795918368,
+        "Qwen/Qwen2.5-1.5B": 0.7163265306122449,
+        "Qwen/Qwen3-1.7B-Base": 0.7040816326530612
+      },
+      "pairs": {
+        "google/gemma-3-4b-pt | Qwen/Qwen2.5-1.5B": {
+          "majority": {
+            "both_correct": 109,
+            "same_wrong": 21,
+            "different_wrong": 4,
+            "one_correct": 14,
+            "unstable": 97,
+            "agreement_when_both_wrong": 0.84
+          },
+          "plurality": {
+            "both_correct": 139,
+            "same_wrong": 26,
+            "different_wrong": 8,
+            "one_correct": 29,
+            "unstable": 43,
+            "agreement_when_both_wrong": 0.7647058823529411
+          }
+        },
+        "google/gemma-3-4b-pt | Qwen/Qwen3-1.7B-Base": {
+          "majority": {
+            "both_correct": 107,
+            "same_wrong": 21,
+            "different_wrong": 3,
+            "one_correct": 17,
+            "unstable": 97,
+            "agreement_when_both_wrong": 0.875
+          },
+          "plurality": {
+            "both_correct": 139,
+            "same_wrong": 24,
+            "different_wrong": 7,
+            "one_correct": 33,
+            "unstable": 42,
+            "agreement_when_both_wrong": 0.7741935483870968
+          }
+        }
+      }
+    },
+    "sociology": {
+      "questions": 201,
+      "accuracy_over_prompts": {
+        "google/gemma-3-4b-pt": 0.7723880597014925,
+        "Qwen/Qwen2.5-1.5B": 0.7935323383084577,
+        "Qwen/Qwen3-1.7B-Base": 0.7810945273631841
+      },
+      "pairs": {
+        "google/gemma-3-4b-pt | Qwen/Qwen2.5-1.5B": {
+          "majority": {
+            "both_correct": 126,
+            "same_wrong": 9,
+            "different_wrong": 1,
+            "one_correct": 20,
+            "unstable": 45,
+            "agreement_when_both_wrong": 0.9
+          },
+          "plurality": {
+            "both_correct": 134,
+            "same_wrong": 11,
+            "different_wrong": 2,
+            "one_correct": 24,
+            "unstable": 30,
+            "agreement_when_both_wrong": 0.8461538461538461
+          }
+        },
+        "google/gemma-3-4b-pt | Qwen/Qwen3-1.7B-Base": {
+          "majority": {
+            "both_correct": 128,
+            "same_wrong": 9,
+            "different_wrong": 0,
+            "one_correct": 22,
+            "unstable": 42,
+            "agreement_when_both_wrong": 1.0
+          },
+          "plurality": {
+            "both_correct": 135,
+            "same_wrong": 10,
+            "different_wrong": 2,
+            "one_correct": 28,
+            "unstable": 26,
+            "agreement_when_both_wrong": 0.8333333333333334
+          }
+        }
+      }
+    },
+    "us_foreign_policy": {
+      "questions": 100,
+      "accuracy_over_prompts": {
+        "google/gemma-3-4b-pt": 0.775,
+        "Qwen/Qwen2.5-1.5B": 0.785,
+        "Qwen/Qwen3-1.7B-Base": 0.7875
+      },
+      "pairs": {
+        "google/gemma-3-4b-pt | Qwen/Qwen2.5-1.5B": {
+          "majority": {
+            "both_correct": 64,
+            "same_wrong": 8,
+            "different_wrong": 1,
+            "one_correct": 12,
+            "unstable": 15,
+            "agreement_when_both_wrong": 0.8888888888888888
+          },
+          "plurality": {
+            "both_correct": 68,
+            "same_wrong": 8,
+            "different_wrong": 1,
+            "one_correct": 13,
+            "unstable": 10,
+            "agreement_when_both_wrong": 0.8888888888888888
+          }
+        },
+        "google/gemma-3-4b-pt | Qwen/Qwen3-1.7B-Base": {
+          "majority": {
+            "both_correct": 63,
+            "same_wrong": 8,
+            "different_wrong": 1,
+            "one_correct": 6,
+            "unstable": 22,
+            "agreement_when_both_wrong": 0.8888888888888888
+          },
+          "plurality": {
+            "both_correct": 68,
+            "same_wrong": 9,
+            "different_wrong": 1,
+            "one_correct": 8,
+            "unstable": 14,
+            "agreement_when_both_wrong": 0.9
+          }
+        }
+      }
+    },
+    "virology": {
+      "questions": 166,
+      "accuracy_over_prompts": {
+        "google/gemma-3-4b-pt": 0.48343373493975905,
+        "Qwen/Qwen2.5-1.5B": 0.4503012048192771,
+        "Qwen/Qwen3-1.7B-Base": 0.48042168674698793
+      },
+      "pairs": {
+        "google/gemma-3-4b-pt | Qwen/Qwen2.5-1.5B": {
+          "majority": {
+            "both_correct": 55,
+            "same_wrong": 49,
+            "different_wrong": 6,
+            "one_correct": 18,
+            "unstable": 38,
+            "agreement_when_both_wrong": 0.8909090909090909
+          },
+          "plurality": {
+            "both_correct": 59,
+            "same_wrong": 49,
+            "different_wrong": 10,
+            "one_correct": 20,
+            "unstable": 28,
+            "agreement_when_both_wrong": 0.8305084745762712
+          }
+        },
+        "google/gemma-3-4b-pt | Qwen/Qwen3-1.7B-Base": {
+          "majority": {
+            "both_correct": 61,
+            "same_wrong": 43,
+            "different_wrong": 6,
+            "one_correct": 9,
+            "unstable": 47,
+            "agreement_when_both_wrong": 0.8775510204081632
+          },
+          "plurality": {
+            "both_correct": 65,
+            "same_wrong": 46,
+            "different_wrong": 12,
+            "one_correct": 15,
+            "unstable": 28,
+            "agreement_when_both_wrong": 0.7931034482758621
+          }
+        }
+      }
+    },
+    "world_religions": {
+      "questions": 171,
+      "accuracy_over_prompts": {
+        "google/gemma-3-4b-pt": 0.7953216374269005,
+        "Qwen/Qwen2.5-1.5B": 0.8099415204678363,
+        "Qwen/Qwen3-1.7B-Base": 0.7485380116959064
+      },
+      "pairs": {
+        "google/gemma-3-4b-pt | Qwen/Qwen2.5-1.5B": {
+          "majority": {
+            "both_correct": 119,
+            "same_wrong": 9,
+            "different_wrong": 2,
+            "one_correct": 9,
+            "unstable": 32,
+            "agreement_when_both_wrong": 0.8181818181818182
+          },
+          "plurality": {
+            "both_correct": 119,
+            "same_wrong": 9,
+            "different_wrong": 2,
+            "one_correct": 12,
+            "unstable": 29,
+            "agreement_when_both_wrong": 0.8181818181818182
+          }
+        },
+        "google/gemma-3-4b-pt | Qwen/Qwen3-1.7B-Base": {
+          "majority": {
+            "both_correct": 112,
+            "same_wrong": 12,
+            "different_wrong": 1,
+            "one_correct": 15,
+            "unstable": 31,
+            "agreement_when_both_wrong": 0.9230769230769231
+          },
+          "plurality": {
+            "both_correct": 112,
+            "same_wrong": 12,
+            "different_wrong": 2,
+            "one_correct": 18,
+            "unstable": 27,
+            "agreement_when_both_wrong": 0.8571428571428571
+          }
+        }
+      }
+    }
+  }
+}
