@@ -23,9 +23,24 @@ The test is whether the same-wrong group shows higher similarity than the other 
 | [`scripts/score_mmlu.py`](scripts/score_mmlu.py) | Scores models on MMLU with rotated answer options and saves each layer's last-token hidden state |
 | [`scripts/export_answers.py`](scripts/export_answers.py) | Writes one table with every model's answer to every question, its final answer and the question's group |
 | [`scripts/cka_grid.py`](scripts/cka_grid.py), [`scripts/cka_figure.py`](scripts/cka_figure.py) | Layer-by-layer CKA between two models per question group, with a shuffled-label test, and its heatmaps |
+| [`scripts/agreement_probe.py`](scripts/agreement_probe.py) | Cross-validates a classifier that predicts whether Gemma 3 4B and Qwen2.5 1.5B choose the same high-school-biology answer from their concatenated early-layer states |
 | [`results/`](results/) | The answer table and the CKA grids, summaries and figures; larger outputs stay on the Runpod volume |
 | [`tests/`](tests/) | Checks of the scripts on synthetic data (`python -m pytest tests`) |
 | [`requirements.txt`](requirements.txt) | Pinned Python libraries (`pip install -r requirements.txt`) |
+
+## Run the agreement probe
+
+After installing the requirements and accepting the Gemma model licence, run:
+
+```bash
+python scripts/agreement_probe.py
+```
+
+The script uses the 310-question high-school-biology test split, rotates each
+question's options four ways, and excludes questions without a strict 3-of-4
+semantic-answer majority from both models. It writes predictions, per-rotation
+and averaged hidden states, combined features, cross-validation folds, and
+metrics under a new timestamped folder in `results/agreement_probe/high_school_biology/`.
 
 ## Build the proposal
 
