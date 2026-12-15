@@ -21,7 +21,10 @@ The test is whether the same-wrong group shows higher similarity than the other 
 | Path | Contents |
 |---|---|
 | [`scripts/score_mmlu.py`](scripts/score_mmlu.py) | Scores models on MMLU with rotated answer options and saves each layer's last-token hidden state |
-| [`tests/`](tests/) | Checks of the scoring script's answer mapping and grouping (`python -m pytest tests`) |
+| [`scripts/export_answers.py`](scripts/export_answers.py) | Writes one table with every model's answer to every question, its final answer and the question's group |
+| [`scripts/cka_grid.py`](scripts/cka_grid.py), [`scripts/cka_figure.py`](scripts/cka_figure.py) | Layer-by-layer CKA between two models per question group, with a shuffled-label test, and its heatmaps |
+| [`results/`](results/) | The answer table and the CKA grids, summaries and figures; larger outputs stay on the Runpod volume |
+| [`tests/`](tests/) | Checks of the scripts on synthetic data (`python -m pytest tests`) |
 | [`requirements.txt`](requirements.txt) | Pinned Python libraries (`pip install -r requirements.txt`) |
 
 ## Build the proposal

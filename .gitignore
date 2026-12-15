@@ -1,4 +1,10 @@
 .venv/
-results/
+# Outputs stay on the Runpod volume, except the small tables and grids
+# teammates need without a pod.
+results/*
+!results/cka/
+!results/mmlu/
+results/mmlu/*
+!results/mmlu/answers.csv
 __pycache__/
 .DS_Store
