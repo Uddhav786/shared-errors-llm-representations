@@ -1,0 +1,82 @@
+{
+  "models": [
+    "google/gemma-3-4b-pt",
+    "Qwen/Qwen2.5-1.5B"
+  ],
+  "rule": "plurality",
+  "excluded_subjects": [
+    "moral_scenarios"
+  ],
+  "repeats": 5,
+  "permutations": 1000,
+  "seed": 0,
+  "questions_per_group_available": {
+    "both_correct": 6217,
+    "same_wrong": 1639,
+    "different_wrong": 686,
+    "one_correct": 1919
+  },
+  "questions_per_group_per_draw": 666,
+  "plain": {
+    "whole_grid": {
+      "both_correct": 0.37586478626903375,
+      "same_wrong": 0.3893832964378748,
+      "different_wrong": 0.386318893494065,
+      "one_correct": 0.38924294225018363,
+      "same_minus_different": 0.003064402943809742,
+      "shuffled_sd": 0.00801823753863573,
+      "p": 0.6993006993006993
+    },
+    "same_relative_depth": {
+      "both_correct": 0.43569214869555045,
+      "same_wrong": 0.4302862758746118,
+      "different_wrong": 0.428051897915178,
+      "one_correct": 0.43368981545208135,
+      "same_minus_different": 0.0022343779594338597,
+      "shuffled_sd": 0.008365263231098652,
+      "p": 0.8001998001998002
+    },
+    "largest_layer_pair": {
+      "layers": [
+        15,
+        25
+      ],
+      "same_minus_different": -0.05124618736631564,
+      "standardised": -2.981932800746357,
+      "p": 0.2787212787212787
+    },
+    "layer_pairs_with_p_below_0.05": 67,
+    "layer_pairs": 952
+  },
+  "adjusted": {
+    "whole_grid": {
+      "both_correct": 0.41921440950406047,
+      "same_wrong": 0.42399861237038566,
+      "different_wrong": 0.44155513010083336,
+      "one_correct": 0.4305978893165155,
+      "same_minus_different": -0.017556517730447724,
+      "shuffled_sd": 0.011372122913599014,
+      "p": 0.12487512487512488
+    },
+    "same_relative_depth": {
+      "both_correct": 0.5732996539309104,
+      "same_wrong": 0.5535639638992773,
+      "different_wrong": 0.5576464471001671,
+      "one_correct": 0.5478304471395378,
+      "same_minus_different": -0.004082483200889917,
+      "shuffled_sd": 0.011257492005825043,
+      "p": 0.7362637362637363
+    },
+    "largest_layer_pair": {
+      "layers": [
+        32,
+        16
+      ],
+      "same_minus_different": -0.08963557542200412,
+      "standardised": -4.8337358817480665,
+      "p": 0.000999000999000999
+    },
+    "layer_pairs_with_p_below_0.05": 355,
+    "layer_pairs": 952
+  }
+}

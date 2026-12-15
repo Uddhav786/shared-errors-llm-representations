@@ -3,3 +3,4 @@ transformers==5.23.0
 datasets==5.2.0
 numpy>=2.0
 pytest==9.2.0
+matplotlib==3.11.2
