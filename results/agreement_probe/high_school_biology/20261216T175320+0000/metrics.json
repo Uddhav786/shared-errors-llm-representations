@@ -1,0 +1,153 @@
+{
+  "dataset": "cais/mmlu",
+  "subject": "high_school_biology",
+  "split": "test",
+  "n_questions": 310,
+  "models": [
+    "google/gemma-3-4b-pt",
+    "Qwen/Qwen2.5-1.5B"
+  ],
+  "layers": {
+    "gemma": {
+      "blocks": 34,
+      "layer": 6,
+      "width": 2560,
+      "relative_depth": 0.17647058823529413
+    },
+    "qwen": {
+      "blocks": 28,
+      "layer": 5,
+      "width": 1536,
+      "relative_depth": 0.17857142857142858
+    }
+  },
+  "answer_voting": {
+    "rotations": 4,
+    "mapping": "original option index = predicted letter index + rotation modulo 4",
+    "stable_rule": "strict majority of at least 3 out of 4",
+    "no_majority_note": "includes 2-2 ties and 2-1-1 votes"
+  },
+  "representation": {
+    "token_position": "final prompt token after 'Answer:'",
+    "per_question_state": "mean of the four rotation-specific early-layer states",
+    "combined_order": [
+      "gemma_hidden",
+      "qwen_hidden"
+    ],
+    "feature_dimensions": 4096,
+    "answer_outputs_are_features": false
+  },
+  "labels": {
+    "0": "different original semantic answer choices",
+    "1": "same original semantic answer choice",
+    "correctness_used": false
+  },
+  "n_excluded_no_majority": 68,
+  "no_majority_by_model": {
+    "gemma": 44,
+    "qwen": 33
+  },
+  "n_excluded_due_to_2_2_ties": 34,
+  "two_two_tie_questions_by_model": {
+    "gemma": 18,
+    "qwen": 18
+  },
+  "n_eligible": 242,
+  "seed": 0,
+  "evaluation": {
+    "n_examples": 242,
+    "n_folds": 5,
+    "class_distribution": {
+      "disagreement_0": 32,
+      "agreement_1": 210
+    },
+    "pca_components_by_fold": [
+      50,
+      50,
+      50,
+      50,
+      50
+    ],
+    "classifier": {
+      "metrics": {
+        "accuracy": 0.7231404958677686,
+        "balanced_accuracy": 0.509375,
+        "precision": 0.8704663212435233,
+        "recall": 0.8,
+        "f1": 0.8337468982630273,
+        "roc_auc": 0.46264880952380955
+      },
+      "ci95": {
+        "accuracy": [
+          0.6694214876033058,
+          0.7727272727272727
+        ],
+        "balanced_accuracy": [
+          0.43494419642857146,
+          0.5899404761904762
+        ],
+        "precision": [
+          0.848953887195122,
+          0.8944789738164507
+        ],
+        "recall": [
+          0.7428571428571429,
+          0.8571428571428571
+        ],
+        "f1": [
+          0.7969543147208121,
+          0.8674698795180723
+        ],
+        "roc_auc": [
+          0.35267113095238095,
+          0.5696800595238095
+        ]
+      },
+      "ci_method": "stratified question bootstrap over out-of-fold predictions",
+      "class_weight": "balanced",
+      "C": 1.0,
+      "solver": "liblinear",
+      "max_iter": 2000,
+      "scaler": "StandardScaler fitted per training fold",
+      "pca_solver": "randomized, fitted per training fold",
+      "pca_requested_components": 50,
+      "bootstrap_samples": 1000
+    },
+    "majority_class_baseline": {
+      "metrics": {
+        "accuracy": 0.8677685950413223,
+        "balanced_accuracy": 0.5,
+        "precision": 0.8677685950413223,
+        "recall": 1.0,
+        "f1": 0.9292035398230089,
+        "roc_auc": 0.5
+      },
+      "ci95": {
+        "accuracy": [
+          0.8677685950413223,
+          0.8677685950413223
+        ],
+        "balanced_accuracy": [
+          0.5,
+          0.5
+        ],
+        "precision": [
+          0.8677685950413223,
+          0.8677685950413223
+        ],
+        "recall": [
+          1.0,
+          1.0
+        ],
+        "f1": [
+          0.9292035398230089,
+          0.9292035398230089
+        ],
+        "roc_auc": [
+          0.5,
+          0.5
+        ]
+      }
+    }
+  }
+}
