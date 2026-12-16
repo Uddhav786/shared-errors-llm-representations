@@ -42,6 +42,18 @@ semantic-answer majority from both models. It writes predictions, per-rotation
 and averaged hidden states, combined features, cross-validation folds, and
 metrics under a new timestamped folder in `results/agreement_probe/high_school_biology/`.
 
+To compare middle-layer states against a saved early-layer run without rescoring
+answers or changing labels and folds:
+
+```bash
+python scripts/agreement_probe_middle.py \
+  --early-run-dir results/agreement_probe/high_school_biology/<early-run-timestamp>
+```
+
+This extracts Gemma block 17 and Qwen block 14, reuses the saved early-run
+question metadata and folds, and writes metrics plus an early/middle comparison
+under `results/agreement_probe/middle_layer/high_school_biology/`.
+
 ## Build the proposal
 
 ```bash
