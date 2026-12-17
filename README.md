@@ -57,6 +57,24 @@ under `results/agreement_probe/middle_layer/high_school_biology/`.
 For the reported early- and middle-layer metrics, confusion matrices, and
 interpretation, see [`docs/agreement_probe_results.md`](docs/agreement_probe_results.md).
 
+## Run the full-MMLU agreement probe
+
+The full-MMLU runner reuses semantic predictions from
+`results/mmlu/answers.csv` and cached all-layer activations from
+`results/mmlu/<subject>/` when available. It extracts only the early and
+middle states if an activation cache is missing. By default it processes all
+57 subjects and writes a new timestamped run under
+`results/agreement_probe/full_mmlu/`:
+
+```bash
+python scripts/agreement_probe_full_mmlu.py
+```
+
+The run saves pooled early/middle metrics and comparison files, per-subject
+out-of-fold results, shared fold assignments, subject statuses and failures,
+and per-subject representations. Use `--subjects <subject> ...` only for a
+subset/debug run; the default is the full dataset.
+
 ## Build the proposal
 
 ```bash
