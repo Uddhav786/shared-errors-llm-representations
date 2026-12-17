@@ -1,0 +1,1828 @@
+{
+  "dataset": "cais/mmlu",
+  "split": "test",
+  "subjects_requested": [
+    "abstract_algebra",
+    "anatomy",
+    "astronomy",
+    "business_ethics",
+    "clinical_knowledge",
+    "college_biology",
+    "college_chemistry",
+    "college_computer_science",
+    "college_mathematics",
+    "college_medicine",
+    "college_physics",
+    "computer_security",
+    "conceptual_physics",
+    "econometrics",
+    "electrical_engineering",
+    "elementary_mathematics",
+    "formal_logic",
+    "global_facts",
+    "high_school_biology",
+    "high_school_chemistry",
+    "high_school_computer_science",
+    "high_school_european_history",
+    "high_school_geography",
+    "high_school_government_and_politics",
+    "high_school_macroeconomics",
+    "high_school_mathematics",
+    "high_school_microeconomics",
+    "high_school_physics",
+    "high_school_psychology",
+    "high_school_statistics",
+    "high_school_us_history",
+    "high_school_world_history",
+    "human_aging",
+    "human_sexuality",
+    "international_law",
+    "jurisprudence",
+    "logical_fallacies",
+    "machine_learning",
+    "management",
+    "marketing",
+    "medical_genetics",
+    "miscellaneous",
+    "moral_disputes",
+    "moral_scenarios",
+    "nutrition",
+    "philosophy",
+    "prehistory",
+    "professional_accounting",
+    "professional_law",
+    "professional_medicine",
+    "professional_psychology",
+    "public_relations",
+    "security_studies",
+    "sociology",
+    "us_foreign_policy",
+    "virology",
+    "world_religions"
+  ],
+  "subjects_used": [
+    "abstract_algebra",
+    "anatomy",
+    "astronomy",
+    "business_ethics",
+    "clinical_knowledge",
+    "college_biology",
+    "college_chemistry",
+    "college_computer_science",
+    "college_mathematics",
+    "college_medicine",
+    "college_physics",
+    "computer_security",
+    "conceptual_physics",
+    "econometrics",
+    "electrical_engineering",
+    "elementary_mathematics",
+    "formal_logic",
+    "global_facts",
+    "high_school_biology",
+    "high_school_chemistry",
+    "high_school_computer_science",
+    "high_school_european_history",
+    "high_school_geography",
+    "high_school_government_and_politics",
+    "high_school_macroeconomics",
+    "high_school_mathematics",
+    "high_school_microeconomics",
+    "high_school_physics",
+    "high_school_psychology",
+    "high_school_statistics",
+    "high_school_us_history",
+    "high_school_world_history",
+    "human_aging",
+    "human_sexuality",
+    "international_law",
+    "jurisprudence",
+    "logical_fallacies",
+    "machine_learning",
+    "management",
+    "marketing",
+    "medical_genetics",
+    "miscellaneous",
+    "moral_disputes",
+    "moral_scenarios",
+    "nutrition",
+    "philosophy",
+    "prehistory",
+    "professional_accounting",
+    "professional_law",
+    "professional_medicine",
+    "professional_psychology",
+    "public_relations",
+    "security_studies",
+    "sociology",
+    "us_foreign_policy",
+    "virology",
+    "world_religions"
+  ],
+  "models": [
+    "google/gemma-3-4b-pt",
+    "Qwen/Qwen2.5-1.5B"
+  ],
+  "layers": {
+    "gemma": {
+      "blocks": 34,
+      "layer": 6,
+      "relative_depth": 0.17647058823529413
+    },
+    "qwen": {
+      "blocks": 28,
+      "layer": 5,
+      "relative_depth": 0.17857142857142858
+    }
+  },
+  "configuration": {
+    "rotations": 4,
+    "answer_source": "results/mmlu/answers.csv",
+    "strict_majority": "at least 3 of 4 original semantic answers",
+    "token_position": "final prompt token after 'Answer:'",
+    "state_aggregation": "mean over four rotations per question",
+    "combined_feature_order": [
+      "gemma_hidden",
+      "qwen_hidden"
+    ],
+    "label_definition": "same semantic answer is 1; different is 0",
+    "correctness_used_for_labels": false,
+    "scaler": "StandardScaler fit within each training fold",
+    "pca_components": 50,
+    "classifier": {
+      "class_weight": "balanced",
+      "C": 1.0,
+      "solver": "liblinear",
+      "max_iter": 2000
+    },
+    "cross_validation": {
+      "method": "StratifiedKFold",
+      "n_folds": 5,
+      "seed": 0,
+      "unit": "one aggregated example per question",
+      "fold_local_preprocessing": true
+    },
+    "bootstrap_samples": 1000
+  },
+  "question_counts": {
+    "n_subjects_requested": 57,
+    "n_subjects_with_valid_predictions": 57,
+    "n_subjects_used": 57,
+    "n_test_questions_loaded": 14042,
+    "n_answer_rows_in_requested_subjects": 14042,
+    "n_eligible_in_loaded_subjects": 8721,
+    "n_excluded_no_majority_in_loaded_subjects": 5321,
+    "n_eligible_evaluated": 8721,
+    "n_agreement_1": 7208,
+    "n_disagreement_0": 1513,
+    "n_subject_failures": 0
+  },
+  "subject_status_file": "subject_status.csv",
+  "failures_file": "failures.json",
+  "evaluation": {
+    "n_examples": 8721,
+    "n_folds": 5,
+    "class_distribution": {
+      "disagreement_0": 1513,
+      "agreement_1": 7208
+    },
+    "pca_components_by_fold": [
+      50,
+      50,
+      50,
+      50,
+      50
+    ],
+    "classifier": {
+      "metrics": {
+        "accuracy": 0.6141497534686389,
+        "balanced_accuracy": 0.5882462058387061,
+        "precision": 0.8688807832597427,
+        "recall": 0.6279134295227525,
+        "f1": 0.7290005637432552,
+        "roc_auc": 0.6188325852232923
+      },
+      "ci95": {
+        "accuracy": [
+          0.6027978442839124,
+          0.625160532049077
+        ],
+        "balanced_accuracy": [
+          0.5725653027534948,
+          0.6025566162441233
+        ],
+        "precision": [
+          0.8613451186704457,
+          0.8759637574030172
+        ],
+        "recall": [
+          0.6165371809100999,
+          0.6394388179800221
+        ],
+        "f1": [
+          0.7200416068083171,
+          0.7378876656842017
+        ],
+        "roc_auc": [
+          0.6012295010941063,
+          0.635227716615085
+        ]
+      },
+      "ci_method": "stratified question bootstrap over out-of-fold predictions",
+      "class_weight": "balanced",
+      "C": 1.0,
+      "solver": "liblinear",
+      "max_iter": 2000,
+      "scaler": "StandardScaler fitted per training fold",
+      "pca_solver": "randomized, fitted per training fold",
+      "pca_requested_components": 50,
+      "bootstrap_samples": 1000
+    },
+    "majority_class_baseline": {
+      "metrics": {
+        "accuracy": 0.8265107212475633,
+        "balanced_accuracy": 0.5,
+        "precision": 0.8265107212475633,
+        "recall": 1.0,
+        "f1": 0.9050160085378869,
+        "roc_auc": 0.5
+      },
+      "ci95": {
+        "accuracy": [
+          0.8265107212475633,
+          0.8265107212475633
+        ],
+        "balanced_accuracy": [
+          0.5,
+          0.5
+        ],
+        "precision": [
+          0.8265107212475633,
+          0.8265107212475633
+        ],
+        "recall": [
+          1.0,
+          1.0
+        ],
+        "f1": [
+          0.9050160085378869,
+          0.9050160085378869
+        ],
+        "roc_auc": [
+          0.5,
+          0.5
+        ]
+      }
+    }
+  },
+  "pooled_summary": {
+    "metrics": {
+      "accuracy": 0.6141497534686389,
+      "balanced_accuracy": 0.5882462058387061,
+      "precision": 0.8688807832597427,
+      "recall": 0.6279134295227525,
+      "f1": 0.7290005637432552,
+      "roc_auc": 0.6188325852232923
+    },
+    "ci95": {
+      "accuracy": [
+        0.6027978442839124,
+        0.625160532049077
+      ],
+      "balanced_accuracy": [
+        0.5725653027534948,
+        0.6025566162441233
+      ],
+      "precision": [
+        0.8613451186704457,
+        0.8759637574030172
+      ],
+      "recall": [
+        0.6165371809100999,
+        0.6394388179800221
+      ],
+      "f1": [
+        0.7200416068083171,
+        0.7378876656842017
+      ],
+      "roc_auc": [
+        0.6012295010941063,
+        0.635227716615085
+      ]
+    },
+    "per_class": {
+      "disagreement_0": {
+        "precision": 0.23633257403189067,
+        "recall": 0.5485789821546596,
+        "f1": 0.33034825870646767,
+        "support": 1513
+      },
+      "agreement_1": {
+        "precision": 0.8688807832597427,
+        "recall": 0.6279134295227525,
+        "f1": 0.7290005637432552,
+        "support": 7208
+      }
+    },
+    "confusion_matrix": {
+      "labels": [
+        "disagreement_0",
+        "agreement_1"
+      ],
+      "rows_true_columns_predicted": [
+        [
+          830,
+          683
+        ],
+        [
+          2682,
+          4526
+        ]
+      ]
+    }
+  },
+  "per_subject": {
+    "abstract_algebra": {
+      "n_questions": 23,
+      "class_distribution": {
+        "disagreement_0": 10,
+        "agreement_1": 13
+      },
+      "metrics": {
+        "accuracy": 0.34782608695652173,
+        "balanced_accuracy": 0.4,
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1": 0.0,
+        "roc_auc": 0.12307692307692308
+      },
+      "note": null,
+      "confusion_matrix": [
+        [
+          8,
+          2
+        ],
+        [
+          13,
+          0
+        ]
+      ]
+    },
+    "anatomy": {
+      "n_questions": 89,
+      "class_distribution": {
+        "disagreement_0": 15,
+        "agreement_1": 74
+      },
+      "metrics": {
+        "accuracy": 0.797752808988764,
+        "balanced_accuracy": 0.5063063063063064,
+        "precision": 0.8333333333333334,
+        "recall": 0.9459459459459459,
+        "f1": 0.8860759493670886,
+        "roc_auc": 0.5207207207207207
+      },
+      "note": null,
+      "confusion_matrix": [
+        [
+          1,
+          14
+        ],
+        [
+          4,
+          70
+        ]
+      ]
+    },
+    "astronomy": {
+      "n_questions": 107,
+      "class_distribution": {
+        "disagreement_0": 17,
+        "agreement_1": 90
+      },
+      "metrics": {
+        "accuracy": 0.7476635514018691,
+        "balanced_accuracy": 0.46830065359477124,
+        "precision": 0.8315789473684211,
+        "recall": 0.8777777777777778,
+        "f1": 0.8540540540540541,
+        "roc_auc": 0.4712418300653595
+      },
+      "note": null,
+      "confusion_matrix": [
+        [
+          1,
+          16
+        ],
+        [
+          11,
+          79
+        ]
+      ]
+    },
+    "business_ethics": {
+      "n_questions": 58,
+      "class_distribution": {
+        "disagreement_0": 3,
+        "agreement_1": 55
+      },
+      "metrics": {
+        "accuracy": 0.8103448275862069,
+        "balanced_accuracy": 0.5848484848484848,
+        "precision": 0.9583333333333334,
+        "recall": 0.8363636363636363,
+        "f1": 0.8932038834951457,
+        "roc_auc": 0.41212121212121217
+      },
+      "note": null,
+      "confusion_matrix": [
+        [
+          1,
+          2
+        ],
+        [
+          9,
+          46
+        ]
+      ]
+    },
+    "clinical_knowledge": {
+      "n_questions": 187,
+      "class_distribution": {
+        "disagreement_0": 31,
+        "agreement_1": 156
+      },
+      "metrics": {
+        "accuracy": 0.40641711229946526,
+        "balanced_accuracy": 0.553763440860215,
+        "precision": 0.8813559322033898,
+        "recall": 0.3333333333333333,
+        "f1": 0.48372093023255813,
+        "roc_auc": 0.5725806451612904
+      },
+      "note": null,
+      "confusion_matrix": [
+        [
+          24,
+          7
+        ],
+        [
+          104,
+          52
+        ]
+      ]
+    },
+    "college_biology": {
+      "n_questions": 112,
+      "class_distribution": {
+        "disagreement_0": 24,
+        "agreement_1": 88
+      },
+      "metrics": {
+        "accuracy": 0.5803571428571429,
+        "balanced_accuracy": 0.5056818181818181,
+        "precision": 0.7887323943661971,
+        "recall": 0.6363636363636364,
+        "f1": 0.7044025157232704,
+        "roc_auc": 0.5374053030303031
+      },
+      "note": null,
+      "confusion_matrix": [
+        [
+          9,
+          15
+        ],
+        [
+          32,
+          56
+        ]
+      ]
+    },
+    "college_chemistry": {
+      "n_questions": 32,
+      "class_distribution": {
+        "disagreement_0": 10,
+        "agreement_1": 22
+      },
+      "metrics": {
+        "accuracy": 0.34375,
+        "balanced_accuracy": 0.4681818181818182,
+        "precision": 0.6,
+        "recall": 0.13636363636363635,
+        "f1": 0.2222222222222222,
+        "roc_auc": 0.6772727272727272
+      },
+      "note": null,
+      "confusion_matrix": [
+        [
+          8,
+          2
+        ],
+        [
+          19,
+          3
+        ]
+      ]
+    },
+    "college_computer_science": {
+      "n_questions": 34,
+      "class_distribution": {
+        "disagreement_0": 7,
+        "agreement_1": 27
+      },
+      "metrics": {
+        "accuracy": 0.20588235294117646,
+        "balanced_accuracy": 0.4470899470899471,
+        "precision": 0.5,
+        "recall": 0.037037037037037035,
+        "f1": 0.06896551724137931,
+        "roc_auc": 0.6190476190476191
+      },
+      "note": null,
+      "confusion_matrix": [
+        [
+          6,
+          1
+        ],
+        [
+          26,
+          1
+        ]
+      ]
+    },
+    "college_mathematics": {
+      "n_questions": 27,
+      "class_distribution": {
+        "disagreement_0": 8,
+        "agreement_1": 19
+      },
+      "metrics": {
+        "accuracy": 0.2962962962962963,
+        "balanced_accuracy": 0.5,
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1": 0.0,
+        "roc_auc": 0.21710526315789472
+      },
+      "note": null,
+      "confusion_matrix": [
+        [
+          8,
+          0
+        ],
+        [
+          19,
+          0
+        ]
+      ]
+    },
+    "college_medicine": {
+      "n_questions": 108,
+      "class_distribution": {
+        "disagreement_0": 10,
+        "agreement_1": 98
+      },
+      "metrics": {
+        "accuracy": 0.5555555555555556,
+        "balanced_accuracy": 0.4408163265306122,
+        "precision": 0.890625,
+        "recall": 0.5816326530612245,
+        "f1": 0.7037037037037037,
+        "roc_auc": 0.43469387755102035
+      },
+      "note": null,
+      "confusion_matrix": [
+        [
+          3,
+          7
+        ],
+        [
+          41,
+          57
+        ]
+      ]
+    },
+    "college_physics": {
+      "n_questions": 34,
+      "class_distribution": {
+        "disagreement_0": 10,
+        "agreement_1": 24
+      },
+      "metrics": {
+        "accuracy": 0.3235294117647059,
+        "balanced_accuracy": 0.5208333333333334,
+        "precision": 1.0,
+        "recall": 0.041666666666666664,
+        "f1": 0.08,
+        "roc_auc": 0.6166666666666667
+      },
+      "note": null,
+      "confusion_matrix": [
+        [
+          10,
+          0
+        ],
+        [
+          23,
+          1
+        ]
+      ]
+    },
+    "computer_security": {
+      "n_questions": 74,
+      "class_distribution": {
+        "disagreement_0": 12,
+        "agreement_1": 62
+      },
+      "metrics": {
+        "accuracy": 0.44594594594594594,
+        "balanced_accuracy": 0.40053763440860213,
+        "precision": 0.7837837837837838,
+        "recall": 0.46774193548387094,
+        "f1": 0.5858585858585859,
+        "roc_auc": 0.3817204301075269
+      },
+      "note": null,
+      "confusion_matrix": [
+        [
+          4,
+          8
+        ],
+        [
+          33,
+          29
+        ]
+      ]
+    },
+    "conceptual_physics": {
+      "n_questions": 148,
+      "class_distribution": {
+        "disagreement_0": 25,
+        "agreement_1": 123
+      },
+      "metrics": {
+        "accuracy": 0.5945945945945946,
+        "balanced_accuracy": 0.5330081300813008,
+        "precision": 0.8461538461538461,
+        "recall": 0.6260162601626016,
+        "f1": 0.719626168224299,
+        "roc_auc": 0.5567479674796747
+      },
+      "note": null,
+      "confusion_matrix": [
+        [
+          11,
+          14
+        ],
+        [
+          46,
+          77
+        ]
+      ]
+    },
+    "econometrics": {
+      "n_questions": 60,
+      "class_distribution": {
+        "disagreement_0": 14,
+        "agreement_1": 46
+      },
+      "metrics": {
+        "accuracy": 0.26666666666666666,
+        "balanced_accuracy": 0.422360248447205,
+        "precision": 0.6,
+        "recall": 0.13043478260869565,
+        "f1": 0.21428571428571427,
+        "roc_auc": 0.33695652173913043
+      },
+      "note": null,
+      "confusion_matrix": [
+        [
+          10,
+          4
+        ],
+        [
+          40,
+          6
+        ]
+      ]
+    },
+    "electrical_engineering": {
+      "n_questions": 89,
+      "class_distribution": {
+        "disagreement_0": 22,
+        "agreement_1": 67
+      },
+      "metrics": {
+        "accuracy": 0.34831460674157305,
+        "balanced_accuracy": 0.5518995929443691,
+        "precision": 0.9090909090909091,
+        "recall": 0.14925373134328357,
+        "f1": 0.2564102564102564,
+        "roc_auc": 0.5732700135685211
+      },
+      "note": null,
+      "confusion_matrix": [
+        [
+          21,
+          1
+        ],
+        [
+          57,
+          10
+        ]
+      ]
+    },
+    "elementary_mathematics": {
+      "n_questions": 144,
+      "class_distribution": {
+        "disagreement_0": 30,
+        "agreement_1": 114
+      },
+      "metrics": {
+        "accuracy": 0.3055555555555556,
+        "balanced_accuracy": 0.4754385964912281,
+        "precision": 0.75,
+        "recall": 0.18421052631578946,
+        "f1": 0.29577464788732394,
+        "roc_auc": 0.4640350877192983
+      },
+      "note": null,
+      "confusion_matrix": [
+        [
+          23,
+          7
+        ],
+        [
+          93,
+          21
+        ]
+      ]
+    },
+    "formal_logic": {
+      "n_questions": 41,
+      "class_distribution": {
+        "disagreement_0": 9,
+        "agreement_1": 32
+      },
+      "metrics": {
+        "accuracy": 0.3170731707317073,
+        "balanced_accuracy": 0.4826388888888889,
+        "precision": 0.75,
+        "recall": 0.1875,
+        "f1": 0.3,
+        "roc_auc": 0.4375
+      },
+      "note": null,
+      "confusion_matrix": [
+        [
+          7,
+          2
+        ],
+        [
+          26,
+          6
+        ]
+      ]
+    },
+    "global_facts": {
+      "n_questions": 24,
+      "class_distribution": {
+        "disagreement_0": 9,
+        "agreement_1": 15
+      },
+      "metrics": {
+        "accuracy": 0.3333333333333333,
+        "balanced_accuracy": 0.4444444444444444,
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1": 0.0,
+        "roc_auc": 0.40740740740740744
+      },
+      "note": null,
+      "confusion_matrix": [
+        [
+          8,
+          1
+        ],
+        [
+          15,
+          0
+        ]
+      ]
+    },
+    "high_school_biology": {
+      "n_questions": 242,
+      "class_distribution": {
+        "disagreement_0": 32,
+        "agreement_1": 210
+      },
+      "metrics": {
+        "accuracy": 0.7933884297520661,
+        "balanced_accuracy": 0.5101190476190476,
+        "precision": 0.8703703703703703,
+        "recall": 0.8952380952380953,
+        "f1": 0.8826291079812206,
+        "roc_auc": 0.5827380952380952
+      },
+      "note": null,
+      "confusion_matrix": [
+        [
+          4,
+          28
+        ],
+        [
+          22,
+          188
+        ]
+      ]
+    },
+    "high_school_chemistry": {
+      "n_questions": 108,
+      "class_distribution": {
+        "disagreement_0": 29,
+        "agreement_1": 79
+      },
+      "metrics": {
+        "accuracy": 0.3333333333333333,
+        "balanced_accuracy": 0.5443037974683544,
+        "precision": 1.0,
+        "recall": 0.08860759493670886,
+        "f1": 0.16279069767441862,
+        "roc_auc": 0.6285464862505457
+      },
+      "note": null,
+      "confusion_matrix": [
+        [
+          29,
+          0
+        ],
+        [
+          72,
+          7
+        ]
+      ]
+    },
+    "high_school_computer_science": {
+      "n_questions": 61,
+      "class_distribution": {
+        "disagreement_0": 8,
+        "agreement_1": 53
+      },
+      "metrics": {
+        "accuracy": 0.4098360655737705,
+        "balanced_accuracy": 0.5011792452830188,
+        "precision": 0.8695652173913043,
+        "recall": 0.37735849056603776,
+        "f1": 0.5263157894736842,
+        "roc_auc": 0.46226415094339623
+      },
+      "note": null,
+      "confusion_matrix": [
+        [
+          5,
+          3
+        ],
+        [
+          33,
+          20
+        ]
+      ]
+    },
+    "high_school_european_history": {
+      "n_questions": 134,
+      "class_distribution": {
+        "disagreement_0": 18,
+        "agreement_1": 116
+      },
+      "metrics": {
+        "accuracy": 0.8283582089552238,
+        "balanced_accuracy": 0.5019157088122606,
+        "precision": 0.8661417322834646,
+        "recall": 0.9482758620689655,
+        "f1": 0.9053497942386831,
+        "roc_auc": 0.4209770114942529
+      },
+      "note": null,
+      "confusion_matrix": [
+        [
+          1,
+          17
+        ],
+        [
+          6,
+          110
+        ]
+      ]
+    },
+    "high_school_geography": {
+      "n_questions": 166,
+      "class_distribution": {
+        "disagreement_0": 23,
+        "agreement_1": 143
+      },
+      "metrics": {
+        "accuracy": 0.8614457831325302,
+        "balanced_accuracy": 0.5182426269382792,
+        "precision": 0.8658536585365854,
+        "recall": 0.993006993006993,
+        "f1": 0.9250814332247557,
+        "roc_auc": 0.47491638795986624
+      },
+      "note": null,
+      "confusion_matrix": [
+        [
+          1,
+          22
+        ],
+        [
+          1,
+          142
+        ]
+      ]
+    },
+    "high_school_government_and_politics": {
+      "n_questions": 156,
+      "class_distribution": {
+        "disagreement_0": 11,
+        "agreement_1": 145
+      },
+      "metrics": {
+        "accuracy": 0.8910256410256411,
+        "balanced_accuracy": 0.5213166144200627,
+        "precision": 0.9324324324324325,
+        "recall": 0.9517241379310345,
+        "f1": 0.9419795221843004,
+        "roc_auc": 0.3554858934169279
+      },
+      "note": null,
+      "confusion_matrix": [
+        [
+          1,
+          10
+        ],
+        [
+          7,
+          138
+        ]
+      ]
+    },
+    "high_school_macroeconomics": {
+      "n_questions": 246,
+      "class_distribution": {
+        "disagreement_0": 36,
+        "agreement_1": 210
+      },
+      "metrics": {
+        "accuracy": 0.6544715447154471,
+        "balanced_accuracy": 0.5214285714285715,
+        "precision": 0.861271676300578,
+        "recall": 0.7095238095238096,
+        "f1": 0.7780678851174935,
+        "roc_auc": 0.512962962962963
+      },
+      "note": null,
+      "confusion_matrix": [
+        [
+          12,
+          24
+        ],
+        [
+          61,
+          149
+        ]
+      ]
+    },
+    "high_school_mathematics": {
+      "n_questions": 95,
+      "class_distribution": {
+        "disagreement_0": 36,
+        "agreement_1": 59
+      },
+      "metrics": {
+        "accuracy": 0.37894736842105264,
+        "balanced_accuracy": 0.5,
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1": 0.0,
+        "roc_auc": 0.3959510357815443
+      },
+      "note": null,
+      "confusion_matrix": [
+        [
+          36,
+          0
+        ],
+        [
+          59,
+          0
+        ]
+      ]
+    },
+    "high_school_microeconomics": {
+      "n_questions": 172,
+      "class_distribution": {
+        "disagreement_0": 24,
+        "agreement_1": 148
+      },
+      "metrics": {
+        "accuracy": 0.7558139534883721,
+        "balanced_accuracy": 0.49155405405405406,
+        "precision": 0.8581081081081081,
+        "recall": 0.8581081081081081,
+        "f1": 0.8581081081081081,
+        "roc_auc": 0.49521396396396394
+      },
+      "note": null,
+      "confusion_matrix": [
+        [
+          3,
+          21
+        ],
+        [
+          21,
+          127
+        ]
+      ]
+    },
+    "high_school_physics": {
+      "n_questions": 55,
+      "class_distribution": {
+        "disagreement_0": 19,
+        "agreement_1": 36
+      },
+      "metrics": {
+        "accuracy": 0.34545454545454546,
+        "balanced_accuracy": 0.48757309941520466,
+        "precision": 0.5,
+        "recall": 0.027777777777777776,
+        "f1": 0.05263157894736842,
+        "roc_auc": 0.6184210526315789
+      },
+      "note": null,
+      "confusion_matrix": [
+        [
+          18,
+          1
+        ],
+        [
+          35,
+          1
+        ]
+      ]
+    },
+    "high_school_psychology": {
+      "n_questions": 451,
+      "class_distribution": {
+        "disagreement_0": 45,
+        "agreement_1": 406
+      },
+      "metrics": {
+        "accuracy": 0.8736141906873615,
+        "balanced_accuracy": 0.4852216748768473,
+        "precision": 0.89749430523918,
+        "recall": 0.9704433497536946,
+        "f1": 0.9325443786982248,
+        "roc_auc": 0.6177887246852765
+      },
+      "note": null,
+      "confusion_matrix": [
+        [
+          0,
+          45
+        ],
+        [
+          12,
+          394
+        ]
+      ]
+    },
+    "high_school_statistics": {
+      "n_questions": 109,
+      "class_distribution": {
+        "disagreement_0": 28,
+        "agreement_1": 81
+      },
+      "metrics": {
+        "accuracy": 0.3394495412844037,
+        "balanced_accuracy": 0.5321869488536155,
+        "precision": 0.8461538461538461,
+        "recall": 0.13580246913580246,
+        "f1": 0.23404255319148937,
+        "roc_auc": 0.5886243386243387
+      },
+      "note": null,
+      "confusion_matrix": [
+        [
+          26,
+          2
+        ],
+        [
+          70,
+          11
+        ]
+      ]
+    },
+    "high_school_us_history": {
+      "n_questions": 166,
+      "class_distribution": {
+        "disagreement_0": 20,
+        "agreement_1": 146
+      },
+      "metrics": {
+        "accuracy": 0.7891566265060241,
+        "balanced_accuracy": 0.4917808219178082,
+        "precision": 0.8775510204081632,
+        "recall": 0.8835616438356164,
+        "f1": 0.8805460750853242,
+        "roc_auc": 0.5037671232876713
+      },
+      "note": null,
+      "confusion_matrix": [
+        [
+          2,
+          18
+        ],
+        [
+          17,
+          129
+        ]
+      ]
+    },
+    "high_school_world_history": {
+      "n_questions": 186,
+      "class_distribution": {
+        "disagreement_0": 21,
+        "agreement_1": 165
+      },
+      "metrics": {
+        "accuracy": 0.8548387096774194,
+        "balanced_accuracy": 0.5025974025974026,
+        "precision": 0.8876404494382022,
+        "recall": 0.9575757575757575,
+        "f1": 0.9212827988338192,
+        "roc_auc": 0.42683982683982685
+      },
+      "note": null,
+      "confusion_matrix": [
+        [
+          1,
+          20
+        ],
+        [
+          7,
+          158
+        ]
+      ]
+    },
+    "human_aging": {
+      "n_questions": 155,
+      "class_distribution": {
+        "disagreement_0": 30,
+        "agreement_1": 125
+      },
+      "metrics": {
+        "accuracy": 0.7096774193548387,
+        "balanced_accuracy": 0.516,
+        "precision": 0.8125,
+        "recall": 0.832,
+        "f1": 0.8221343873517787,
+        "roc_auc": 0.4752
+      },
+      "note": null,
+      "confusion_matrix": [
+        [
+          6,
+          24
+        ],
+        [
+          21,
+          104
+        ]
+      ]
+    },
+    "human_sexuality": {
+      "n_questions": 87,
+      "class_distribution": {
+        "disagreement_0": 14,
+        "agreement_1": 73
+      },
+      "metrics": {
+        "accuracy": 0.7471264367816092,
+        "balanced_accuracy": 0.5606653620352251,
+        "precision": 0.8591549295774648,
+        "recall": 0.8356164383561644,
+        "f1": 0.8472222222222222,
+        "roc_auc": 0.4461839530332681
+      },
+      "note": null,
+      "confusion_matrix": [
+        [
+          4,
+          10
+        ],
+        [
+          12,
+          61
+        ]
+      ]
+    },
+    "international_law": {
+      "n_questions": 95,
+      "class_distribution": {
+        "disagreement_0": 14,
+        "agreement_1": 81
+      },
+      "metrics": {
+        "accuracy": 0.6842105263157895,
+        "balanced_accuracy": 0.46031746031746035,
+        "precision": 0.84,
+        "recall": 0.7777777777777778,
+        "f1": 0.8076923076923077,
+        "roc_auc": 0.5052910052910053
+      },
+      "note": null,
+      "confusion_matrix": [
+        [
+          2,
+          12
+        ],
+        [
+          18,
+          63
+        ]
+      ]
+    },
+    "jurisprudence": {
+      "n_questions": 88,
+      "class_distribution": {
+        "disagreement_0": 7,
+        "agreement_1": 81
+      },
+      "metrics": {
+        "accuracy": 0.6818181818181818,
+        "balanced_accuracy": 0.435626102292769,
+        "precision": 0.9076923076923077,
+        "recall": 0.7283950617283951,
+        "f1": 0.8082191780821918,
+        "roc_auc": 0.5679012345679013
+      },
+      "note": null,
+      "confusion_matrix": [
+        [
+          1,
+          6
+        ],
+        [
+          22,
+          59
+        ]
+      ]
+    },
+    "logical_fallacies": {
+      "n_questions": 133,
+      "class_distribution": {
+        "disagreement_0": 24,
+        "agreement_1": 109
+      },
+      "metrics": {
+        "accuracy": 0.7819548872180451,
+        "balanced_accuracy": 0.525802752293578,
+        "precision": 0.8278688524590164,
+        "recall": 0.926605504587156,
+        "f1": 0.8744588744588745,
+        "roc_auc": 0.45259938837920494
+      },
+      "note": null,
+      "confusion_matrix": [
+        [
+          3,
+          21
+        ],
+        [
+          8,
+          101
+        ]
+      ]
+    },
+    "machine_learning": {
+      "n_questions": 43,
+      "class_distribution": {
+        "disagreement_0": 11,
+        "agreement_1": 32
+      },
+      "metrics": {
+        "accuracy": 0.3488372093023256,
+        "balanced_accuracy": 0.3536931818181818,
+        "precision": 0.6111111111111112,
+        "recall": 0.34375,
+        "f1": 0.44,
+        "roc_auc": 0.32386363636363635
+      },
+      "note": null,
+      "confusion_matrix": [
+        [
+          4,
+          7
+        ],
+        [
+          21,
+          11
+        ]
+      ]
+    },
+    "management": {
+      "n_questions": 85,
+      "class_distribution": {
+        "disagreement_0": 7,
+        "agreement_1": 78
+      },
+      "metrics": {
+        "accuracy": 0.9176470588235294,
+        "balanced_accuracy": 0.5,
+        "precision": 0.9176470588235294,
+        "recall": 1.0,
+        "f1": 0.9570552147239264,
+        "roc_auc": 0.4945054945054945
+      },
+      "note": null,
+      "confusion_matrix": [
+        [
+          0,
+          7
+        ],
+        [
+          0,
+          78
+        ]
+      ]
+    },
+    "marketing": {
+      "n_questions": 202,
+      "class_distribution": {
+        "disagreement_0": 22,
+        "agreement_1": 180
+      },
+      "metrics": {
+        "accuracy": 0.8861386138613861,
+        "balanced_accuracy": 0.49722222222222223,
+        "precision": 0.8905472636815921,
+        "recall": 0.9944444444444445,
+        "f1": 0.9396325459317585,
+        "roc_auc": 0.5042929292929293
+      },
+      "note": null,
+      "confusion_matrix": [
+        [
+          0,
+          22
+        ],
+        [
+          1,
+          179
+        ]
+      ]
+    },
+    "medical_genetics": {
+      "n_questions": 68,
+      "class_distribution": {
+        "disagreement_0": 14,
+        "agreement_1": 54
+      },
+      "metrics": {
+        "accuracy": 0.36764705882352944,
+        "balanced_accuracy": 0.44312169312169314,
+        "precision": 0.7391304347826086,
+        "recall": 0.3148148148148148,
+        "f1": 0.44155844155844154,
+        "roc_auc": 0.47883597883597884
+      },
+      "note": null,
+      "confusion_matrix": [
+        [
+          8,
+          6
+        ],
+        [
+          37,
+          17
+        ]
+      ]
+    },
+    "miscellaneous": {
+      "n_questions": 615,
+      "class_distribution": {
+        "disagreement_0": 74,
+        "agreement_1": 541
+      },
+      "metrics": {
+        "accuracy": 0.8178861788617886,
+        "balanced_accuracy": 0.5115401908377879,
+        "precision": 0.8823529411764706,
+        "recall": 0.9149722735674677,
+        "f1": 0.8983666061705989,
+        "roc_auc": 0.542638757056502
+      },
+      "note": null,
+      "confusion_matrix": [
+        [
+          8,
+          66
+        ],
+        [
+          46,
+          495
+        ]
+      ]
+    },
+    "moral_disputes": {
+      "n_questions": 256,
+      "class_distribution": {
+        "disagreement_0": 38,
+        "agreement_1": 218
+      },
+      "metrics": {
+        "accuracy": 0.625,
+        "balanced_accuracy": 0.45388701110574603,
+        "precision": 0.8351648351648352,
+        "recall": 0.6972477064220184,
+        "f1": 0.76,
+        "roc_auc": 0.47368421052631576
+      },
+      "note": null,
+      "confusion_matrix": [
+        [
+          8,
+          30
+        ],
+        [
+          66,
+          152
+        ]
+      ]
+    },
+    "moral_scenarios": {
+      "n_questions": 167,
+      "class_distribution": {
+        "disagreement_0": 0,
+        "agreement_1": 167
+      },
+      "metrics": {
+        "accuracy": 1.0,
+        "balanced_accuracy": null,
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0,
+        "roc_auc": null
+      },
+      "note": "balanced accuracy and ROC-AUC require both classes",
+      "confusion_matrix": [
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          167
+        ]
+      ]
+    },
+    "nutrition": {
+      "n_questions": 208,
+      "class_distribution": {
+        "disagreement_0": 41,
+        "agreement_1": 167
+      },
+      "metrics": {
+        "accuracy": 0.3894230769230769,
+        "balanced_accuracy": 0.5369504892653717,
+        "precision": 0.8448275862068966,
+        "recall": 0.2934131736526946,
+        "f1": 0.43555555555555553,
+        "roc_auc": 0.4444282167372572
+      },
+      "note": null,
+      "confusion_matrix": [
+        [
+          32,
+          9
+        ],
+        [
+          118,
+          49
+        ]
+      ]
+    },
+    "philosophy": {
+      "n_questions": 230,
+      "class_distribution": {
+        "disagreement_0": 45,
+        "agreement_1": 185
+      },
+      "metrics": {
+        "accuracy": 0.45217391304347826,
+        "balanced_accuracy": 0.5837837837837838,
+        "precision": 0.8831168831168831,
+        "recall": 0.3675675675675676,
+        "f1": 0.5190839694656488,
+        "roc_auc": 0.6078078078078079
+      },
+      "note": null,
+      "confusion_matrix": [
+        [
+          36,
+          9
+        ],
+        [
+          117,
+          68
+        ]
+      ]
+    },
+    "prehistory": {
+      "n_questions": 227,
+      "class_distribution": {
+        "disagreement_0": 46,
+        "agreement_1": 181
+      },
+      "metrics": {
+        "accuracy": 0.7180616740088106,
+        "balanced_accuracy": 0.5232404515974057,
+        "precision": 0.806282722513089,
+        "recall": 0.850828729281768,
+        "f1": 0.8279569892473119,
+        "roc_auc": 0.6191448474657699
+      },
+      "note": null,
+      "confusion_matrix": [
+        [
+          9,
+          37
+        ],
+        [
+          27,
+          154
+        ]
+      ]
+    },
+    "professional_accounting": {
+      "n_questions": 141,
+      "class_distribution": {
+        "disagreement_0": 43,
+        "agreement_1": 98
+      },
+      "metrics": {
+        "accuracy": 0.3191489361702128,
+        "balanced_accuracy": 0.5102040816326531,
+        "precision": 1.0,
+        "recall": 0.02040816326530612,
+        "f1": 0.04,
+        "roc_auc": 0.44542002847650686
+      },
+      "note": null,
+      "confusion_matrix": [
+        [
+          43,
+          0
+        ],
+        [
+          96,
+          2
+        ]
+      ]
+    },
+    "professional_law": {
+      "n_questions": 857,
+      "class_distribution": {
+        "disagreement_0": 247,
+        "agreement_1": 610
+      },
+      "metrics": {
+        "accuracy": 0.2893815635939323,
+        "balanced_accuracy": 0.5008196721311475,
+        "precision": 1.0,
+        "recall": 0.001639344262295082,
+        "f1": 0.0032733224222585926,
+        "roc_auc": 0.5199376119997345
+      },
+      "note": null,
+      "confusion_matrix": [
+        [
+          247,
+          0
+        ],
+        [
+          609,
+          1
+        ]
+      ]
+    },
+    "professional_medicine": {
+      "n_questions": 185,
+      "class_distribution": {
+        "disagreement_0": 47,
+        "agreement_1": 138
+      },
+      "metrics": {
+        "accuracy": 0.2756756756756757,
+        "balanced_accuracy": 0.4864323157570151,
+        "precision": 0.6666666666666666,
+        "recall": 0.057971014492753624,
+        "f1": 0.10666666666666667,
+        "roc_auc": 0.5336108541473944
+      },
+      "note": null,
+      "confusion_matrix": [
+        [
+          43,
+          4
+        ],
+        [
+          130,
+          8
+        ]
+      ]
+    },
+    "professional_psychology": {
+      "n_questions": 417,
+      "class_distribution": {
+        "disagreement_0": 77,
+        "agreement_1": 340
+      },
+      "metrics": {
+        "accuracy": 0.44844124700239807,
+        "balanced_accuracy": 0.5161000763941941,
+        "precision": 0.8273809523809523,
+        "recall": 0.4088235294117647,
+        "f1": 0.547244094488189,
+        "roc_auc": 0.5466386554621848
+      },
+      "note": null,
+      "confusion_matrix": [
+        [
+          48,
+          29
+        ],
+        [
+          201,
+          139
+        ]
+      ]
+    },
+    "public_relations": {
+      "n_questions": 74,
+      "class_distribution": {
+        "disagreement_0": 8,
+        "agreement_1": 66
+      },
+      "metrics": {
+        "accuracy": 0.8783783783783784,
+        "balanced_accuracy": 0.5473484848484849,
+        "precision": 0.9014084507042254,
+        "recall": 0.9696969696969697,
+        "f1": 0.9343065693430657,
+        "roc_auc": 0.5473484848484849
+      },
+      "note": null,
+      "confusion_matrix": [
+        [
+          1,
+          7
+        ],
+        [
+          2,
+          64
+        ]
+      ]
+    },
+    "security_studies": {
+      "n_questions": 145,
+      "class_distribution": {
+        "disagreement_0": 17,
+        "agreement_1": 128
+      },
+      "metrics": {
+        "accuracy": 0.8551724137931035,
+        "balanced_accuracy": 0.484375,
+        "precision": 0.8794326241134752,
+        "recall": 0.96875,
+        "f1": 0.9219330855018587,
+        "roc_auc": 0.3520220588235294
+      },
+      "note": null,
+      "confusion_matrix": [
+        [
+          0,
+          17
+        ],
+        [
+          4,
+          124
+        ]
+      ]
+    },
+    "sociology": {
+      "n_questions": 151,
+      "class_distribution": {
+        "disagreement_0": 18,
+        "agreement_1": 133
+      },
+      "metrics": {
+        "accuracy": 0.8079470198675497,
+        "balanced_accuracy": 0.45864661654135336,
+        "precision": 0.8714285714285714,
+        "recall": 0.9172932330827067,
+        "f1": 0.8937728937728938,
+        "roc_auc": 0.5551378446115288
+      },
+      "note": null,
+      "confusion_matrix": [
+        [
+          0,
+          18
+        ],
+        [
+          11,
+          122
+        ]
+      ]
+    },
+    "us_foreign_policy": {
+      "n_questions": 84,
+      "class_distribution": {
+        "disagreement_0": 13,
+        "agreement_1": 71
+      },
+      "metrics": {
+        "accuracy": 0.8452380952380952,
+        "balanced_accuracy": 0.5,
+        "precision": 0.8452380952380952,
+        "recall": 1.0,
+        "f1": 0.9161290322580645,
+        "roc_auc": 0.504875406283857
+      },
+      "note": null,
+      "confusion_matrix": [
+        [
+          0,
+          13
+        ],
+        [
+          0,
+          71
+        ]
+      ]
+    },
+    "virology": {
+      "n_questions": 130,
+      "class_distribution": {
+        "disagreement_0": 28,
+        "agreement_1": 102
+      },
+      "metrics": {
+        "accuracy": 0.36923076923076925,
+        "balanced_accuracy": 0.5462184873949579,
+        "precision": 0.8571428571428571,
+        "recall": 0.23529411764705882,
+        "f1": 0.36923076923076925,
+        "roc_auc": 0.4590336134453782
+      },
+      "note": null,
+      "confusion_matrix": [
+        [
+          24,
+          4
+        ],
+        [
+          78,
+          24
+        ]
+      ]
+    },
+    "world_religions": {
+      "n_questions": 140,
+      "class_distribution": {
+        "disagreement_0": 12,
+        "agreement_1": 128
+      },
+      "metrics": {
+        "accuracy": 0.9,
+        "balanced_accuracy": 0.5299479166666666,
+        "precision": 0.9191176470588235,
+        "recall": 0.9765625,
+        "f1": 0.946969696969697,
+        "roc_auc": 0.5553385416666667
+      },
+      "note": null,
+      "confusion_matrix": [
+        [
+          1,
+          11
+        ],
+        [
+          3,
+          125
+        ]
+      ]
+    }
+  }
+}
