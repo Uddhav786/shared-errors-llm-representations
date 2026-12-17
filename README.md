@@ -54,6 +54,9 @@ This extracts Gemma block 17 and Qwen block 14, reuses the saved early-run
 question metadata and folds, and writes metrics plus an early/middle comparison
 under `results/agreement_probe/middle_layer/high_school_biology/`.
 
+For the reported early- and middle-layer metrics, confusion matrices, and
+interpretation, see [`docs/agreement_probe_results.md`](docs/agreement_probe_results.md).
+
 ## Build the proposal
 
 ```bash
