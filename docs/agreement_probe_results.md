@@ -1,4 +1,4 @@
-# Biology answer-agreement probe: results and interpretation
+# Answer-agreement probe: results and interpretation
 
 ## Summary
 
@@ -137,3 +137,59 @@ python scripts/agreement_probe_middle.py \
 
 The runner writes to a new timestamped directory under
 `results/agreement_probe/middle_layer/high_school_biology/`.
+
+## Full MMLU: early versus middle layers
+
+The full-MMLU run uses all 57 subject test splits and each subject's existing
+five `dev` examples in the prompt. It reuses the saved four-rotation semantic
+answers and per-subject hidden-state caches. Questions without a strict
+3-of-4 answer majority for both models are excluded. The label is 1 for the
+same original answer choice and 0 for different choices, irrespective of
+correctness.
+
+All **57 of 57 subjects succeeded**. Of 14,042 test questions, 8,721 had
+stable predictions from both models: 7,208 agreements (82.7%) and 1,513
+disagreements (17.3%). The other 5,321 questions were excluded for unstable
+answers. Early and middle runs used the same five question-level folds.
+
+| Metric | Early: Gemma 6 + Qwen 5 (95% CI) | Middle: Gemma 17 + Qwen 14 (95% CI) | Change |
+|---|---:|---:|---:|
+| Accuracy | 61.4% (60.3–62.5) | 62.3% (61.2–63.3) | +0.9 pp |
+| Balanced accuracy | 58.8% (57.3–60.3) | 64.6% (63.3–66.0) | +5.8 pp |
+| Agreement precision | 86.9% (86.1–87.6) | 90.1% (89.5–90.8) | +3.3 pp |
+| Agreement recall | 62.8% (61.7–63.9) | 61.0% (59.9–62.2) | −1.7 pp |
+| Agreement F1 | 72.9% (72.0–73.8) | 72.8% (71.9–73.7) | −0.1 pp |
+| ROC-AUC | 61.9% (60.1–63.5) | 69.6% (68.2–70.9) | +7.7 pp |
+
+The confusion matrices use true labels as rows and predicted labels as columns;
+order is **disagreement, agreement**:
+
+| Layer band | Confusion matrix |
+|---|---|
+| Early | `[[830, 683], [2682, 4526]]` |
+| Middle | `[[1032, 481], [2808, 4400]]` |
+
+The always-agreement baseline has 82.7% accuracy, 50.0% balanced accuracy,
+and 50.0% ROC-AUC. The class-weighted classifiers trade accuracy for detecting
+disagreements: middle-layer disagreement recall is 68.2%, compared with 54.9%
+for early layers, while agreement recall is 61.0% versus 62.8%. Thus, overall
+accuracy alone understates the middle-layer improvement in class separation.
+
+Middle layers have higher pooled balanced accuracy and ROC-AUC. By subject,
+middle layers score higher on balanced accuracy in 50 of 56 subjects and on
+ROC-AUC in 50 of the 56 subjects with comparable AUC. This is promising evidence that the middle representations are more useful for
+distinguishing agreement from disagreement in this evaluation. The reported
+confidence intervals are bootstrapped separately for each layer band, not for
+the paired early-minus-middle difference; no paired significance test was run.
+The evaluation is question-level cross-validation across the same 57 subjects,
+not a test of generalization to unseen subjects. The result therefore does not
+establish that middle layers are universally better or reveal a causal
+mechanism for agreement.
+
+The pooled metrics, confidence intervals, per-class results, and per-subject
+comparisons are saved in
+[`comparison.json`](../results/agreement_probe/full_mmlu/20261217T211445+0000/comparison.json)
+and
+[`comparison.csv`](../results/agreement_probe/full_mmlu/20261217T211445+0000/comparison.csv).
+The early and middle metric reports, out-of-fold predictions, shared folds,
+subject statuses, and failures are in the same timestamped result folder.
