@@ -1,8 +1,8 @@
-import os; os.environ["HF_HUB_OFFLINE"]="1"; os.environ["HF_HOME"]="/workspace/.cache/huggingface"
+import os
 import numpy as np, pandas as pd
 from datasets import load_dataset
 from scipy import stats
-m = pd.read_csv("/workspace/nndl-xai/results/stitch/mmlu/prompts.csv")
+m = pd.read_csv("results/stitch/mmlu/prompts.csv")
 subs = sorted(m.subject.unique())
 # 5-shot example answer letters per subject (same as score_mmlu.build_prefix: dev rows 0-4)
 shot = {s: np.bincount(load_dataset("cais/mmlu", s, split="dev").select(range(5))["answer"], minlength=4) for s in subs}
