@@ -14,7 +14,8 @@ Authors: Uddhav Narayan Gilda, Lucy Liu, Robin Lee.
 
 ## Main findings
 
-- When both models are wrong they give the same answer 72–82% of the time (about 33% would be chance).
+- When both models are wrong they give the same answer 70.5% of the time under the plurality rule and 79.7% under
+  the 3-of-4 rule (about 33% would be chance). Moral scenarios is left out, as in every group comparison.
 - **CKA** (layer-by-layer similarity of hidden states): same-wrong questions are *not* more similar than
   different-wrong questions (difference between −0.004 and +0.008, p = 0.55–0.74).
 - **Probing:** the letter a model picks can be read from its hidden state only in the late layers (about 98% accuracy);
