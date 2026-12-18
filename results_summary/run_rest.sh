@@ -1,7 +1,7 @@
 #!/bin/bash
 # Remaining stitching pipeline; detached so it survives an editor disconnect.
-cd /workspace/nndl-xai
-export HF_HOME=/workspace/.cache/huggingface HF_HUB_OFFLINE=1
+cd "$(dirname "$0")/.."
+export HF_HUB_OFFLINE=1  # set HF_HOME to your model cache
 log() { echo "$(date -u +%FT%TZ) $*" >> results/logs/run_rest.log; }
 log "waiting for answer-position collection"
 until grep -q "^done" results/logs/stitch_generic_answer.log; do

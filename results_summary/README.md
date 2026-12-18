@@ -1,6 +1,6 @@
 # Results snapshot: probing and probe stitching, Gemma 3 4B vs Qwen2.5 1.5B
 
-Small outputs copied from the Runpod volume (`/workspace/nndl-xai/results/`) on 2026-12-13, so the numbers are not only on the pod. The full outputs (hidden states, fitted probes as `.pt`, per-prompt CSVs) stay on the volume because they are too large for git.
+Small outputs copied from the cloud GPU volume where the full run was done (2026-12-13), so the numbers are kept with the code. The full outputs (hidden states, fitted probes as `.pt`, per-prompt CSVs) are too large for git.
 
 | Path | What it holds | Made by |
 |---|---|---|
@@ -11,12 +11,8 @@ Small outputs copied from the Runpod volume (`/workspace/nndl-xai/results/`) on 
 | `stitch/summary.json` | Every number of the analysis: question-group counts and tables, the 12 main tests, the robustness variants, the MMLU-Redux check, the CKA test at the three bands, and high-school computer science alone | `scripts/stitch.py analyze` (rerun of 2026-12-13) |
 | `stitch/REPORT.md` | The same numbers as Markdown tables | `scripts/stitch_report.py` (2026-12-13) |
 | `stitch/fig_probes.png`, `stitch/fig_stitch_depth.png`, `stitch/fig_groups.png`, `stitch/fig_main_test.png`, `stitch/fig_grid.png` | Probe accuracy by depth; stitched accuracy by depth; stitched accuracy by question group; the 12 main tests; stitched accuracy on the layer grid | `scripts/stitch_report.py` (2026-12-13) |
-| `logs/stitch_analyze.log` | Question-group counts and the 12 main tests (same-wrong vs different-wrong, 3 bands × 2 directions × 2 tests, Holm-corrected) | `scripts/stitch.py analyze` (2026-12-06) |
-| `logs/stitch_analyze_rerun.log` | The same analysis rerun on 2026-12-13 with the empty-stratum fix, complete: the main tests are identical, followed by the CKA test at the three bands | `scripts/stitch.py analyze` |
-| `logs/run_rest.log`, `run_rest.sh`, `run_final.sh` | How the pipeline was run and which stages finished | |
-| `logs/export_answers.log` | Letter ties in bfloat16 and the question groups after recomputing letters in float32 | |
 
-The `analyze` stage stopped during its CKA step on 2026-12-06 (`logs/stitch_analyze.log` ends at `cka`). The rerun of 2026-12-13 finished. `stitch/summary.json`, `stitch/REPORT.md` and the figures come from it, and it ran the files in `scripts/` exactly as committed here (compared by checksum).
+The `analyze` stage stopped during its CKA step on 2026-12-06 . The rerun of 2026-12-13 finished. `stitch/summary.json`, `stitch/REPORT.md` and the figures come from it, and it ran the files in `scripts/` exactly as committed here (compared by checksum).
 
 Two display errors to know before quoting these files. The numbers in `stitch/summary.json` are right.
 
