@@ -1,0 +1,511 @@
+\documentclass{article}
+
+\PassOptionsToPackage{numbers,compress}{natbib}
+\usepackage[preprint]{neurips_2026}
+
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{url}
+\usepackage{booktabs}
+\usepackage{amsfonts}
+\usepackage{amsmath}
+\usepackage{nicefrac}
+\usepackage{microtype}
+\usepackage{xcolor}
+\usepackage{graphicx}
+\usepackage{algorithm}
+\usepackage{algpseudocode}
+\usepackage{tikz}
+\usetikzlibrary{positioning,arrows.meta,calc}
+\usepackage{hyperref}
+
+\definecolor{gemma}{HTML}{5746D6}
+\definecolor{qwen}{HTML}{E9703C}
+\definecolor{shared}{HTML}{A62B7B}
+\definecolor{muted}{HTML}{6B6B6B}
+\definecolor{card}{HTML}{F4F4F7}
+
+\newcommand{\same}{\textsc{same-wrong}}
+\newcommand{\diff}{\textsc{different-wrong}}
+\DeclareMathOperator{\CKA}{CKA}
+\DeclareMathOperator{\HSIC}{HSIC}
+\DeclareMathOperator*{\argmax}{arg\,max}
+\DeclareMathOperator*{\argmin}{arg\,min}
+\algrenewcommand\algorithmicrequire{\textbf{Input:}}
+
+\title{Do Different LLMs Make the Same Mistakes\\for the Same Internal Reasons?}
+
+\author{%
+  Uddhav Narayan Gilda\\
+  Columbia University \\
+  \texttt{ug2158@columbia.edu} \\
+  \And
+  Lucy Liu \\
+  Columbia University \\
+  \texttt{jl6089@columbia.edu} \\
+  \And
+  Robin Lee \\
+  Columbia University \\
+  \texttt{sl5035@columbia.edu} \\
+}
+
+\begin{document}
+
+\maketitle
+
+\begin{abstract}
+When two language models both answer a multiple-choice question incorrectly, they tend to choose the same wrong option. We ask whether this reflects similar processing inside the models or can arise from the question alone. We study two pretrained models from different developers, Gemma~3 4B and Qwen2.5 1.5B, on the 14,042 test questions of MMLU, showing each question in four orderings of its options. The two models choose the same wrong option on about 70\% of the questions both miss, against 33\% by chance. We compare their hidden states in three ways: a similarity measure (CKA), a linear map that lets one model's probe read the other's choice, and a classifier that predicts agreement from both models' states. We find no consistent evidence that their states are more alike on shared errors than on different ones. The hidden states carry a weak signal about which errors will be shared, but the models' answers alone predict this at least as well, and neither letter preferences nor benchmark errors explain the effect. The results are consistent with shared mistakes coming from the questions more than from a mechanism specific to these models, but they cannot rule the latter out.
+\end{abstract}
+
+\section{Introduction}
+
+Language models are increasingly used to check one another. A second model grades the output of the first, several models vote on an answer, or a strong model audits a cheaper one. Each of these arrangements relies on the models failing in different ways, because a judge that shares the mistakes of the model it is judging will approve them. \citet{kim2025correlated} show that this assumption holds only in part. In their study of more than 350 models, two models that both answer a benchmark question incorrectly select the same wrong option about 60\% of the time on one leaderboard, far above the one in three expected if their mistakes were unrelated.
+
+Studies of this kind measure behavior, and behavior alone cannot tell us why the mistakes coincide. One explanation is that the models process the question in similar ways. Trained on overlapping text with closely related architectures, they may build similar representations and be misled by the same features of the input. The other explanation is that the cause lies in the question itself. Some questions contain one distractor that is tempting to almost any reader, and some have a wrong answer key, so two models with unrelated internals could still land on the same option. Both may hold at once, but the remedies differ. Shared processing calls for pairing models that are built or trained differently, whereas a tempting distractor or a wrong key can only be fixed in the benchmark.
+
+In this project we look inside two models to tell these explanations apart. We run Gemma~3 4B and Qwen2.5 1.5B, two pretrained models from different developers with nearly equal accuracy, on every test question of MMLU~\citep{hendrycks2021mmlu}, and record their hidden states at every layer. Our central comparison is between questions on which both models choose the same wrong option (\same{}) and questions on which both are wrong but choose different options (\diff{}). Both models fail in both groups, so the comparison keeps difficulty roughly fixed and varies only whether the two failures coincide. If the models reach a shared wrong option by the same internal route, their hidden states should be more similar, or easier to translate into one another, on \same{} questions than on \diff{} ones. We call this prediction the hypothesis.
+
+We test it with the methods shown in Figure~\ref{fig:overview}. Our first contribution is a controlled record of how the two models answer MMLU, in which every question is shown in four orderings and an answer is identified by the text of the option instead of its letter. Our second is to adapt representational similarity, model stitching, and a classifier that predicts agreement so that each contrasts \same{} with \diff{} questions, with controls for the confounds we found. Our main finding is negative, since hidden states are no more similar on shared errors, one model's choice transfers to the other no better on them, and the weak signal the states carry about which errors will be shared is matched by the models' answers alone. Appendix~\ref{app:contrib} lists the authors' contributions.
+
+\begin{figure}[t]
+\centering
+\begin{tikzpicture}[
+  font=\footnotesize,
+  model/.style={draw=#1, line width=0.8pt, rounded corners=2pt, fill=#1!8, inner sep=3pt, align=center, minimum width=2.3cm, minimum height=0.82cm},
+  tile/.style={draw=black!25, rounded corners=1.5pt, fill=white, inner sep=2pt, align=center, minimum height=0.74cm, minimum width=1.4cm, font=\scriptsize},
+  key/.style={draw=shared, line width=0.8pt, fill=shared!8},
+  method/.style={draw=black!25, rounded corners=1.5pt, fill=white, inner sep=3pt, align=left, text width=5.62cm, font=\scriptsize},
+  arr/.style={-{Stealth[length=4pt]}, line width=0.5pt, draw=black!60},
+  lab/.style={font=\scriptsize, text=muted, inner sep=1.5pt}
+]
+% question card
+\node[draw=black!25, rounded corners=2pt, fill=card, inner sep=4pt, align=left, text width=3.35cm, anchor=west,
+      font=\footnotesize] (q) at (0,0) {\hyphenpenalty=10000 \exhyphenpenalty=10000 \textbf{One MMLU question}\\[2pt]
+  When a model car speeds up to three times its original speed, its kinetic energy is\\[3pt]
+  A.\ the same\\ B.\ twice as great\\ \textcolor{shared}{\textbf{C.\ three times greater}}\\ D.\ None of these\\[3pt]
+  {\scriptsize\textcolor{muted}{shown four times, with the options rotated}}};
+% models
+\node[model=gemma] (g) at (5.45,0.62) {Gemma 3 4B\\[-1pt]{\scriptsize 34 layers}};
+\node[model=qwen] (w) at (5.45,-0.62) {Qwen2.5 1.5B\\[-1pt]{\scriptsize 28 layers}};
+\draw[arr] (q.east |- g.west) -- (g.west);
+\draw[arr] (q.east |- w.west) -- (w.west);
+% groups
+\node[tile, anchor=west] (t1) at (7.95,1.28) {both\\correct};
+\node[tile, key, right=0.06cm of t1] (t2) {\textbf{same}\\\textbf{wrong}};
+\node[tile, key, right=0.06cm of t2] (t3) {\textbf{different}\\\textbf{wrong}};
+\node[tile, right=0.06cm of t3] (t4) {one\\correct};
+\node[lab, above=0pt of t1.north west, anchor=south west] {question groups};
+% methods
+\node[method, anchor=north west] (m1) at (7.95,0.5) {\textbf{1. Similarity.} Are the two models' states more alike on shared errors? (CKA)};
+\node[method, below=0.05cm of m1.south west, anchor=north west] (m2) {\textbf{2. Stitching.} Translate one model's state into the other's space. Does the other model's probe read the first model's answer?};
+\node[method, below=0.05cm of m2.south west, anchor=north west] (m3) {\textbf{3. Agreement.} Do both states together predict whether the models agree?};
+% trunk from the two models to the two outputs
+\coordinate (trunk) at (7.0,0);
+\draw[line width=0.5pt, draw=black!60] (g.east) -- (g.east -| trunk);
+\draw[line width=0.5pt, draw=black!60] (w.east) -- (w.east -| trunk);
+\draw[line width=0.5pt, draw=black!60] (trunk |- t1.west) -- (trunk |- m2.west);
+\draw[arr] (trunk |- t1.west) -- node[lab, above] {answers} (t1.west);
+\draw[arr] (trunk |- m2.west) -- node[lab, above] {hidden} node[lab, below] {states} (m2.west);
+\draw[arr, draw=shared] ($(t2.south east)!0.5!(t3.south west)$) -- ($(t2.south east)!0.5!(t3.south west) + (0,-0.3cm)$);
+\end{tikzpicture}
+\caption{Each question is shown to both models in four orderings of its options, and questions are grouped by how the two answers relate. Three methods then compare hidden states at the last prompt token, and under our hypothesis the first two should score higher on shared errors. In the example both models choose ``three times greater'' in every ordering, but kinetic energy grows ninefold.}
+\label{fig:overview}
+\end{figure}
+
+\section{Related work}
+
+\paragraph{Correlated errors.} \citet{kim2025correlated} compare the answers of over 350 language models on two leaderboards and find that errors are substantially correlated, more so for models from the same developer or architecture and for more accurate models. \citet{goel2025great} propose a similarity measure built on overlap in mistakes and report that a model used as a judge favors models similar to itself. Earlier work on image classifiers measured a related quantity, whether two classifiers err on the same inputs, between networks~\citep{geirhos2020beyond,mania2019similarity} and between networks and people~\citep{geirhos2020beyond}. All of these analyses work from model outputs and explain agreement through traits of the whole model, such as its developer or accuracy. None inspects internal states or controls for the order of the options.
+
+\paragraph{Comparing representations.} Centered kernel alignment (CKA) compares how two networks arrange the same inputs without requiring a correspondence between neurons~\citep{kornblith2019similarity}, following earlier measures based on canonical correlations~\citep{raghu2017svcca}. Its value is sensitive to outliers and to directions of high variance~\citep{davari2023reliability}, which shaped our preprocessing. \citet{wolfram2025layers} find that layers at similar relative depths have similar activations across 24 language models, a result that \citet{kim2025correlated} cite as a possible mechanism behind correlated errors, and \citet{huh2024platonic} argue that the representations of capable models are converging. These studies compute similarity over a whole set of inputs~\citep{klabunde2025survey}, whereas we condition it on how the two models' errors relate.
+
+\paragraph{Stitching and probing.} Model stitching joins the early layers of one network to the late layers of another through a small trained map, and takes a low loss as evidence that the representations are compatible~\citep{lenc2015understanding,bansal2021stitching}. The map is usually trained on the task, so a successful stitch can partly reflect what the map itself learned. \citet{csiszarik2021similarity} also fit it by least squares on activations, and relative representations avoid a trained map~\citep{moschella2023relative}. We fit the map on unrelated text and read the translated state with a linear probe~\citep{alain2017probes} of the target model, so the map cannot learn the task. We check probes against shuffled labels, a weaker control than the control tasks of \citet{hewitt2019control}, and against the logit lens~\citep{nostalgebraist2020logit,belrose2023tuned}. Within a single model, \citet{orgad2025llms} show that internal states predict whether an answer is correct and what kind of error it is. We ask the cross-model version.
+
+\paragraph{Multiple-choice evaluation.} Language models favor particular answer letters and change their answers when options are reordered~\citep{zheng2024selectors,pezeshkpour2024order}. Since either could create shared errors unrelated to content, we show each question in four orderings. \citet{gema2025mmlu} re-annotated part of MMLU and found errors in its questions and keys, and we use their labels (MMLU-Redux) to check whether flawed questions cause shared errors. \citet{rodriguez2021evaluation} model the difficulty of an evaluation example as a property of the example itself, the view behind our second explanation.
+
+\section{Problem setup and methods}
+\label{sec:methods}
+
+\subsection{Models, prompts, and question groups}
+
+\paragraph{Models.} We compare \texttt{gemma-3-4b-pt}~\citep{gemma2025report}, with 34 layers of width 2,560, and \texttt{Qwen2.5-1.5B}~\citep{qwen2024report}, with 28 layers of width 1,536. Both are pretrained without instruction tuning and take the same plain-text prompt. They come from different developers and have nearly the same accuracy, which matters because more accurate models agree more often~\citep{kim2025correlated}. As a check we also run a third model, \texttt{Qwen3-1.7B-Base}~\citep{yang2025qwen3}. Below, Qwen alone means Qwen2.5.
+
+\paragraph{Prompts and answers.} We use the 14,042 test questions of MMLU in its 57 subjects, with the standard five-shot prompt (Appendix~\ref{app:setup}). Every question $q$ is shown four times, and in ordering $r\in\{0,1,2,3\}$ its four options are rotated by $r$ places, so that each option appears once under each of the letters A to D. On each prompt we take the letter with the highest next-token probability after ``\texttt{Answer:}'' and map it back to the option it labeled, which gives the model's choice $\hat{o}_m(q,r)$. The model's answer $a_m(q)$ is the option it chooses most often over the four orderings, and it is left undefined when two options tie. We call this the plurality rule, and we also use a stricter three-of-four rule. A model that always chose one letter would choose a different option in each ordering and receive no answer. In the same forward pass we store the hidden state $h^{\ell}_m(q,r)\in\mathbb{R}^{d_m}$ after every layer $\ell$ at the last prompt token, the colon after ``Answer''.
+
+\paragraph{Question groups.} A question on which either model has no answer is called unstable. With $c(q)$ the correct option, every other question falls into one of four groups: both correct, one correct, and the two groups we compare,
+\begin{equation}
+\mathcal{S}=\{q: a_G(q)=a_Q(q)\neq c(q)\},\qquad
+\mathcal{D}=\{q: a_G(q)\neq a_Q(q)\ \text{and}\ c(q)\notin\{a_G(q),a_Q(q)\}\},
+\end{equation}
+which we call \same{} and \diff{}. The first two methods compare these groups under the plurality rule, which leaves twice as many \diff{} questions as the three-of-four rule. For the null distribution we shuffle the group labels within each subject, since its questions share the same five examples. We leave the subject moral scenarios out of these comparisons, because its 895 questions reuse the same four options and both models are at chance on it.
+
+\subsection{Representational similarity}
+
+Our first method asks whether the two models arrange \same{} questions more similarly than \diff{} ones. We represent a question by its hidden state averaged over the four orderings, $x^{\ell}_m(q)=\frac14\sum_r h^{\ell}_m(q,r)$. Averaging matters at late layers, where a state mostly encodes the next letter. A model that picks one option in all four orderings outputs each letter once, and the letter averages out of its state. Two models that agree then no longer look alike just because both are about to print the same letter. We also remove each subject's mean state, because the five examples that open every prompt of a subject would otherwise dominate, and scale each dimension to unit variance, because a few dimensions of Gemma's late layers are far larger than the rest. We call the result the adjusted states.
+
+For $n$ questions, let $X\in\mathbb{R}^{n\times d_G}$ and $Y\in\mathbb{R}^{n\times d_Q}$ hold the adjusted states of the two models at a pair of layers, with Gram matrices $K=XX^\top$ and $L=YY^\top$. Linear CKA~\citep{kornblith2019similarity} is
+\begin{equation}
+\CKA(X,Y)=\frac{\HSIC(K,L)}{\sqrt{\HSIC(K,K)\,\HSIC(L,L)}},
+\label{eq:cka}
+\end{equation}
+where HSIC, the Hilbert--Schmidt independence criterion, measures the dependence between the two sets of pairwise similarities. Our groups contain fewer questions than the states have dimensions, a regime in which the usual estimator of HSIC is biased upward, so we use the unbiased estimator of \citet{song2012hsic} given in Appendix~\ref{app:cka}. Because CKA also depends on which questions are in the sample, we draw every group with the same number of questions from each subject and average over five such draws. We evaluate all $34\times 28$ layer pairs. Our main statistic averages the 34 pairs at the same relative depth, which match Gemma layer $\ell$ with the Qwen layer nearest to $1+\frac{27}{33}(\ell-1)$.
+
+\subsection{Probing and probe stitching}
+\label{sec:stitch}
+
+\paragraph{Probes and translators.} Similarity is a symmetric and fairly blunt measure, so our second method asks whether one model's \emph{choice} can be read out of its state by the other model. For each model and layer we fit a linear probe $p^{\ell}_m(y\mid z)=\operatorname{softmax}(W z+b)$ that predicts the letter the model chose on a prompt from the standardized state $z$. Probes are $L_2$-penalized logistic regressions, evaluated with five-fold cross-validation in which the four orderings of a question share a fold. To move a state from a source model $A$ to a target model $B$ we fit a ridge regression between layers at the same relative depth, $M=\argmin_{M}\|V_A M-V_B\|_F^2+\alpha\|M\|_F^2$. The rows of $V_A$ and $V_B$ are the two models' standardized states on the same passages of Wikipedia text~\citep{merity2017pointer}, each ending in ``\texttt{Answer:}'' so that it is read at the same token as in MMLU. The map therefore sees no MMLU question or answer letter and can learn how the two spaces line up but not the task. When we apply it to an MMLU prompt we only re-center the state, subtracting $A$'s mean MMLU state $\mu_A$ before the map and adding $B$'s mean $\mu_B$ after it. A map refitted on shuffled pairs of rows gives a floor.
+
+\paragraph{Stitching and its confound.} We feed $A$'s translated state to $B$'s probe and count how often the output equals the letter $A$ chose, the stitched accuracy. Taken alone this number is misleading, because a translated state carrying only the content of the question would make $B$'s probe output $B$'s own choice, and wherever the models pick the same letter this equals $A$'s choice. Raw stitched accuracy is therefore high wherever the models agree, and \same{} questions are by construction where they agree. Algorithm~\ref{alg:stitch} gives the two tests we use instead. The same-letter test takes prompts on which the two models chose the same letter and asks how often stitching recovers it. The different-letter test takes prompts on which they chose different letters, where we can tell whether the stitched output follows $A$ or $B$. In both tests a prompt's group is set by the \emph{other} three orderings alone (Appendix~\ref{app:stitch} notes one exception), so the scored outcome cannot define it.
+
+\begin{algorithm}[t]
+\caption{Stitching tests for one direction $A\!\rightarrow\!B$ at one pair of layers}
+\label{alg:stitch}
+\begin{algorithmic}[1]
+\Require states $H_A,H_B$ and letters $y_A,y_B$ on MMLU prompts, and states $V_A,V_B$ on Wikipedia text
+\State Fit the translator $M$ on $(V_A,V_B)$ \Comment{sees no MMLU prompt}
+\For{each of five folds of questions}
+  \State On the training folds, fit $B$'s probe $p_B$ on $(H_B,y_B)$ and compute the means $\mu_A,\mu_B$
+  \State For each held-out prompt $i$: $\hat y_i\gets\argmax p_B\big(\mu_B+M(H_{A,i}-\mu_A)\big)$
+\EndFor
+\State Keep prompts where both models are wrong, labeled \same{} or \diff{} from the other three orderings
+\State \textbf{Same-letter test} (prompts with $y_{A,i}=y_{B,i}$): $u_i\gets\mathbf{1}[\hat y_i=y_{A,i}]$
+\State \textbf{Different-letter test} (prompts with $y_{A,i}\neq y_{B,i}$): $u_i\gets\mathbf{1}[\hat y_i=y_{A,i}]-\mathbf{1}[\hat y_i=y_{B,i}]$
+\State $\Delta\gets$ difference in mean $u$ between \same{} and \diff{} within matched strata (Eq.~\ref{eq:strat})
+\State Interval: bootstrap over subjects, then questions. $p$-value: shuffle labels within each subject
+\end{algorithmic}
+\end{algorithm}
+
+\paragraph{Matched comparison.} The two groups differ in how confident the models are, and confident prompts are easier to read. For this reason we compare them within strata $s$, the 25 combinations of the two models' confidence quintiles, where confidence is the margin between a model's two most probable letters. The same-letter test also separates prompts by whether $B$'s own probe recovers the letter from $B$'s state. With $\bar u^{\mathcal S}_s$ and $\bar u^{\mathcal D}_s$ the mean outcomes of the two groups in stratum $s$ and $n^{\mathcal S}_s,n^{\mathcal D}_s$ their sizes, the estimate is
+\begin{equation}
+\Delta=\frac{\sum_s w_s\,(\bar u^{\mathcal S}_s-\bar u^{\mathcal D}_s)}{\sum_s w_s},\qquad w_s=\frac{n^{\mathcal S}_s\,n^{\mathcal D}_s}{n^{\mathcal S}_s+n^{\mathcal D}_s},
+\label{eq:strat}
+\end{equation}
+which is the Mantel--Haenszel weighting of stratum differences~\citep{mantel1959statistical,greenland1985estimation}. We run both tests in both directions at three depths, the centers of the early, middle, and late thirds of each model (layers 6, 17, and 28 of Gemma and 5, 14, and 23 of Qwen), and adjust the twelve $p$-values with Holm's method~\citep{holm1979simple}. A positive $\Delta$ would support the hypothesis in either test.
+
+\subsection{Predicting agreement}
+
+The first two methods compare groups, whereas our third works on single questions and asks whether the two models' states contain enough information to predict that they will agree. It uses all 57 subjects and the three-of-four rule, which makes its labels more reliable. For every question on which both models have an answer, the label is $y(q)=\mathbf{1}[a_G(q)=a_Q(q)]$, so both-correct and \same{} questions are the positives. The input is the concatenation $[x^{\ell_G}_G(q);\,x^{\ell_Q}_Q(q)]\in\mathbb{R}^{4096}$ of the averaged states at the early pair of layers or at the middle pair. The classifier standardizes the input, projects it onto 50 principal components, and fits a class-weighted logistic regression, all inside five-fold cross-validation over questions. Since 83\% of the eligible questions are agreements, we report balanced accuracy and the area under the ROC curve (AUC) instead of accuracy.
+
+A linear classifier on a concatenation computes $w_G^\top x_G+w_Q^\top x_Q$, which scores each model's state separately and adds the scores. Such a classifier cannot express that the two states match, and can only learn properties of a question that make agreement likely. We therefore compare it with four predictors that never see a hidden state: the agreement rate of the question's subject in the training folds, the number of orderings the third model answers correctly (its correctness, a proxy for an easy question), the number on which it picks its most frequent option (its consistency, a proxy for one dominant option), and the same count summed over the two models themselves (the pair's stability). Because a subject is easy to recognize from the prompt, we also report a within-subject AUC, which counts only pairs of an agreement and a disagreement question from the same subject and fold.
+
+\section{Results}
+
+We compare against three existing approaches: the output-only analysis of \citet{kim2025correlated} (Section~\ref{sec:behavior}), and the logit lens and raw stitched accuracy (Section~\ref{sec:stitchres}).
+
+\subsection{The two models share most of their errors}
+\label{sec:behavior}
+
+\begin{table}[t]
+\caption{Question groups for three pairs of models, without moral scenarios (13,147 questions). ``Same share'' is the share of both-wrong questions on which the two models choose the same option.}
+\label{tab:groups}
+\centering
+\small
+\setlength{\tabcolsep}{3.5pt}
+\begin{tabular}{@{}llrrrrrr@{}}
+\toprule
+Pair & Rule & Both correct & Same wrong & Diff.\ wrong & One correct & Unstable & Same share \\
+\midrule
+Gemma, Qwen2.5 & plurality & 6,217 & 1,639 & 686 & 1,919 & 2,686 & 70.5\% \\
+Gemma, Qwen2.5 & 3 of 4 & 5,812 & 1,229 & 313 & 1,200 & 4,593 & 79.7\% \\
+Gemma, Qwen3 & plurality & 6,253 & 1,585 & 653 & 1,997 & 2,659 & 70.8\% \\
+Qwen2.5, Qwen3 & plurality & 6,553 & 1,901 & 594 & 1,771 & 2,328 & 76.2\% \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+Over all 56,168 prompts, Gemma answers 58.3\% correctly and Qwen2.5 59.8\%, each about a point below its published five-shot score. Table~\ref{tab:groups} shows how the questions divide. When both models are wrong they choose the same option on 70.5\% of questions under the plurality rule and on 79.7\% under the three-of-four rule, against 33\% by chance. The effect reported by \citet{kim2025correlated} is therefore present in our pair, even though we count an answer only if it survives reordering of the options.
+
+Option order matters to these models. Gemma picks the same option in all four orderings on only 48\% of the questions in Table~\ref{tab:groups} and Qwen2.5 on 61\%, which is why the unstable group is large. Letter preferences do not explain the shared errors, since the two models prefer the same letter in 11 of the 57 subjects, no more than chance would give (Appendix~\ref{app:redux}). Benchmark errors do not explain them either. Questions flagged by MMLU-Redux are more common where both models are wrong (15.6\% of \same{} and 12.0\% of \diff{} questions) than where both are correct (3.1\%), but dropping them moves the share of shared errors on the covered questions only from 69.4\% to 68.5\%.
+
+\subsection{Shared errors are not more similar in representation}
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=0.8\linewidth]{figures/cka.pdf}
+\caption{Linear CKA between all layers of Gemma (rows) and Qwen2.5 (columns), on 666 questions per group. Panels (a) and (b) are nearly identical, and along the dashed line of equal relative depth their mean difference is $-0.004$ ($p=0.74$). Panel (c) shows the difference on a finer scale.}
+\label{fig:cka}
+\end{figure}
+
+Figure~\ref{fig:cka} shows the CKA grids for the two groups. Both have the coarse diagonal structure that \citet{wolfram2025layers} report for other models, with early layers resembling early layers and late layers resembling late ones. Averaged over pairs at the same relative depth, CKA is 0.554 for \same{} questions and 0.558 for \diff{} ones, a difference of $-0.004$ that is well inside the spread of 1,000 label shuffles ($p=0.74$). It is just as small under the three-of-four rule ($p=0.68$), with Qwen3 ($p=0.55$), and without the adjustment ($p$ from 0.59 to 0.80, Appendix~\ref{app:cka}).
+
+The average hides some structure along the diagonal, where the difference is slightly positive in the first half of the network and negative, by 0.04 to 0.09, at Gemma layers 17 to 24, although no single pair there is significant after correcting for the 952 pairs tested. Away from the diagonal, panel (c) contains blocks in which \same{} questions have \emph{lower} CKA by as much as 0.11, and 111 layer pairs remain significant after the correction. This pattern runs against the hypothesis, and because it disappears without the adjustment and with Qwen3 we do not read much into it. After the correction, no pair of layers in any run has shared errors significantly more similar.
+
+\subsection{One model's choice transfers to the other, but not better for shared errors}
+\label{sec:stitchres}
+
+A probe recovers the letter a model chose with 98\% accuracy at the late layers of both, where a probe trained on shuffled labels stays at 25\% (Figure~\ref{fig:stitch}(a)). Gemma's probe passes 90\% at layer 18 of 34 and Qwen's at layer 22 of 28, whereas the logit lens, which applies a model's output layer to an intermediate state, passes 50\% only at layers 24 and 23. A probe is nearly as accurate on prompts the model gets wrong (96\% and 97\%), so it reads the choice, not the correct answer.
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=0.84\linewidth]{figures/stitching.pdf}
+\caption{(a) Accuracy of a linear probe (solid) and of the logit lens (dashed) at predicting a model's chosen letter. (b) Accuracy of the \emph{other} model's probe on the translated state, scored against the source model's letter, with the shuffled floor. (c) The twelve tests of Algorithm~\ref{alg:stitch} with 95\% intervals, colored as in (b). Filled markers have a Holm-adjusted $p$ below 0.05.}
+\label{fig:stitch}
+\end{figure}
+
+Stitched accuracy stays within three points of the shuffled floor at the early and middle depths. At the late depth it rises to 72.9\% from Gemma to Qwen and 79.9\% from Qwen to Gemma, against floors of 22.3\% and 17.0\% (Figure~\ref{fig:stitch}(b)). This is not the confound of Section~\ref{sec:stitch}, because on prompts where the two models chose different letters the stitched output follows the source model's letter 60\% and 69\% of the time and the target model's own letter only 19\% and 14\%. A linear map fitted on Wikipedia text is thus enough for one model's probe to read the other model's choice.
+
+A naive comparison of the two groups would mislead here. Late stitched accuracy is about ten points higher on \same{} prompts than on \diff{} ones (70.8\% against 60.6\% from Gemma to Qwen, and 76.6\% against 66.0\% in reverse), but the two models pick the same letter on 74\% of the former and 21\% of the latter. Of the twelve matched tests in Figure~\ref{fig:stitch}(c), only the four at the late depth are informative, since little transfers before it. Three of them are close to zero, with intervals of about $\pm0.05$ in the same-letter test and $\pm0.09$ in the different-letter test. The fourth, the different-letter test from Qwen to Gemma, is negative ($\Delta=-0.125$, interval $[-0.196,-0.035]$, adjusted $p=0.006$). On \same{} questions the stitched output follows the source model \emph{less} often (62\% against 67\%) and the target model more often (20\% against 13\%). We suspect, but have not tested, that this reflects which prompts enter the test. On a \same{} question the two models agree on the option, so a prompt where their letters differ is one where a model departed from its usual answer, and its state may still lean toward the shared option. The other filled marker belongs to an early-depth test whose interval includes zero. None of the twelve tests favors the hypothesis, but the reruns in Appendix~\ref{app:stitch} are mixed. The negative result loses significance in three of six variants, and with a translator fitted on MMLU itself the late same-letter test turns positive by 0.03 to 0.05.
+
+\subsection{Agreement is predictable, but the models' answers predict it as well}
+\label{sec:agreement}
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=0.88\linewidth]{figures/agreement.pdf}
+\caption{What predicts whether the two models agree. AUC with 95\% bootstrap intervals for the agreement classifier at two depths and for four predictors that never see a hidden state, (a) on all 8,721 eligible questions, (b) on pairs of questions from the same subject, and (c) on same-subject pairs of questions that both models get wrong, where agreement means a shared error.}
+\label{fig:agreement}
+\end{figure}
+
+On all of MMLU, moral scenarios included, 8,721 questions have a three-of-four answer from both models, and 7,208 of them are agreements. The early-layer classifier reaches a balanced accuracy of 58.8\% and an AUC of 0.619, and the middle-layer classifier reaches 64.6\% and 0.696. The middle layers score higher in 50 of the 56 subjects that contain both classes (Appendix~\ref{app:agreement}), and a paired bootstrap puts the gain in AUC at $+0.077$ (95\% interval $[0.063,0.090]$).
+
+The controls in Figure~\ref{fig:agreement} show that the early-layer classifier mostly recognizes the subject. A predictor that knows only the subject has an AUC of 0.616, the same as the early-layer classifier (difference $+0.003$, interval $[-0.008,+0.014]$), and within a subject the early classifier is barely above chance at 0.543. The middle-layer classifier keeps an AUC of 0.652 within a subject, but this is no more than a difficulty estimate achieves. Most agreements are questions both models answer correctly (5,882 of 7,208), and most disagreements are questions only one answers correctly (1,200 of 1,513), so predicting agreement is close to predicting that a question is easy. The third model's correctness has a within-subject AUC of 0.664, and the pair's stability reaches 0.707.
+
+Panel (c) keeps only questions both models get wrong, the comparison this report is about. Difficulty no longer helps, as the third model's correctness falls to 0.47. The middle-layer classifier stays above chance with an AUC of 0.618 (interval $[0.558,0.676]$), the only signal about shared errors in our study that does not run against the hypothesis. Two predictors that use only answers do at least as well, the third model's consistency (0.653) and the pair's own stability (0.650). A logistic regression on these behavioral quantities reaches 0.700, and adding the classifier's score raises this by 0.013, with an interval of $[-0.010,+0.035]$ that includes zero. The classifier is not merely reading the same quantities, since it stays above chance among questions with equal third-model consistency (0.587, interval $[0.518,0.654]$), but what it adds is too small for us to detect.
+
+\subsection{What explains the shared errors?}
+
+Letter preferences and benchmark errors can be set aside (Section~\ref{sec:behavior}). Shared processing on exactly these questions, the hypothesis, finds little support. The states are no more similar and translate no better where the errors coincide, and most of the differences we did observe (the CKA blocks, a second CKA implementation in Appendix~\ref{app:cka}, and one stitching test) point the other way, which we cannot explain. The remaining explanation is that some questions have one option that attracts any model. It predicts that a model outside the pair is drawn to the same option, and Qwen3 does choose the pair's shared wrong option on 63\% of \same{} questions, which is 86\% of its own errors on them. The check has a limit, since a third language model could be drawn to an option for the same reasons as the first two. The pair also matters somewhat, as the two Qwen models share 76.2\% of their errors against 70.5\% and 70.8\% for Gemma with either of them (Table~\ref{tab:groups}). Our reading is that most of the effect is common to all three models and a smaller part follows the model family, and that neither part appears as greater similarity of hidden states on shared errors.
+
+\section{Limitations and extensions}
+
+\paragraph{What a null result means here.} A missing difference between the groups does not say how alike the two models are overall. CKA is about equal in all four groups, and at late layers one model's choice transfers to the other on every kind of question. The models may well process all questions alike. Our tests only ask whether shared errors stand out, and we validated the CKA test on synthetic data only, with no positive control on real states.
+
+\paragraph{Linear tools and a single position.} CKA, linear probes, and ridge translators all detect linear structure, and we read one vector per prompt at the last token. A shared computation that is nonlinear, or that happens at the option tokens earlier in the prompt, would escape all three. Because stitching transfers a choice only at the late depth, its tests have power only near the output. Activation patching~\citep{zhang2024patching}, which our proposal had planned, intervenes on the computation and is the natural next step, although the components of two networks cannot be matched one to one.
+
+\paragraph{Power, selection, and scope.} The \diff{} group is the bottleneck, with 686 questions under the plurality rule and 313 under the three-of-four rule. We can rule out a large effect but not a small one. Our groups leave out the 2,686 questions on which a model has no stable answer, and errors on those may behave differently. We studied one pair of small models on one benchmark, our third model is itself a Qwen model, and MMLU-Redux covers only 40\% of our questions.
+
+\paragraph{A sharper test.} Our classifier is additive in the two models and was trained mostly on easy questions. The next experiment would predict \emph{which} wrong option $B$ chooses from $A$'s hidden state, and compare this with $A$'s output probabilities and with an unrelated model's text embedding of the question. If $A$'s state beats both, our methods missed shared processing, and otherwise our reading stands.
+
+\section{Conclusion}
+
+We asked whether two language models that make the same mistake do so for the same internal reasons. Gemma~3 4B and Qwen2.5 1.5B choose the same wrong option on 70\% of the MMLU questions both miss, but we found no clear counterpart inside them. Hidden states are no more similar on shared errors, one model's choice transfers to the other no better on them, and what little the states reveal about shared errors is matched by the models' answers. The evidence favors the questions over a shared mechanism as their source, without settling it. Whatever the source, each model repeats the other's wrong answer on 40 to 50\% of the other's errors, and is to that extent a poor judge of it.
+
+\bibliographystyle{unsrtnat}
+\bibliography{references}
+
+\newpage
+\appendix
+\raggedbottom
+
+\section{Author contributions}
+\label{app:contrib}
+
+Robin Lee chose the models, built the pipeline that scores MMLU under rotated options and extracts hidden states, produced the table of answers and question groups, carried out the CKA analysis, and added the outside-predictor controls for the agreement classifier. Uddhav Narayan Gilda designed and implemented the probing and stitching experiments, including the translators, the matched tests, the letter-preference analysis, and the comparison with MMLU-Redux, and found the numerical issue described in Appendix~\ref{app:setup}. Lucy Liu designed and ran the agreement classifiers on high-school biology and on all of MMLU. All three authors discussed the results and wrote the report.
+
+\section{Setup details}
+\label{app:setup}
+
+\paragraph{Prompt.} Each prompt begins with the line ``The following are multiple choice questions (with answers) about [subject].'' and continues with the five development examples of the subject, each followed by its answer letter, and then the test question with its four options and the word ``Answer:''. Prompts are plain text with no chat template. A model's choice is the largest of the four next-token probabilities of `` A'', `` B'', `` C'', and `` D''.
+
+\paragraph{Model sizes.} We matched the two models on accuracy and not on size. Smaller Gemma models could not be used because they score near chance on MMLU (26\% for Gemma~3 1B, as reported by \citet{yang2025qwen3}).
+
+\paragraph{Layers.} Gemma~3 4B includes an image encoder that is not used for text prompts. For both models the scoring run stores the embedding output and the output of every transformer block at the last prompt token, and the last stored state is taken after the model's final normalization. The embedding output is excluded from CKA because the last token is always the same colon.
+
+\paragraph{A numerical issue with tied scores.} Our first scoring run read the four letter scores in 16-bit floating point. At that precision the two highest scores were exactly equal on 7.3\% of Gemma's prompts and 5.7\% of Qwen2.5's, and the code then took the earlier letter, which favored the letters that come first. We found this while comparing the answers used by two of our pipelines. All results in this report use letter scores recomputed in 64-bit precision from the saved final hidden state and the output embedding. The forward pass itself still ran in 16-bit precision, and only this last step was redone. The recomputation removed every tie, changed the choice on 2,109 of Gemma's prompts and 1,726 of Qwen2.5's, and changed no choice that had not been tied.
+
+\paragraph{Compute.} Scoring three models on all prompts took about three hours on one NVIDIA A40 and produced 41~GB of hidden states. The CKA runs took 10 to 25 minutes each, and the agreement checks run on a laptop in under a minute.
+
+\paragraph{Code.} The code for all experiments is submitted with this report. The folder \texttt{scripts} holds the programs that score the models, build the table of answers, and run the three analyses. The folder \texttt{report} holds the programs that draw the figures and compute the checks of Section~\ref{sec:agreement}.
+
+\section{Additional CKA results}
+\label{app:cka}
+
+\paragraph{Estimator.} With $\tilde K$ and $\tilde L$ the Gram matrices $K$ and $L$ with their diagonals set to zero, the unbiased estimator of \citet{song2012hsic} used in Eq.~\ref{eq:cka} is
+\begin{equation}
+\HSIC(K,L)=\frac{1}{n(n-3)}\left[\operatorname{tr}(\tilde K\tilde L)+\frac{\mathbf{1}^\top\tilde K\mathbf{1}\ \mathbf{1}^\top\tilde L\mathbf{1}}{(n-1)(n-2)}-\frac{2}{n-2}\,\mathbf{1}^\top\tilde K\tilde L\mathbf{1}\right].
+\label{eq:hsic}
+\end{equation}
+In each subject, every group contributes as many questions as the smallest group has there, so the groups match in size and in subject mix.
+
+\paragraph{All comparisons.} Table~\ref{tab:cka} lists every CKA comparison. Plain states skip both steps of the adjustment, the removal of subject means and the scaling of each dimension. The last column tests the single layer pair with the largest standardized difference against the largest in each shuffle, which corrects for the 952 pairs. In the first row, the same-depth CKA of the other two groups is 0.573 for both-correct questions and 0.548 for questions one model answers correctly, so all four groups lie within 0.03 of each other.
+
+\begin{table}[h]
+\caption{CKA for \same{} and \diff{} questions. ``Same depth'' averages the layer pairs at the same relative depth and ``whole grid'' averages all pairs. $n$ is the number of questions per group in each draw.}
+\label{tab:cka}
+\centering
+\small
+\begin{tabular}{lllrrrrrr}
+\toprule
+& & & & \multicolumn{3}{c}{Same depth} & Whole grid & Largest pair \\
+\cmidrule(lr){5-7}
+Paired with & Rule & States & $n$ & Same & Diff. & $p$ & $p$ & $p$ \\
+\midrule
+Qwen2.5 1.5B & plurality & adjusted & 666 & 0.554 & 0.558 & 0.74 & 0.12 & 0.001 \\
+Qwen2.5 1.5B & plurality & plain & 666 & 0.430 & 0.428 & 0.80 & 0.70 & 0.28 \\
+Qwen2.5 1.5B & 3 of 4 & adjusted & 306 & 0.546 & 0.539 & 0.68 & 0.67 & 0.001 \\
+Qwen2.5 1.5B & 3 of 4 & plain & 306 & 0.424 & 0.419 & 0.64 & 0.76 & 0.32 \\
+Qwen3 1.7B & plurality & adjusted & 635 & 0.566 & 0.558 & 0.55 & 0.67 & 0.32 \\
+Qwen3 1.7B & plurality & plain & 635 & 0.407 & 0.403 & 0.59 & 0.58 & 0.10 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\paragraph{Where the two groups differ.} In the first row of Table~\ref{tab:cka}, the difference at the same relative depth lies between $+0.002$ and $+0.046$ at Gemma layers 1 to 16, between $-0.044$ and $-0.094$ at layers 17 to 24, and within 0.03 of zero at layers 25 to 34. The uncorrected $p$-values at layers 17 to 24 are between 0.002 and 0.047, but none of the 34 pairs survives the correction for the 952 pairs. Over the whole grid 111 pairs survive it, and in every one of them \same{} questions have the lower CKA. They form three orange blocks in Figure~\ref{fig:cka}(c). In the first, 36 pairs join Gemma layers 8 to 17 with the last six layers of Qwen2.5. In the second, 59 pairs join Gemma layers 21 to 34 with Qwen2.5 layers 14 to 18, and in the third, 16 pairs join the last four layers of Gemma with Qwen2.5 layers 6 to 13. Under the three-of-four rule 98 pairs survive, again all with lower CKA for \same{} questions, and with plain states or with Qwen3 none does. Before the correction some pairs do have higher CKA for \same{} questions with $p$ below 0.05, 6 in the main run and 157 under the three-of-four rule, but the smallest corrected $p$-value among such pairs in any run is 0.10.
+
+\paragraph{A second implementation.} Our stitching code computes CKA independently at the three depths of Section~\ref{sec:stitch}, with different preprocessing. It works on single prompts instead of averaged questions, scales each dimension without removing subject means, regresses both models' letters and letter probabilities out of the states, samples the two groups without matching their subjects, and uses 200 shuffles. Its differences at the early and middle depths are $+0.001$ ($p=0.89$) and $+0.020$ ($p=0.34$). At the late depth it finds a lower value for \same{} questions, 0.540 against 0.651, with $p=0.005$, the smallest value that 200 shuffles can return. At the same three pairs of layers the main analysis gives $+0.035$ ($p=0.07$), $-0.073$ ($p=0.02$), and $+0.008$ ($p=0.70$) before any correction. The two implementations agree that shared errors are not more similar, but they place the negative difference at different depths, and we have not determined which preprocessing step is responsible. The same code also shows what a naive comparison would give. On the unprocessed states of single prompts, late-depth CKA is 0.481 for \same{} against 0.245 for \diff{} prompts, a large difference in the direction of the hypothesis that reverses once the letters are removed.
+
+\section{Additional probing and stitching results}
+\label{app:stitch}
+
+\paragraph{Settings.} Probes are fitted with L-BFGS on prompts from all 57 subjects, and their penalty is chosen from $\{10^{-4},10^{-3},10^{-2},10^{-1}\}$ on a held-out fifth of the training questions. The translators are fitted on passages of 1,200 to 2,800 characters from WikiText-103, with at most three passages per article (the program draws 4,000 passages by default). Their penalty is chosen from nine values between $10$ and $10^{6}$ by three-fold cross-validation over articles.
+
+\paragraph{How well the translators fit.} On held-out Wikipedia text the translators explain between 50\% and 71\% of the variance of the target states at the three depths. On MMLU prompts they explain none of it, even after re-centering ($R^2$ between $-1.00$ and $-0.06$), so a translated state is not close to the target model's state as a whole. What transfers at the late depth must be narrower, and the letter the source model chose is part of it. Re-centering matters for this transfer. Without it, late stitched accuracy falls from 72.9\% and 79.9\% to 57.0\% and 64.1\%, and a translator fitted on MMLU questions that both models answer correctly reaches 86.9\% and 85.2\%.
+
+\begin{table}[h]
+\caption{The twelve stitching tests. $\Delta$ is the matched difference between \same{} and \diff{} questions with a 95\% bootstrap interval. The same-letter test uses 4,193 and 874 prompts from 1,350 and 632 questions. The different-letter test uses 1,250 and 1,318 prompts from 944 and 556 questions.}
+\label{tab:tests}
+\centering
+\small
+\begin{tabular}{lllrrr}
+\toprule
+Test & Depth & Direction & $\Delta$ [95\% interval] & $p$ & Holm $p$ \\
+\midrule
+Same letter & early & Gemma to Qwen & $-0.028$ [$-0.070$, $+0.020$] & 0.002 & 0.022 \\
+Same letter & early & Qwen to Gemma & $+0.008$ [$-0.038$, $+0.046$] & 0.42 & 1.00 \\
+Same letter & middle & Gemma to Qwen & $-0.016$ [$-0.061$, $+0.035$] & 0.068 & 0.61 \\
+Same letter & middle & Qwen to Gemma & $+0.006$ [$-0.035$, $+0.052$] & 0.55 & 1.00 \\
+Same letter & late & Gemma to Qwen & $+0.016$ [$-0.025$, $+0.068$] & 0.17 & 1.00 \\
+Same letter & late & Qwen to Gemma & $+0.011$ [$-0.033$, $+0.055$] & 0.29 & 1.00 \\
+Different letters & early & Gemma to Qwen & $-0.024$ [$-0.118$, $+0.053$] & 0.31 & 1.00 \\
+Different letters & early & Qwen to Gemma & $-0.034$ [$-0.106$, $+0.056$] & 0.21 & 1.00 \\
+Different letters & middle & Gemma to Qwen & $+0.042$ [$-0.039$, $+0.112$] & 0.099 & 0.79 \\
+Different letters & middle & Qwen to Gemma & $+0.048$ [$-0.070$, $+0.141$] & 0.054 & 0.54 \\
+Different letters & late & Gemma to Qwen & $-0.005$ [$-0.110$, $+0.077$] & 0.86 & 1.00 \\
+Different letters & late & Qwen to Gemma & $-0.125$ [$-0.196$, $-0.035$] & 0.0005 & 0.006 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\paragraph{Details of the tests.} Table~\ref{tab:tests} lists the twelve tests. The same-letter test splits each of the 25 confidence strata by whether the target's own probe is correct. Intervals come from 2,000 bootstrap draws that resample subjects and then questions, and $p$-values come from 2,000 shuffles of the group labels within subjects, so 0.0005 is the smallest $p$-value a test can return. The bootstrap also varies the subjects, which the shuffles hold fixed, and the two need not agree. This may be why the first row of the table has an interval that includes zero together with an adjusted $p$-value of 0.022. One detail of the implementation departs from the description in Section~\ref{sec:stitch}. A label is computed for every prompt from its other three orderings, but each test then gives all of a question's prompts the label of the first one. For 60 of the 5,067 prompts in the same-letter test and 55 of the 2,568 in the different-letter test, this is not the label that their own other three orderings give. We have not rerun the tests without these prompts.
+
+\paragraph{Raw results by group.} Without matching, late stitched accuracy from Gemma to Qwen is 85.7\% on the prompts of both-correct questions, 70.8\% on \same{}, 67.2\% on one-correct, and 60.6\% on \diff{} questions, and from Qwen to Gemma it is 91.7\%, 76.6\%, 73.2\%, and 66.0\%. The two models pick the same letter on 90\%, 74\%, 22\%, and 21\% of the prompts in these groups, so most of the order reflects the confound of Section~\ref{sec:stitch} and not the hidden states. On late prompts where the letters differ, the stitched output from Qwen to Gemma follows the source model on 62.3\% of \same{} and 66.7\% of \diff{} prompts and the target model on 19.5\% and 12.8\%. From Gemma to Qwen the same four numbers are 57.7\%, 60.8\%, 19.9\%, and 17.4\%.
+
+\paragraph{Reruns.} We reran all twelve tests under six variants: group labels from all four orderings, moral scenarios included, and four alternative translators (fitted at mid-text positions, applied after standardizing MMLU states, applied without re-centering, and fitted on MMLU questions that both models answer correctly). A seventh rerun keeps only the questions that MMLU-Redux verified as sound. Each rerun uses 1,000 shuffles and its own Holm correction. The two tests that are significant in the main analysis behave as follows. For the same-letter test at the early depth from Gemma to Qwen, the unadjusted $p$-value stays below 0.05 in five of the six variants but the estimate changes sign in one of them, and it is 0.36 with labels from all four orderings. For the different-letter test at the late depth from Qwen to Gemma, the estimate is negative in all six variants and the unadjusted $p$-value is below 0.01 in three of them and above 0.2 in the other three. On the Redux-verified questions the two $p$-values are 0.16 and 0.10.
+
+Table~\ref{tab:reruns} lists every test in the reruns with an adjusted $p$-value below 0.05. Seven of the twelve are positive, the direction the hypothesis predicts. Most of the positive ones are small differences in the same-letter test, five of the seven have intervals that include zero, and none appears in the main analysis. The negative ones are larger and sit mostly in the late different-letter test. We therefore do not count the reruns as support for the hypothesis, but they are the reason we describe our evidence as mixed and not as uniformly negative.
+
+\begin{table}[h]
+\caption{Tests in the reruns with a Holm-adjusted $p$-value below 0.05 (adjusted within each rerun). The value shown as 0.050 is 0.04995 before rounding.}
+\label{tab:reruns}
+\centering
+\small
+\setlength{\tabcolsep}{3.5pt}
+\begin{tabular}{@{}llllrr@{}}
+\toprule
+Rerun & Test & Depth & Direction & $\Delta$ [95\% interval] & Holm $p$ \\
+\midrule
+All four orderings & Different letters & late & Qwen to Gemma & $-0.155$ [$-0.233$, $-0.056$] & 0.012 \\
+With moral scenarios & Different letters & middle & Qwen to Gemma & $+0.170$ [$-0.031$, $+0.266$] & 0.012 \\
+Mid-text translator & Same letter & late & Gemma to Qwen & $+0.032$ [$-0.012$, $+0.079$] & 0.012 \\
+Standardized states & Different letters & late & Qwen to Gemma & $-0.100$ [$-0.172$, $-0.001$] & 0.024 \\
+No re-centering & Same letter & early & Gemma to Qwen & $+0.029$ [$-0.005$, $+0.065$] & 0.044 \\
+No re-centering & Same letter & middle & Gemma to Qwen & $+0.021$ [$-0.020$, $+0.074$] & 0.050 \\
+No re-centering & Same letter & late & Gemma to Qwen & $-0.037$ [$-0.093$, $+0.012$] & 0.024 \\
+Fitted on MMLU & Same letter & late & Gemma to Qwen & $+0.050$ [$+0.011$, $+0.084$] & 0.012 \\
+Fitted on MMLU & Same letter & late & Qwen to Gemma & $+0.033$ [$-0.000$, $+0.069$] & 0.012 \\
+Fitted on MMLU & Different letters & late & Gemma to Qwen & $-0.125$ [$-0.200$, $-0.037$] & 0.012 \\
+Fitted on MMLU & Different letters & late & Qwen to Gemma & $-0.121$ [$-0.199$, $-0.028$] & 0.012 \\
+Redux-verified questions & Same letter & late & Qwen to Gemma & $+0.070$ [$+0.002$, $+0.138$] & 0.024 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\paragraph{Probe accuracy at the three depths.} Table~\ref{tab:probes} gives the numbers behind Figure~\ref{fig:stitch}(a) and (b). At the middle depth stitched accuracy is within three points of the floor, but on prompts where the two letters differ the stitched output already follows the source model's letter more often than the target's (28.3\% against 20.4\% from Gemma to Qwen, and 32.0\% against 20.7\% from Qwen to Gemma). A faint transfer may therefore begin before the late depth.
+
+\begin{table}[h]
+\caption{Probe and stitched accuracy (\%) at the three depths. Stitched accuracy is listed under the source model.}
+\label{tab:probes}
+\centering
+\small
+\begin{tabular}{llrrrrr}
+\toprule
+Model & Depth (layer) & Probe & Logit lens & Shuffled labels & Stitched & Floor \\
+\midrule
+Gemma 3 4B & early (6) & 35.5 & 25.3 & 25.2 & 25.5 & 25.1 \\
+Gemma 3 4B & middle (17) & 69.3 & 25.3 & 24.9 & 25.6 & 24.9 \\
+Gemma 3 4B & late (28) & 97.8 & 77.8 & 25.2 & 72.9 & 22.3 \\
+Qwen2.5 1.5B & early (5) & 34.3 & 25.4 & 26.2 & 23.8 & 23.0 \\
+Qwen2.5 1.5B & middle (14) & 42.1 & 24.5 & 25.7 & 26.7 & 24.0 \\
+Qwen2.5 1.5B & late (23) & 98.2 & 75.4 & 25.5 & 79.9 & 17.0 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\section{Letter preferences and benchmark errors}
+\label{app:redux}
+
+\paragraph{Letter preferences.} Since every option appears once under each letter, the correct letter is exactly balanced. A letter receives at least 35\% of a model's choices in 9 of 57 subjects for Gemma and in 5 for Qwen2.5. The preference is strong in moral scenarios, where Gemma chooses ``A'' on 52\% of prompts and Qwen2.5 chooses ``C'' on 65\%. The two models prefer the same letter in 11 of the 57 subjects, where about 14 would be expected if their preferences were unrelated. They also seem to acquire their preferences differently. Qwen2.5's preferred letter in a subject follows the answer letters of the five examples in the prompt (Spearman $\rho=0.45$), whereas Gemma's does not ($\rho=-0.06$).
+
+\paragraph{MMLU-Redux.} We matched 5,660 of our questions to the re-annotation of \citet{gema2025mmlu} by question text and options, and 366 of them are flagged with an error of some type. Table~\ref{tab:redux} gives the share by group. Flagged questions are four to five times as common where both models are wrong as where both are correct, but the difference between \same{} and \diff{} questions is not significant (Fisher's exact test, $p=0.16$). On the covered questions the two models share 69.4\% of their errors, and on those without a flag they share 68.5\%, so flawed questions account for little of the effect.
+
+\begin{table}[h]
+\caption{Share of questions flagged by MMLU-Redux in each group (plurality rule, without moral scenarios).}
+\label{tab:redux}
+\centering
+\small
+\begin{tabular}{lrrr}
+\toprule
+Group & Covered & Flagged & Share \\
+\midrule
+Both correct & 2,655 & 83 & 3.1\% \\
+One correct & 793 & 48 & 6.1\% \\
+Different wrong & 292 & 35 & 12.0\% \\
+Same wrong & 662 & 103 & 15.6\% \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\paragraph{Other pairs and the third model.} Under the three-of-four rule the share of shared errors is 79.7\% for Gemma with Qwen2.5, 80.9\% for Gemma with Qwen3, and 83.2\% for the two Qwen models, the same order as under the plurality rule in Table~\ref{tab:groups}. The plurality shares have 95\% bootstrap intervals of $[68.6,72.3]$, $[69.0,72.7]$, and $[74.5,77.8]$ percent. On the 1,639 \same{} questions of the main pair, Qwen3 chooses the shared wrong option on 1,040, the correct option on 226, and another wrong option on 173, and it has no answer on 200. On the 686 \diff{} questions it chooses Qwen2.5's option on 241, Gemma's on 162, the correct option on 135, and another wrong option on 46, and it has no answer on 102. When the two models of the main pair disagree, Qwen3 thus sides with the other Qwen model about one and a half times as often as with Gemma, which is the family effect seen from another angle.
+
+\paragraph{One model's errors seen by the other.} The 70\% share counts only questions that both models miss. Seen from one side, Gemma has a wrong answer on 3,796 questions outside moral scenarios. On these Qwen2.5 gives the same wrong option on 1,639 (43\%), the correct option on 967, and another wrong option on 686, and it has no answer on 504. In the other direction Gemma gives the same wrong option on 1,639 of Qwen2.5's 4,015 errors (41\%). Among the errors on which the other model has an answer the two shares are both 50\%.
+
+\section{Additional agreement results}
+\label{app:agreement}
+
+\paragraph{Settings.} The classifier is a logistic regression with balanced class weights and $C=1$ on 50 principal components of the standardized input. Standardization and the projection are fitted on the training folds only, and the folds are stratified by the label but not by subject. Intervals come from 1,000 bootstrap samples of the out-of-fold predictions for the classifier's own metrics and 2,000 for the comparisons in Figure~\ref{fig:agreement}, in both cases resampling questions within each class. All 57 subjects are used. Moral scenarios has no disagreement among its 167 eligible questions, so it contributes no pairs to the within-subject measures. We ran the classifier at the early and middle depths only, and a run at the late depth remains to be done.
+
+\paragraph{Pilot and full run.} We first ran the classifier on a single subject, high-school biology, where 242 of the 310 questions are eligible and only 32 of them are disagreements. Neither depth could be told apart from chance there, which led us to run all of MMLU. Table~\ref{tab:agreement} gives the metrics of both runs, and Table~\ref{tab:checks} gives the values plotted in Figure~\ref{fig:agreement}.
+
+\begin{table}[h]
+\caption{Agreement classifiers on all of MMLU (8,721 questions) and on high-school biology (242 questions), in percent. Precision, recall, and $F_1$ refer to the agreement class.}
+\label{tab:agreement}
+\centering
+\small
+\begin{tabular}{lrrrrrr}
+\toprule
+& \multicolumn{3}{c}{All of MMLU} & \multicolumn{3}{c}{High-school biology} \\
+\cmidrule(lr){2-4}\cmidrule(lr){5-7}
+Metric & Early & Middle & Always agree & Early & Middle & Always agree \\
+\midrule
+Accuracy & 61.4 & 62.3 & 82.7 & 72.3 & 69.4 & 86.8 \\
+Balanced accuracy & 58.8 & 64.6 & 50.0 & 50.9 & 50.6 & 50.0 \\
+Precision & 86.9 & 90.1 & 82.7 & 87.0 & 87.0 & 86.8 \\
+Recall & 62.8 & 61.0 & 100.0 & 80.0 & 76.2 & 100.0 \\
+$F_1$ & 72.9 & 72.8 & 90.5 & 83.4 & 81.2 & 92.9 \\
+AUC ($\times 100$) & 61.9 & 69.6 & 50.0 & 46.3 & 57.9 & 50.0 \\
+Recall on disagreements & 54.9 & 68.2 & 0.0 & 21.9 & 25.0 & 0.0 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{table}[h]
+\caption{AUC of the agreement classifiers and of the predictors that see no hidden state, with 95\% intervals.}
+\label{tab:checks}
+\centering
+\small
+\begin{tabular}{lrrr}
+\toprule
+Predictor & All questions & Within subject & Both wrong, within subject \\
+\midrule
+Classifier, early layers & 0.619 [0.604, 0.634] & 0.543 [0.519, 0.565] & 0.551 [0.491, 0.610] \\
+Classifier, middle layers & 0.696 [0.683, 0.709] & 0.652 [0.630, 0.672] & 0.618 [0.558, 0.676] \\
+Subject only & 0.616 [0.600, 0.631] & 0.500 & 0.500 \\
+Third model, correctness & 0.701 [0.687, 0.713] & 0.664 [0.642, 0.684] & 0.472 [0.421, 0.523] \\
+Third model, consistency & 0.670 [0.656, 0.683] & 0.643 [0.624, 0.663] & 0.653 [0.595, 0.703] \\
+The pair's own stability & 0.741 [0.728, 0.754] & 0.707 [0.688, 0.726] & 0.650 [0.593, 0.702] \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\paragraph{Shared errors.} Of the eligible questions that both models get wrong, 1,326 are \same{} and 313 are \diff{}. The pair's own stability adds the number of orderings on which Gemma chooses its answer to the same number for Qwen2.5, and under the three-of-four rule each number is 3 or 4. The share of shared errors rises with it, from 72\% (317 of 438 questions) when both models hold their answer in three orderings to 92\% (467 of 509) when both hold it in all four. The middle-layer classifier stays above chance among questions that have the same subject and the same third-model consistency (AUC 0.587, interval $[0.518,0.654]$), and among questions with the same subject and the same stability of each model (0.609, $[0.540,0.678]$). A logistic regression on the two models' stability and the third model's consistency, fitted on the both-wrong questions of the other folds, has a within-subject AUC of 0.700 ($[0.646,0.751]$). Adding the classifier's log-odds as a fourth input gives 0.713 ($[0.659,0.761]$). The gain of 0.013 has an interval of $[-0.010,+0.035]$ and is zero or negative in 13\% of the bootstrap draws.
+
+\end{document}

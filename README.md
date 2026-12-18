@@ -25,7 +25,7 @@ Authors: Uddhav Narayan Gilda, Lucy Liu, Robin Lee.
 - **Predicting agreement** from hidden states is modestly better in the middle layers than the early ones
   (balanced accuracy 64.6% vs 58.8%), but accuracy stays below the always-"agree" baseline (82.7%).
 
-Full numbers: [`results_summary/stitch/REPORT.md`](results_summary/stitch/REPORT.md),
+The write-up is [`report/report.pdf`](report/report.pdf). Full numbers: [`results_summary/stitch/REPORT.md`](results_summary/stitch/REPORT.md),
 [`results_summary/LETTER_BIAS.md`](results_summary/LETTER_BIAS.md) and
 [`docs/agreement_probe_results.md`](docs/agreement_probe_results.md).
 
@@ -41,6 +41,7 @@ Full numbers: [`results_summary/stitch/REPORT.md`](results_summary/stitch/REPORT
 | `scripts/agreement_probe*.py` | Classifier that predicts whether the two models choose the same answer |
 | `results/mmlu/answers.csv`, `results/cka/` | The answer table and CKA outputs |
 | `results_summary/` | Small result files, figures and written reports |
+| `report/` | The final report (`report.tex`, `report.pdf`), the two scripts that draw its figures and collect its numbers, and their outputs |
 | `docs/` | Experiment plan and agreement-probe results |
 | `tests/` | Checks on synthetic data |
 
@@ -118,6 +119,15 @@ python scripts/agreement_probe.py                       # high-school biology, e
 python scripts/agreement_probe_middle.py \
     --early-run-dir results/agreement_probe/high_school_biology/<early-run-folder>
 python scripts/agreement_probe_full_mmlu.py             # all subjects, early vs middle
+```
+
+**6. The report's figures and numbers.** These two scripts read only files kept in this repository, so they need
+no GPU. The first takes about a minute. The last line builds the PDF and needs [tectonic](https://tectonic-typesetting.github.io).
+
+```bash
+python report/agreement_checks.py     # the agreement classifier next to predictors that see no hidden state
+python report/make_figures.py         # the three figures and report/numbers.json
+cd report && tectonic -X compile report.tex
 ```
 
 ## Method notes and limits

@@ -1,0 +1,291 @@
+{
+  "questions": 8721,
+  "agreement": 7208,
+  "disagreement": 1513,
+  "groups": {
+    "both_correct": 5882,
+    "different_wrong": 313,
+    "one_correct": 1200,
+    "same_wrong": 1326
+  },
+  "both_wrong": {
+    "same_wrong": 1326,
+    "different_wrong": 313
+  },
+  "bootstrap_draws": 2000,
+  "auc": {
+    "subject_only": {
+      "pooled": {
+        "auc": 0.6160302443565312,
+        "ci95": [
+          0.6003635563096156,
+          0.6312913109506731
+        ]
+      },
+      "within_subject": {
+        "auc": 0.5,
+        "ci95": [
+          0.5,
+          0.5
+        ]
+      },
+      "both_wrong_within_subject": {
+        "auc": 0.5,
+        "ci95": [
+          0.5,
+          0.5
+        ]
+      }
+    },
+    "probe_early": {
+      "pooled": {
+        "auc": 0.6188325852232923,
+        "ci95": [
+          0.6041531454548923,
+          0.6341123690868559
+        ]
+      },
+      "within_subject": {
+        "auc": 0.5425361598763387,
+        "ci95": [
+          0.5191473085603635,
+          0.565080776342477
+        ]
+      },
+      "both_wrong_within_subject": {
+        "auc": 0.5508982035928144,
+        "ci95": [
+          0.49096131247277547,
+          0.610380192044542
+        ]
+      }
+    },
+    "probe_middle": {
+      "pooled": {
+        "auc": 0.6956067210333234,
+        "ci95": [
+          0.6828690289045072,
+          0.708749939481211
+        ]
+      },
+      "within_subject": {
+        "auc": 0.651692061388981,
+        "ci95": [
+          0.6303297789715723,
+          0.6720111746826775
+        ]
+      },
+      "both_wrong_within_subject": {
+        "auc": 0.6179640718562874,
+        "ci95": [
+          0.5584515931896288,
+          0.6764935642429399
+        ]
+      }
+    },
+    "third_model_correctness": {
+      "pooled": {
+        "auc": 0.7006761324165776,
+        "ci95": [
+          0.6869719380335281,
+          0.7133605794729071
+        ]
+      },
+      "within_subject": {
+        "auc": 0.6640719885171691,
+        "ci95": [
+          0.6420851434223677,
+          0.6841385232105274
+        ]
+      },
+      "both_wrong_within_subject": {
+        "auc": 0.4718562874251497,
+        "ci95": [
+          0.4208666382987037,
+          0.5225843035513493
+        ]
+      }
+    },
+    "third_model_consistency": {
+      "pooled": {
+        "auc": 0.6701408730697257,
+        "ci95": [
+          0.6564148873378555,
+          0.6831986144590023
+        ]
+      },
+      "within_subject": {
+        "auc": 0.6429971292922602,
+        "ci95": [
+          0.6240107381574587,
+          0.6625828253781
+        ]
+      },
+      "both_wrong_within_subject": {
+        "auc": 0.6531936127744511,
+        "ci95": [
+          0.5952552327261961,
+          0.7031634238084763
+        ]
+      }
+    },
+    "pair_stability": {
+      "pooled": {
+        "auc": 0.7414899579156009,
+        "ci95": [
+          0.7284073820452123,
+          0.7536575023033818
+        ]
+      },
+      "within_subject": {
+        "auc": 0.7073327260682345,
+        "ci95": [
+          0.6877050586293266,
+          0.7260052702269624
+        ]
+      },
+      "both_wrong_within_subject": {
+        "auc": 0.649500998003992,
+        "ci95": [
+          0.5934727486838459,
+          0.7019569041630203
+        ]
+      }
+    }
+  },
+  "balanced_accuracy": {
+    "probe_early": 0.5882462058387061,
+    "probe_middle": 0.6462607090748108,
+    "subject_only": 0.5865096833730312
+  },
+  "paired_differences": {
+    "middle_minus_early": {
+      "pooled_auc": {
+        "estimate": 0.07677413581003112,
+        "ci95": [
+          0.06347949889342312,
+          0.09029201599456575
+        ],
+        "share_of_draws_at_or_below_zero": 0.0
+      },
+      "within_subject_auc": {
+        "estimate": 0.1091559015126422,
+        "ci95": [
+          0.08348076616403713,
+          0.13488466109387856
+        ],
+        "share_of_draws_at_or_below_zero": 0.0
+      },
+      "balanced_accuracy": {
+        "estimate": 0.058014503236104686,
+        "ci95": [
+          0.0439030174026363,
+          0.07226542527653411
+        ],
+        "share_of_draws_at_or_below_zero": 0.0
+      }
+    },
+    "early_minus_subject_only_pooled_auc": {
+      "estimate": 0.0028023408667611216,
+      "ci95": [
+        -0.007825635328081459,
+        0.014067395374017161
+      ],
+      "share_of_draws_at_or_below_zero": 0.311
+    },
+    "middle_minus_third_model_correctness_within_subject_auc": {
+      "estimate": -0.01237992712818814,
+      "ci95": [
+        -0.03843702721507197,
+        0.013870365667465254
+      ],
+      "share_of_draws_at_or_below_zero": 0.814
+    },
+    "middle_minus_third_model_consistency_both_wrong": {
+      "estimate": -0.03522954091816366,
+      "ci95": [
+        -0.10870018338060007,
+        0.04134526358935689
+      ],
+      "share_of_draws_at_or_below_zero": 0.8165
+    }
+  },
+  "both_wrong_probe_against_behaviour": {
+    "probe_middle_among_equal": {
+      "third_model_consistency": {
+        "auc": 0.5866842452208306,
+        "ci95": [
+          0.5182566766945698,
+          0.6538244882624556
+        ]
+      },
+      "pair_stability": {
+        "auc": 0.6093344857389801,
+        "ci95": [
+          0.5400314135087997,
+          0.678232731810255
+        ]
+      }
+    },
+    "fitted": {
+      "behaviour": {
+        "auc": 0.7002994011976048,
+        "ci95": [
+          0.6461017411791747,
+          0.7514976528031194
+        ]
+      },
+      "behaviour_and_probe": {
+        "auc": 0.713373253493014,
+        "ci95": [
+          0.6591072690289853,
+          0.7607031218291814
+        ]
+      },
+      "gain_from_probe": {
+        "estimate": 0.013073852295409139,
+        "ci95": [
+          -0.009938124920258685,
+          0.035323856877695146
+        ],
+        "share_of_draws_at_or_below_zero": 0.129
+      }
+    },
+    "correlation_of_ranks_with_probe": {
+      "stability": 0.07439885644992864,
+      "consistency": 0.1895662666574436
+    },
+    "questions_by_stability": {
+      "gemma_3_qwen_3": {
+        "same_wrong": 317,
+        "different_wrong": 121
+      },
+      "gemma_3_qwen_4": {
+        "same_wrong": 396,
+        "different_wrong": 96
+      },
+      "gemma_4_qwen_3": {
+        "same_wrong": 146,
+        "different_wrong": 54
+      },
+      "gemma_4_qwen_4": {
+        "same_wrong": 467,
+        "different_wrong": 42
+      }
+    }
+  },
+  "mean_probability_of_agreement_by_group": {
+    "early": {
+      "both_correct": 0.542606485965382,
+      "different_wrong": 0.43734165705129874,
+      "one_correct": 0.48658124931801144,
+      "same_wrong": 0.4828484996034269
+    },
+    "middle": {
+      "both_correct": 0.5960447737773614,
+      "different_wrong": 0.38580488188927137,
+      "one_correct": 0.451039047013086,
+      "same_wrong": 0.45510561544429473
+    }
+  }
+}
