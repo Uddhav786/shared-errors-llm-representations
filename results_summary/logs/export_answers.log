@@ -1,0 +1,8 @@
+gemma-3-4b-pt {"prompts": 56168, "tied_in_saved": 4118, "tied_after": 0, "changed_where_tied": 2109, "changed_where_not_tied": 0, "max_probability_difference": 0.029817338517416414, "letter_share": {"A": 0.2533, "B": 0.2605, "C": 0.2327, "D": 0.2536}}
+Qwen2.5-1.5B {"prompts": 56168, "tied_in_saved": 3202, "tied_after": 0, "changed_where_tied": 1726, "changed_where_not_tied": 0, "max_probability_difference": 0.02945531577854066, "letter_share": {"A": 0.2322, "B": 0.2533, "C": 0.268, "D": 0.2466}}
+Qwen3-1.7B-Base {"prompts": 56168, "tied_in_saved": 6064, "tied_after": 0, "changed_where_tied": 3186, "changed_where_not_tied": 0, "max_probability_difference": 0.05971156175885445, "letter_share": {"A": 0.2332, "B": 0.2215, "C": 0.2524, "D": 0.2929}}
+wrote 14042 questions from 57 subjects to results/mmlu/answers.csv
+gemma-3-4b-pt_vs_Qwen2.5-1.5B_majority {'unstable': 5321, 'both_correct': 5882, 'one_correct': 1200, 'different_wrong': 313, 'same_wrong': 1326}
+gemma-3-4b-pt_vs_Qwen2.5-1.5B_plurality {'unstable': 2709, 'same_wrong': 2240, 'one_correct': 1934, 'both_correct': 6415, 'different_wrong': 744}
+gemma-3-4b-pt_vs_Qwen3-1.7B-Base_majority {'one_correct': 1209, 'unstable': 5293, 'same_wrong': 1345, 'both_correct': 5908, 'different_wrong': 287}
+gemma-3-4b-pt_vs_Qwen3-1.7B-Base_plurality {'one_correct': 2090, 'different_wrong': 794, 'both_correct': 6423, 'unstable': 2703, 'same_wrong': 2032}

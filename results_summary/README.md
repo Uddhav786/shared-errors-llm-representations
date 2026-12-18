@@ -5,6 +5,7 @@ Small outputs copied from the cloud GPU volume where the full run was done (2026
 | Path | What it holds | Made by |
 |---|---|---|
 | `mmlu/summary.json` | MMLU accuracy, letter shares and question groups for all 57 subjects, 3 models | `scripts/score_mmlu.py` (2026-11-21) |
+| `logs/export_answers.log` | For each model, the prompts whose top letter scores tie in the saved bfloat16 scores, the answers that change when the scores are recomputed in float64, and the share of each letter; then the question groups | Printed by `scripts/export_answers.py` |
 | `stitch/probes_gemma.json`, `stitch/probes_qwen.json` | Probe accuracy at every layer, with majority-letter, logit-lens and shuffled-label baselines | `scripts/stitch.py probes` (2026-12-06) |
 | `stitch/translate.json` | Translator fit (R²) and stitched accuracy at matched relative depths, both directions, with the shuffled-translator floor | `scripts/stitch.py translate` (2026-12-06) |
 | `stitch/grid.json` | Stitched accuracy on a layer × layer grid | `scripts/stitch.py grid` (2026-12-06) |
